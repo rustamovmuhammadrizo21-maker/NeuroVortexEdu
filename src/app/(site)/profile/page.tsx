@@ -10,7 +10,19 @@ import { FormMessage } from "@/components/AuthCard";
 import { ROLE_LABEL } from "@/lib/types";
 
 function Profile() {
-  const { user, profile, role } = useAuth();
+  const { user, profile, role, bootstrap } = useAuth();
+  const [sync, setSync] = useState<{ busy: boolean; text?: string; ok?: boolean }>({ busy: false });
+
+  async function resync() {
+    setSync({ busy: true });
+    try {
+      await bootstrap();
+      await auth().currentUser?.getIdToken(true);
+      setSync({ busy: false, ok: true, text: "Tekshirildi. Agar rol o'zgarmasa, chiqib qayta kiring." });
+    } catch (e) {
+      setSync({ busy: false, ok: false, text: e instanceof Error ? e.message : String(e) });
+    }
+  }
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
   const [msg, setMsg] = useState<{ type: "error" | "success"; text: string } | null>(null);
@@ -54,6 +66,10 @@ function Profile() {
             </>
           )}
         </dl>
+        <button type="button" className="btn-ghost mt-4 !py-2 text-xs" onClick={resync} disabled={sync.busy}>
+          {sync.busy ? "Tekshirilmoqda..." : "Rolni qayta tekshirish"}
+        </button>
+        {sync.text && <div className="mt-3"><FormMessage type={sync.ok ? "success" : "error"}>{sync.text}</FormMessage></div>}
       </div>
       <form onSubmit={save} className="card mt-6 space-y-4 p-6">
         {msg && <FormMessage type={msg.type}>{msg.text}</FormMessage>}
