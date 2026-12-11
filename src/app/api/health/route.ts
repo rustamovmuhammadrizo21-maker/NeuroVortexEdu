@@ -40,7 +40,14 @@ export async function GET() {
       await adminDb().collection("academies").limit(1).get();
       result.adminSdk = "ok";
     } catch (e) {
-      result.adminSdk = `error: ${categorize(e instanceof Error ? e.message : String(e))}`;
+      const msg = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+      result.adminSdk = `error: ${categorize(msg)}`;
+      // Kalitga o'xshash uzun qatorlar va emaillar olib tashlanadi
+      result.adminSdkDetail = msg
+        .replace(/-----BEGIN[\s\S]*?-----END[^-]*-----/g, "[REDACTED]")
+        .replace(/[A-Za-z0-9+/=_-]{40,}/g, "[REDACTED]")
+        .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[EMAIL]")
+        .slice(0, 400);
     }
   }
   return Response.json(result, { headers: { "Cache-Control": "no-store" } });
