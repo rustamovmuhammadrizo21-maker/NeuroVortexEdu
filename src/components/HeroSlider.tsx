@@ -94,7 +94,6 @@ export function HeroSlider() {
       {SLIDES.map((s, k) => (
         <picture key={s.img} className={`absolute inset-0 -z-20 transition-opacity duration-[1400ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`}>
           <source media="(max-width: 767px)" srcSet={`${s.img}-sm.webp`} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${s.img}.webp`}
             alt=""
