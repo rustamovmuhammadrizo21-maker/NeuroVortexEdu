@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// NeuroVortex Edu — Storage Rules
+// Faqat adminlar rasm (kurs muqovasi, dars rasmlari) yuklaydi. Videolar Storage'ga yuklanmaydi —
+// ular YouTube orqali joylashtiriladi.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.role == 'admin' && request.auth.token.email_verified == true;
+    }
+
+    match /public/images/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp|gif)');
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

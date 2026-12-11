@@ -1,0 +1,151 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { buildVideoInfo, extractYouTubeId } from "../src/lib/youtube";
+import { gradeQuiz, normalizeAnswer } from "../src/lib/grading";
+import { collectionSchemas } from "../src/lib/schemas";
+import { buildSeed } from "../src/content/seed";
+import { COURSES } from "../src/content/structure";
+
+// ---------------- YouTube ----------------
+test("YouTube: qo'llab-quvvatlanadigan uch format", () => {
+  const id = "dQw4w9WgXcQ";
+  assert.equal(extractYouTubeId(`https://www.youtube.com/watch?v=${id}`), id);
+  assert.equal(extractYouTubeId(`https://youtu.be/${id}`), id);
+  assert.equal(extractYouTubeId(`https://www.youtube.com/embed/${id}`), id);
+});
+
+test("YouTube: qo'shimcha parametrlar va variantlar", () => {
+  const id = "dQw4w9WgXcQ";
+  assert.equal(extractYouTubeId(`https://www.youtube.com/watch?v=${id}&t=42s&list=PL123`), id);
+  assert.equal(extractYouTubeId(`https://youtu.be/${id}?si=abc`), id);
+  assert.equal(extractYouTubeId(`https://m.youtube.com/watch?v=${id}`), id);
+  assert.equal(extractYouTubeId(`https://www.youtube-nocookie.com/embed/${id}`), id);
+  assert.equal(extractYouTubeId(`  https://youtube.com/shorts/${id}  `), id);
+});
+
+test("YouTube: noto'g'ri havolalar rad etiladi", () => {
+  for (const bad of [
+    "",
+    "salom",
+    "https://vimeo.com/123456",
+    "https://www.youtube.com/watch?v=short",
+    "https://evil.com/watch?v=dQw4w9WgXcQ",
+    "https://youtube.com.evil.com/watch?v=dQw4w9WgXcQ",
+    "javascript:alert(1)",
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ<script>",
+  ]) {
+    assert.equal(extractYouTubeId(bad), null, bad);
+  }
+});
+
+test("YouTube: embed, muqova va havola yaratiladi", () => {
+  const v = buildVideoInfo("https://youtu.be/dQw4w9WgXcQ")!;
+  assert.equal(v.videoId, "dQw4w9WgXcQ");
+  assert.equal(v.url, "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  assert.equal(v.embedUrl, "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
+  assert.equal(v.thumbnailUrl, "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg");
+  assert.ok(collectionSchemas.lessons.shape.video.safeParse(v).success);
+});
+
+// ---------------- Baholash ----------------
+test("Test baholash: barcha savol turlari", () => {
+  const questions = [
+    { id: "a", type: "multiple_choice" as const, prompt: "", options: ["x", "y", "z"] },
+    { id: "b", type: "true_false" as const, prompt: "", options: ["To'g'ri", "Noto'g'ri"] },
+    { id: "c", type: "short_answer" as const, prompt: "", options: [] },
+    { id: "d", type: "multiple_choice" as const, prompt: "", options: ["x", "y"] },
+  ];
+  const keys = {
+    a: { correctIndex: 2, explanation: "z" },
+    b: { correctIndex: 0, explanation: "" },
+    c: { acceptedAnswers: ["He doesn't play football."], explanation: "" },
+    d: { correctIndex: 1, explanation: "" },
+  };
+  const r = gradeQuiz(questions, keys, { a: 2, b: 1, c: "  he DOESN’T play   football ", d: "1" });
+  assert.deepEqual(r.results.map((x) => x.correct), [true, false, true, false]);
+  assert.equal(r.score, 2);
+  assert.equal(r.percent, 50);
+  assert.equal(r.results[1].correctAnswer, "To'g'ri");
+});
+
+test("Test baholash: bo'sh qisqa javob to'g'ri hisoblanmaydi", () => {
+  const r = gradeQuiz([{ id: "c", type: "short_answer", prompt: "", options: [] }], { c: { acceptedAnswers: ["5"], explanation: "" } }, { c: "   " });
+  assert.equal(r.score, 0);
+  assert.equal(normalizeAnswer("O‘zbekiston"), normalizeAnswer("o'zbekiston"));
+});
+
+// ---------------- Boshlang'ich kontent ----------------
+test("Seed: barcha hujjatlar Zod sxemalaridan o'tadi", () => {
+  const seed = buildSeed();
+  const map = {
+    academies: seed.academies,
+    courses: seed.courses,
+    modules: seed.modules,
+    lessons: seed.lessons,
+    quizzes: seed.quizzes,
+    resources: seed.resources,
+    announcements: seed.announcements,
+  } as const;
+  for (const [col, items] of Object.entries(map)) {
+    const schema = collectionSchemas[col as keyof typeof collectionSchemas];
+    const ids = new Set<string>();
+    for (const it of items) {
+      assert.match(it.id, /^[a-z0-9][a-z0-9-]{1,80}$/, `${col}/${it.id} ID formati`);
+      assert.ok(!ids.has(it.id), `${col}/${it.id} takrorlangan`);
+      ids.add(it.id);
+      const r = schema.safeParse(it.data);
+      assert.ok(r.success, `${col}/${it.id}: ${r.success ? "" : JSON.stringify(r.error.issues)}`);
+    }
+  }
+});
+
+test("Seed: bog'lanishlar to'g'ri va bo'sh nashrlar yo'q", () => {
+  const s = buildSeed();
+  const academyIds = new Set(s.academies.map((a) => a.id));
+  const courseIds = new Set(s.courses.map((c) => c.id));
+  const moduleIds = new Set(s.modules.map((m) => m.id));
+  const lessonIds = new Set(s.lessons.map((l) => l.id));
+  s.courses.forEach((c) => assert.ok(academyIds.has(c.data.academyId as string), c.id));
+  s.modules.forEach((m) => assert.ok(courseIds.has(m.data.courseId as string), m.id));
+  s.lessons.forEach((l) => assert.ok(moduleIds.has(l.data.moduleId as string), `${l.id} → ${l.data.moduleId}`));
+  s.quizzes.forEach((q) => {
+    assert.ok(lessonIds.has(q.data.lessonId as string), q.id);
+    assert.ok(courseIds.has(q.data.courseId as string), q.id);
+  });
+
+  // Har bir nashr etilgan dars kamida 200 belgili matn va kirishga ega (server ham shuni talab qiladi)
+  for (const l of s.lessons.filter((x) => x.status === "published")) {
+    assert.ok((l.data.content as string).length > 1500, `${l.id} matni juda qisqa`);
+    assert.ok((l.data.summary as string).length > 50, `${l.id} kirishi yo'q`);
+    assert.ok((l.data.exercises as string).length > 50, `${l.id} mashqlari yo'q`);
+    assert.ok((l.data.references as unknown[]).length > 0, `${l.id} manbasi yo'q`);
+  }
+
+  // Nashr etilgan har bir kurs va modulda kamida bitta nashr etilgan dars bor
+  const pubLessons = s.lessons.filter((l) => l.status === "published");
+  for (const m of s.modules.filter((x) => x.status === "published")) {
+    assert.ok(pubLessons.some((l) => l.data.moduleId === m.id), `bo'sh modul nashr etilgan: ${m.id}`);
+  }
+  const modCourse = new Map(s.modules.map((m) => [m.id, m.data.courseId]));
+  for (const c of s.courses.filter((x) => x.status === "published")) {
+    assert.ok(pubLessons.some((l) => modCourse.get(l.data.moduleId as string) === c.id), `bo'sh kurs nashr etilgan: ${c.id}`);
+  }
+
+  // Har bir akademiyada kamida bitta nashr etilgan dars va test bor
+  for (const a of academyIds) {
+    const n = pubLessons.filter((l) => {
+      const course = s.courses.find((c) => c.id === modCourse.get(l.data.moduleId as string));
+      return course?.data.academyId === a;
+    }).length;
+    assert.ok(n >= 3, `${a} akademiyasida dars kam: ${n}`);
+  }
+  assert.ok(s.quizzes.length >= 16);
+});
+
+test("Tuzilma: promptdagi barcha kurslar mavjud", () => {
+  const count = (a: string) => COURSES.filter((c) => c.academyId === a).length;
+  assert.equal(count("english"), 5);
+  assert.equal(count("global"), 7);
+  assert.equal(count("competitive-programming"), 9);
+  assert.equal(count("computer-science"), 7);
+});

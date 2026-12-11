@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// NeuroVortex Edu — Firestore Security Rules
+// Asosiy tamoyil:
+//  * Ta'limiy kontentni faqat server (Admin SDK, /api/admin/*) yozadi — brauzerdan to'g'ridan-to'g'ri yozish yopiq.
+//  * Oddiy foydalanuvchilar faqat "published" kontentni o'qiydi.
+//  * Rol Auth custom claim'da (request.auth.token.role) — uni faqat server belgilaydi.
+//  * O'quvchi faqat o'z yozilishlari va progressini boshqaradi.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.role == 'admin' && request.auth.token.email_verified == true;
+    }
+    function isContributor() { return signedIn() && request.auth.token.role == 'contributor'; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function published() { return resource.data.status == 'published'; }
+
+    // ---------- Ta'limiy kontent (faqat o'qish) ----------
+    match /academies/{id}     { allow read: if published() || isAdmin(); allow write: if false; }
+    match /courses/{id}       { allow read: if published() || isAdmin(); allow write: if false; }
+    match /modules/{id}       { allow read: if published() || isAdmin(); allow write: if false; }
+    match /resources/{id}     { allow read: if published() || isAdmin(); allow write: if false; }
+    match /announcements/{id} { allow read: if published() || isAdmin(); allow write: if false; }
+    match /quizzes/{id}       { allow read: if published() || isAdmin(); allow write: if false; }
+
+    match /lessons/{id} {
+      allow read: if published()
+        || isAdmin()
+        || (isContributor() && resource.data.authorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // To'g'ri javoblar — faqat adminlar
+    match /quizKeys/{id} { allow read: if isAdmin(); allow write: if false; }
+
+    // ---------- Foydalanuvchilar ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      // Profil server tomonidan yaratiladi. Foydalanuvchi faqat ismi va bio'sini o'zgartira oladi.
+      allow create, delete: if false;
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 500;
+    }
+
+    // ---------- Kursga yozilish ----------
+    // Hujjat ID: {uid}_{courseId}
+    match /enrollments/{id} {
+      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'courseId', 'enrolledAt'])
+        && request.resource.data.userId == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.courseId
+        && request.resource.data.enrolledAt is int
+        && exists(/databases/$(database)/documents/courses/$(request.resource.data.courseId))
+        && get(/databases/$(database)/documents/courses/$(request.resource.data.courseId)).data.status == 'published';
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // ---------- Dars progressi ----------
+    // Hujjat ID: {uid}_{lessonId}
+    match /lessonProgress/{id} {
+      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'lessonId', 'courseId', 'completed', 'completedAt'])
+        && request.resource.data.userId == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.lessonId
+        && request.resource.data.completed is bool
+        && request.resource.data.completedAt is int
+        && get(/databases/$(database)/documents/lessons/$(request.resource.data.lessonId)).data.courseId == request.resource.data.courseId;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ---------- Test urinishlari (faqat server yozadi) ----------
+    match /quizAttempts/{id} {
+      allow read: if (signedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // ---------- Audit log (faqat server yozadi) ----------
+    match /adminActivityLogs/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Qolgan hamma narsa yopiq
+    match /{document=**} { allow read, write: if false; }
+  }
+}
