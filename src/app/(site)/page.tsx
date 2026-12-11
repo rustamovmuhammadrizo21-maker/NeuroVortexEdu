@@ -17,6 +17,7 @@ import { AcademyIcon } from "@/components/AcademyIcon";
 import { HeroSlider } from "@/components/HeroSlider";
 import { LatestLessons } from "@/components/LatestLessons";
 import { CountUp, Reveal, Wave } from "@/components/Motion";
+import { Founders } from "@/components/Founders";
 
 const PUBLISHED_LESSONS = LESSONS.filter((l) => (l.status ?? "published") === "published").length;
 
@@ -263,6 +264,9 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* ============ ASOSCHILAR ============ */}
+      <Founders />
     </>
   );
 }

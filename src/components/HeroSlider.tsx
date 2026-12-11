@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const DURATION = 7000; // har bir slayd (ms)
 
@@ -79,16 +79,14 @@ export function HeroSlider() {
 
   // Avtomatik almashish
   useEffect(() => {
-    if (paused || reduce) return;
+    if (paused) return;
     const id = setTimeout(() => go(i + 1), DURATION);
     return () => clearTimeout(id);
-  }, [i, paused, reduce, go]);
+  }, [i, paused, go]);
 
   return (
     <section
       className="relative isolate overflow-hidden bg-black text-white"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       aria-roledescription="karusel"
       aria-label="Asosiy slaydlar"
     >
@@ -160,8 +158,8 @@ export function HeroSlider() {
                     key={`${i}-${paused}`}
                     className="absolute inset-y-0 left-0 rounded-full bg-[#10b981]"
                     style={{
-                      width: paused || reduce ? "100%" : undefined,
-                      animation: paused || reduce ? "none" : `nv-progress ${DURATION}ms linear forwards`,
+                      width: paused ? "100%" : undefined,
+                      animation: paused ? "none" : `nv-progress ${DURATION}ms linear forwards`,
                     }}
                   />
                 )}
@@ -172,6 +170,13 @@ export function HeroSlider() {
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Slaydlarni davom ettirish" : "Slaydlarni to'xtatish"}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399]"
+            >
+              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>
             <button
               onClick={() => go(i - 1)}
               aria-label="Oldingi slayd"

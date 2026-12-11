@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/States";
+import { Founders } from "@/components/Founders";
 
 export const metadata: Metadata = { title: "Biz haqimizda" };
 
@@ -44,6 +45,9 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </section>
+        <section className="card p-8 lg:col-span-2">
+          <Founders compact />
         </section>
         <section className="card p-8 lg:col-span-2">
           <h2 className="text-2xl font-bold">Bepul ta&apos;lim modeli</h2>
