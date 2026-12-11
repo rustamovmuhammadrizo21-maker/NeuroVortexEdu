@@ -7,6 +7,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
+import { GoogleButton } from "@/components/GoogleButton";
 import { authErrorMessage } from "@/lib/authErrors";
 import { NotConfigured } from "@/components/ui/States";
 
@@ -45,6 +46,7 @@ function LoginForm() {
     <AuthCard title="Xush kelibsiz" subtitle="Hisobingizga kiring va o'qishni davom ettiring.">
       <form onSubmit={submit} className="space-y-4">
         {error && <FormMessage type="error">{error}</FormMessage>}
+        <GoogleButton next={next} onError={setError} />
         <div>
           <label className="label" htmlFor="email">Email</label>
           <input id="email" type="email" className="input" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

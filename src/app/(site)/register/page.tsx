@@ -7,6 +7,7 @@ import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } 
 import { auth } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
+import { GoogleButton } from "@/components/GoogleButton";
 import { authErrorMessage } from "@/lib/authErrors";
 import { NotConfigured } from "@/components/ui/States";
 
@@ -52,6 +53,7 @@ export default function RegisterPage() {
     <AuthCard title="Ro'yxatdan o'tish" subtitle="Bepul hisob yarating — barcha kurslar ochiq.">
       <form onSubmit={submit} className="space-y-4">
         {error && <FormMessage type="error">{error}</FormMessage>}
+        <GoogleButton next={null} onError={setError} />
         <div>
           <label className="label" htmlFor="name">Ism</label>
           <input id="name" className="input" autoComplete="name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />

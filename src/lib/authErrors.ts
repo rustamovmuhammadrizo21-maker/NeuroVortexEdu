@@ -9,6 +9,9 @@ const MAP: Record<string, string> = {
   "auth/too-many-requests": "Juda ko'p urinish. Birozdan keyin qayta urining.",
   "auth/network-request-failed": "Internet aloqasi bilan muammo.",
   "auth/missing-password": "Parolni kiriting.",
+  "auth/popup-blocked": "Brauzer oynani blokladi. Popup oynalarga ruxsat bering.",
+  "auth/account-exists-with-different-credential": "Bu email boshqa usul bilan ro'yxatdan o'tgan. Email va parol bilan kiring.",
+  "auth/unauthorized-domain": "Bu domen Firebase'da ruxsat etilmagan (Authorized domains).",
 };
 
 export function authErrorMessage(e: unknown): string {
