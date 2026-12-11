@@ -42,6 +42,8 @@ export async function GET() {
     } catch (e) {
       const msg = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
       result.adminSdk = `error: ${categorize(msg)}`;
+      result.modules = [...new Set([...msg.matchAll(/node_modules\/((?:@[^/\s]+\/)?[^/\s]+)/g)].map((m) => m[1]))];
+      result.nodeVersion = process.version;
       // Kalitga o'xshash uzun qatorlar va emaillar olib tashlanadi
       result.adminSdkDetail = msg
         .replace(/-----BEGIN[\s\S]*?-----END[^-]*-----/g, "[REDACTED]")
