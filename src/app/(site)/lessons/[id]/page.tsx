@@ -112,7 +112,13 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
       <div className="container-page grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-8">
-          {lesson.video && <YouTubeEmbed video={lesson.video} />}
+          {lesson.video && (
+            <YouTubeEmbed
+              video={lesson.video}
+              quizAnchor={quizzes.length > 0 ? "lesson-quiz" : undefined}
+              next={nav.next ? { href: `/lessons/${nav.next.id}`, title: nav.next.title } : null}
+            />
+          )}
 
           {lesson.summary && (
             <section className="card p-6">
@@ -143,9 +149,13 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
             </section>
           )}
 
-          {quizzes.map((q) => (
-            <QuizPlayer key={q.id} quiz={q} onFinished={(r) => r.passed && user && !completed && toggleComplete()} />
-          ))}
+          {quizzes.length > 0 && (
+            <div id="lesson-quiz" className="scroll-mt-28 space-y-8">
+              {quizzes.map((q) => (
+                <QuizPlayer key={q.id} quiz={q} onFinished={(r) => r.passed && user && !completed && toggleComplete()} />
+              ))}
+            </div>
+          )}
 
           {(lesson.resources?.length > 0 || lesson.references?.length > 0) && (
             <section className="card grid gap-6 p-6 sm:grid-cols-2">
