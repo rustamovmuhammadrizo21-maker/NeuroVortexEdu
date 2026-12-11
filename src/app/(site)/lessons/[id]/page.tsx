@@ -85,8 +85,9 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
   return (
     <article>
-      <header className="bg-navy text-white">
-        <div className="container-page py-10">
+      <header className="relative overflow-hidden border-b border-neutral-200 dark:border-white/10">
+        <div className="nv-grid pointer-events-none absolute inset-0" />
+        <div className="container-page relative py-10">
           <Breadcrumbs
             items={[
               ...(course ? [{ href: `/courses/${course.id}`, label: course.title }] : []),
@@ -94,8 +95,8 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
               { label: lesson.title },
             ]}
           />
-          <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-4xl">{lesson.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-300">
+          <h1 className="mt-4 max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl">{lesson.title}</h1>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
             <DifficultyBadge d={lesson.difficulty} />
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> {lesson.estimatedMinutes} daqiqa</span>
             <span className="flex items-center gap-1"><UserRound className="h-4 w-4" /> {lesson.authorName}</span>

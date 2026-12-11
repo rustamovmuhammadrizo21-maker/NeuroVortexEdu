@@ -67,7 +67,7 @@ export default function CoursePage({ params }: { params: Promise<{ id: string }>
       <PageHeader eyebrow={academy?.title ?? "Kurs"} title={course.title} text={course.description}>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <DifficultyBadge d={course.difficulty} />
-          <span className="text-sm text-slate-300">{lessons.length} ta dars</span>
+          <span className="text-sm text-muted">{lessons.length} ta dars</span>
         </div>
         <div className="mt-4">
           <Breadcrumbs
@@ -84,7 +84,7 @@ export default function CoursePage({ params }: { params: Promise<{ id: string }>
               <PlayCircle className="h-5 w-5" /> {progress > 0 ? "Davom ettirish" : "Boshlash"}
             </Link>
           )}
-          <button onClick={toggleEnroll} disabled={busy} className="btn !border !border-white/20 !px-6 !py-3 text-white hover:bg-white/10">
+          <button onClick={toggleEnroll} disabled={busy} className="btn-ghost !px-6 !py-3">
             {mine.data?.enrolled ? "Kursdan chiqish" : "Kursga yozilish"}
           </button>
         </div>

@@ -109,7 +109,7 @@ export function Navbar() {
         </div>
       </nav>
       {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-white/10 dark:bg-navy">
+        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-white/10 dark:bg-black">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-100 dark:hover:bg-white/5">
               {l.label}

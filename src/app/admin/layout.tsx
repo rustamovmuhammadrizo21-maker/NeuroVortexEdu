@@ -57,13 +57,13 @@ function Shell({ children }: { children: React.ReactNode }) {
           href={n.href}
           onClick={() => setOpen(false)}
           className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-            isActive(n.href) ? "bg-electric text-white shadow-md shadow-electric/25" : "text-slate-300 hover:bg-white/5 hover:text-white"
+            isActive(n.href) ? "bg-electric text-[var(--on-accent)] shadow-md shadow-electric/25" : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-white"
           }`}
         >
           <n.icon className="h-4.5 w-4.5" /> {n.label}
         </Link>
       ))}
-      <Link href="/" className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-400 hover:bg-white/5 hover:text-white">
+      <Link href="/" className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted hover:bg-neutral-100 dark:hover:bg-white/5">
         <Home className="h-4.5 w-4.5" /> Saytga qaytish
       </Link>
     </nav>
@@ -71,8 +71,8 @@ function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto bg-navy text-white lg:block">
-        <div className="border-b border-white/10 p-5 [&_span]:text-white">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-neutral-200 bg-white lg:block dark:border-white/10 dark:bg-black">
+        <div className="border-b border-neutral-200 p-5 dark:border-white/10">
           <Logo />
         </div>
         {nav}
@@ -80,8 +80,8 @@ function Shell({ children }: { children: React.ReactNode }) {
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-          <aside className="relative h-full w-72 overflow-y-auto bg-navy text-white">
-            <div className="flex items-center justify-between border-b border-white/10 p-5 [&_span]:text-white">
+          <aside className="relative h-full w-72 overflow-y-auto bg-white dark:bg-black">
+            <div className="flex items-center justify-between border-b border-neutral-200 p-5 dark:border-white/10">
               <Logo />
               <button onClick={() => setOpen(false)} aria-label="Yopish"><X className="h-5 w-5" /></button>
             </div>

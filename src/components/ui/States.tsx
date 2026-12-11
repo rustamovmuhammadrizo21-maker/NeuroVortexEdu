@@ -65,12 +65,13 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(57,137,232,.35),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(38,166,122,.25),transparent_50%)]" />
+    <section className="relative overflow-hidden border-b border-neutral-200 dark:border-white/10">
+      <div className="nv-grid pointer-events-none absolute inset-0" />
+      <div className="nv-glow pointer-events-none absolute -top-48 right-0 h-[420px] w-[640px] opacity-50" />
       <div className="container-page relative py-14 sm:py-16">
-        {eyebrow && <p className="text-sm font-semibold tracking-wider text-emerald uppercase">{eyebrow}</p>}
-        <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-        {text && <p className="mt-3 max-w-2xl text-slate-300">{text}</p>}
+        {eyebrow && <p className="text-sm font-semibold tracking-widest text-emerald uppercase">{eyebrow}</p>}
+        <h1 className="mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+        {text && <p className="mt-4 max-w-2xl text-muted">{text}</p>}
         {children}
       </div>
     </section>

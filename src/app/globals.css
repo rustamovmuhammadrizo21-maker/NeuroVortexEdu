@@ -1,35 +1,68 @@
 @import "tailwindcss";
-@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
 @import "katex/dist/katex.min.css";
 @import "highlight.js/styles/github-dark.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * NeuroVortex dizayn tizimi v2
+ *  Kunduzgi rejim: toza oq + emerald yashil
+ *  Tungi rejim:    to'liq qora + emerald yashil
+ * Eski token nomlari (navy, surface, electric …) saqlangan — ular endi yangi palitraga ishora qiladi.
+ */
 @theme {
-  --color-navy: #101827;
-  --color-surface: #172338;
-  --color-surface-2: #1e2c45;
-  --color-electric: #3989e8;
-  --color-electric-600: #2a73cc;
-  --color-emerald: #26a67a;
-  --color-emerald-600: #1e8a65;
-  --color-light: #f1f4f8;
-  --color-muted: #8795a8;
+  --color-navy: #000000; /* asosiy matn (kunduz) / fon (tun) */
+  --color-surface: #0b0b0b; /* tungi kartochkalar */
+  --color-surface-2: #141414;
+  --color-light: #f6f7f6; /* kunduzgi yengil panel */
+  --color-electric: var(--accent);
+  --color-electric-600: var(--accent-strong);
+  --color-emerald: var(--accent);
+  --color-emerald-600: var(--accent-strong);
+  --color-muted: var(--muted);
+
+  /* Ko'kish "slate" o'rniga neytral kulrang — sof oq/qora bilan mos */
+  --color-slate-50: var(--color-neutral-50);
+  --color-slate-100: var(--color-neutral-100);
+  --color-slate-200: var(--color-neutral-200);
+  --color-slate-300: var(--color-neutral-300);
+  --color-slate-400: var(--color-neutral-400);
+  --color-slate-500: var(--color-neutral-500);
+  --color-slate-600: var(--color-neutral-600);
+  --color-slate-700: var(--color-neutral-700);
+  --color-slate-800: var(--color-neutral-800);
+  --color-slate-900: var(--color-neutral-900);
+
   --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Manrope Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
+  --accent: #047857; /* emerald-700: oq fonda matn uchun yetarli kontrast */
+  --accent-strong: #065f46;
+  --accent-bright: #10b981;
+  --on-accent: #ffffff;
+  --muted: #6b7280;
 }
 .dark {
   color-scheme: dark;
+  --accent: #10b981; /* emerald-500 qora fonda */
+  --accent-strong: #34d399;
+  --accent-bright: #34d399;
+  --on-accent: #000000;
+  --muted: #9ca3af;
 }
 
 body {
-  @apply bg-light text-navy antialiased dark:bg-navy dark:text-slate-100;
+  @apply bg-white text-navy antialiased dark:bg-black dark:text-neutral-100;
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent-bright) 35%, transparent);
 }
 
 h1,
@@ -40,28 +73,28 @@ h4 {
 }
 
 @utility card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-surface;
+  @apply rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-surface dark:shadow-none;
 }
 @utility glass {
-  @apply border border-white/40 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-surface/70;
+  @apply border border-neutral-200/70 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-electric text-white shadow-md shadow-electric/20 hover:bg-electric-600;
+  @apply btn bg-electric text-[var(--on-accent)] shadow-md shadow-electric/25 hover:bg-electric-600;
 }
 @utility btn-emerald {
-  @apply btn bg-emerald text-white hover:bg-emerald-600;
+  @apply btn bg-emerald text-[var(--on-accent)] hover:bg-emerald-600;
 }
 @utility btn-ghost {
-  @apply btn border border-slate-300 bg-white text-navy hover:bg-slate-50 dark:border-white/15 dark:bg-transparent dark:text-slate-100 dark:hover:bg-white/5;
+  @apply btn border border-slate-300 bg-white text-navy hover:bg-slate-50 dark:border-white/15 dark:bg-transparent dark:text-neutral-100 dark:hover:bg-white/5;
 }
 @utility btn-danger {
   @apply btn bg-red-600 text-white hover:bg-red-700;
 }
 @utility input {
-  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-electric focus:ring-2 focus:ring-electric/30 focus:outline-none dark:border-white/15 dark:bg-navy dark:text-slate-100;
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-electric focus:ring-2 focus:ring-electric/30 focus:outline-none dark:border-white/15 dark:bg-black dark:text-neutral-100;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
@@ -81,7 +114,7 @@ h4 {
   @apply mt-8 mb-4 text-3xl font-bold text-navy dark:text-white;
 }
 .prose-nv h2 {
-  @apply mt-10 mb-3 border-b border-slate-200 pb-2 text-2xl font-bold text-navy dark:border-white/10 dark:text-white;
+  @apply mt-10 mb-3 border-b border-neutral-200 pb-2 text-2xl font-bold text-navy dark:border-white/10 dark:text-white;
 }
 .prose-nv h3 {
   @apply mt-7 mb-2 text-xl font-semibold text-navy dark:text-white;
@@ -114,10 +147,10 @@ h4 {
   @apply border border-slate-200 px-3 py-2 dark:border-white/10;
 }
 .prose-nv pre {
-  @apply my-4 overflow-x-auto rounded-xl bg-[#0d1117] p-4 text-sm leading-6;
+  @apply my-4 overflow-x-auto rounded-xl border border-neutral-800 bg-[#0a0a0a] p-4 text-sm leading-6 dark:border-white/10;
 }
 .prose-nv :not(pre) > code {
-  @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-electric-600 dark:bg-white/10 dark:text-sky-300;
+  @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-electric dark:bg-white/10;
 }
 .prose-nv pre code {
   @apply bg-transparent p-0 text-slate-100;
@@ -133,4 +166,28 @@ h4 {
 }
 .prose-nv > :first-child {
   margin-top: 0;
+}
+
+/* Fon bezaklari: nozik to'r va emerald nur */
+:root {
+  --grid-line: rgba(0, 0, 0, 0.06);
+}
+.dark {
+  --grid-line: rgba(255, 255, 255, 0.07);
+}
+.nv-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.nv-glow {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-bright) 30%, transparent), transparent);
+}
+.nv-gradient-text {
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent) 60%, var(--accent-strong));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

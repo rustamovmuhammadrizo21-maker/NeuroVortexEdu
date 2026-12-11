@@ -26,7 +26,7 @@ export default function AcademyPage({ params }: { params: Promise<{ id: string }
     <>
       <PageHeader eyebrow="Akademiya" title={academy.title} text={academy.purpose || academy.description}>
         <div className="mt-6 flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: `${academy.color}33`, color: academy.color }}>
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald/25 bg-emerald/10 text-emerald">
             <AcademyIcon name={academy.icon} />
           </div>
           <Breadcrumbs items={[{ href: "/academies", label: "Akademiyalar" }, { label: academy.shortTitle || academy.title }]} />

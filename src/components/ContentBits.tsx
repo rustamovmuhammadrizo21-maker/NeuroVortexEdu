@@ -7,8 +7,8 @@ export function DifficultyBadge({ d }: { d: Difficulty }) {
     d === "beginner"
       ? "bg-emerald/10 text-emerald-600 dark:text-emerald"
       : d === "intermediate"
-        ? "bg-electric/10 text-electric"
-        : "bg-purple-500/10 text-purple-600 dark:text-purple-300";
+        ? "border border-emerald/40 text-emerald"
+        : "bg-neutral-900 text-white dark:bg-white dark:text-black";
   return (
     <span className={`badge ${cls}`}>
       <BarChart3 className="mr-1 h-3 w-3" />
@@ -27,6 +27,7 @@ export function StatusBadge({ s }: { s: ContentStatus }) {
   return <span className={`badge ${cls[s]}`}>{STATUS_LABEL[s] ?? s}</span>;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function CourseCard({ course, color, progress }: { course: Course; color?: string; progress?: number }) {
   return (
     <Link href={`/courses/${course.id}`} className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
@@ -36,7 +37,7 @@ export function CourseCard({ course, color, progress }: { course: Course; color?
       ) : (
         <div
           className="flex aspect-[16/7] items-end p-4"
-          style={{ background: `linear-gradient(135deg, ${color ?? "#3989E8"}, #101827)` }}
+          style={{ background: "radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--accent-bright) 55%, transparent), transparent 60%), #000" }}
         >
           <span className="font-display text-lg font-extrabold text-white/95">{course.title}</span>
         </div>
@@ -76,16 +77,16 @@ export function VideoBadge() {
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Yo'l" className="flex flex-wrap items-center gap-1 text-sm text-slate-300">
+    <nav aria-label="Yo'l" className="flex flex-wrap items-center gap-1 text-sm text-muted">
       {items.map((it, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <ChevronRight className="h-3.5 w-3.5 opacity-60" />}
           {it.href ? (
-            <Link href={it.href} className="hover:text-white">
+            <Link href={it.href} className="hover:text-emerald">
               {it.label}
             </Link>
           ) : (
-            <span className="text-white">{it.label}</span>
+            <span className="text-navy dark:text-white">{it.label}</span>
           )}
         </span>
       ))}

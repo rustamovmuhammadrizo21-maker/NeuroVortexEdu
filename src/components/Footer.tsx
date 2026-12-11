@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-200 bg-white dark:border-white/10 dark:bg-navy">
+    <footer className="mt-20 border-t border-slate-200 bg-white dark:border-white/10 dark:bg-black">
       <div className="container-page grid gap-10 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <Logo />

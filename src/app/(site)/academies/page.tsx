@@ -34,11 +34,11 @@ export default function AcademiesPage() {
           {academies.map((a) => {
             const n = countFor(a.id);
             return (
-              <Link key={a.id} href={`/academies/${a.id}`} className="card group overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
-                <div className="h-2" style={{ background: a.color }} />
+              <Link key={a.id} href={`/academies/${a.id}`} className="card group overflow-hidden transition hover:border-emerald/60">
+                <div className="h-1 bg-gradient-to-r from-emerald via-emerald/40 to-transparent" />
                 <div className="p-7">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: `${a.color}1f`, color: a.color }}>
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald/25 bg-emerald/10 text-emerald">
                       <AcademyIcon name={a.icon} className="h-7 w-7" />
                     </div>
                     <div>
