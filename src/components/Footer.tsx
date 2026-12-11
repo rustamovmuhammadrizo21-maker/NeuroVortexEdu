@@ -1,43 +1,79 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
+import { ArrowRight } from "lucide-react";
+import { LogoMark } from "./Logo";
+
+const COLS = [
+  {
+    title: "Akademiyalar",
+    links: [
+      ["/academies/english", "English Academy"],
+      ["/academies/global", "Global Academy"],
+      ["/academies/competitive-programming", "Competitive Programming"],
+      ["/academies/computer-science", "Computer Science"],
+    ],
+  },
+  {
+    title: "Platforma",
+    links: [
+      ["/knowledge", "Bilimlar bazasi"],
+      ["/videos", "Video darslar"],
+      ["/resources", "Resurslar"],
+      ["/announcements", "E'lonlar"],
+    ],
+  },
+  {
+    title: "NeuroVortex",
+    links: [
+      ["/about", "Biz haqimizda"],
+      ["/contact", "Aloqa va ma'lumot"],
+      ["/contact#privacy", "Maxfiylik"],
+      ["/register", "Ro'yxatdan o'tish"],
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-200 bg-white dark:border-white/10 dark:bg-black">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-4">
-        <div className="md:col-span-1">
-          <Logo />
-          <p className="mt-3 text-sm text-muted">Learn Without Limits. Sifatli ta&apos;lim — hamma uchun va bepul.</p>
-        </div>
+    <footer className="relative mt-0 bg-black text-white">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute -top-10 left-0 block h-10 w-full translate-y-[2px] text-black sm:-top-16 sm:h-16" aria-hidden="true">
+        <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v40Z" fill="currentColor" />
+      </svg>
+      <div className="container-page relative grid gap-12 pt-16 pb-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <h3 className="text-sm font-bold">Akademiyalar</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li><Link href="/academies/english" className="hover:text-electric">English Academy</Link></li>
-            <li><Link href="/academies/global" className="hover:text-electric">Global Academy</Link></li>
-            <li><Link href="/academies/competitive-programming" className="hover:text-electric">Competitive Programming</Link></li>
-            <li><Link href="/academies/computer-science" className="hover:text-electric">Computer Science</Link></li>
-          </ul>
+          <Link href="/" className="flex items-center gap-3">
+            <LogoMark className="h-11 w-11" />
+            <span className="text-xl font-extrabold tracking-tight">
+              Neuro<span className="text-[#34d399]">Vortex</span> <span className="text-xs font-bold tracking-widest text-[#34d399]">EDU</span>
+            </span>
+          </Link>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+            Sifatli ta&apos;lim — hamma uchun va bepul. Think Deeper. Learn Smarter. Go Further.
+          </p>
+          <Link href="/register" className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#10b981] px-5 py-3 text-sm font-bold text-black transition hover:bg-[#34d399]">
+            Bepul boshlash <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <div>
-          <h3 className="text-sm font-bold">Platforma</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li><Link href="/knowledge" className="hover:text-electric">Bilimlar bazasi</Link></li>
-            <li><Link href="/videos" className="hover:text-electric">Video darslar</Link></li>
-            <li><Link href="/resources" className="hover:text-electric">Resurslar</Link></li>
-            <li><Link href="/announcements" className="hover:text-electric">E&apos;lonlar</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-sm font-bold">NeuroVortex</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li><Link href="/about" className="hover:text-electric">Biz haqimizda</Link></li>
-            <li><Link href="/contact" className="hover:text-electric">Aloqa va ma&apos;lumot</Link></li>
-            <li><Link href="/contact#privacy" className="hover:text-electric">Maxfiylik</Link></li>
-          </ul>
-        </div>
+        {COLS.map((c) => (
+          <div key={c.title}>
+            <h3 className="text-sm font-extrabold tracking-[0.18em] text-white uppercase">{c.title}</h3>
+            <ul className="mt-5 space-y-3 text-sm">
+              {c.links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="group inline-flex items-center gap-2 text-white/60 transition hover:text-[#34d399]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]/60 transition group-hover:bg-[#34d399]" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="border-t border-slate-200 py-5 text-center text-xs text-muted dark:border-white/10">
-        © {new Date().getFullYear()} NeuroVortex Edu · Think Deeper. Learn Smarter. Go Further.
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row">
+          <span>© {new Date().getFullYear()} NeuroVortex Edu. Barcha huquqlar himoyalangan.</span>
+          <span>Learn Without Limits</span>
+        </div>
       </div>
     </footer>
   );

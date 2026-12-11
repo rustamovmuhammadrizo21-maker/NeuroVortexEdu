@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/inter";
 @import "katex/dist/katex.min.css";
 @import "highlight.js/styles/github-dark.css";
@@ -35,8 +35,8 @@
   --color-slate-800: var(--color-neutral-800);
   --color-slate-900: var(--color-neutral-900);
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
 }
 
 :root {
@@ -73,13 +73,13 @@ h4 {
 }
 
 @utility card {
-  @apply rounded-2xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-surface dark:shadow-none;
+  @apply rounded-3xl border border-neutral-200/70 bg-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.12)] dark:border-white/10 dark:bg-surface dark:shadow-none;
 }
 @utility glass {
   @apply border border-neutral-200/70 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
   @apply btn bg-electric text-[var(--on-accent)] shadow-md shadow-electric/25 hover:bg-electric-600;
@@ -190,4 +190,34 @@ h4 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ===== Uslub v3 (al-Xorazmiy maktabi saytidan ilhomlangan) ===== */
+@keyframes nv-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--r, 0deg)); }
+}
+@keyframes nv-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes nv-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.nv-float { animation: nv-float 7s ease-in-out infinite; }
+.nv-caret { animation: nv-blink 1s steps(1) infinite; }
+.nv-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.nv-reveal.nv-in { opacity: 1; transform: none; }
+.nv-anim-in { animation: nv-fade-up .7s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-float, .nv-caret, .nv-anim-in { animation: none; }
+  .nv-reveal { opacity: 1; transform: none; transition: none; }
+}
+.nv-soft-shadow { box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.05); }
+.dark .nv-soft-shadow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.nv-hero-bg {
+  background:
+    radial-gradient(60% 70% at 85% 20%, color-mix(in oklab, var(--accent-bright) 22%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, color-mix(in oklab, var(--accent-bright) 12%, transparent), transparent 70%);
 }

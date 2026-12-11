@@ -85,9 +85,9 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
   return (
     <article>
-      <header className="relative overflow-hidden border-b border-neutral-200 dark:border-white/10">
+      <header className="nv-hero-bg relative overflow-hidden bg-light dark:bg-surface">
         <div className="nv-grid pointer-events-none absolute inset-0" />
-        <div className="container-page relative py-10">
+        <div className="container-page relative pt-10 pb-20">
           <Breadcrumbs
             items={[
               ...(course ? [{ href: `/courses/${course.id}`, label: course.title }] : []),
@@ -95,7 +95,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
               { label: lesson.title },
             ]}
           />
-          <h1 className="mt-4 max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl">{lesson.title}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">{lesson.title}</h1>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
             <DifficultyBadge d={lesson.difficulty} />
             <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> {lesson.estimatedMinutes} daqiqa</span>
@@ -105,6 +105,9 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
             )}
           </div>
         </div>
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute -bottom-px left-0 block h-10 w-full text-white sm:h-14 dark:text-black" aria-hidden="true">
+          <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v40Z" fill="currentColor" />
+        </svg>
       </header>
 
       <div className="container-page grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
