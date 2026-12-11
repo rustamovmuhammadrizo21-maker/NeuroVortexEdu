@@ -29,7 +29,7 @@ export default function AdminSettings() {
     setSeed({ busy: true });
     try {
       const r = await authedFetch("/api/admin/seed", { method: "POST" });
-      setSeed({ busy: false, result: Object.entries(r.counts as Record<string, number>).map(([k, v]) => `${k}: ${v}`).join(", ") });
+      setSeed({ busy: false, result: (r.summary as string) ?? JSON.stringify(r.counts) });
     } catch (e) {
       setSeed({ busy: false, error: e instanceof Error ? e.message : String(e) });
     }
