@@ -21,9 +21,7 @@
     { "title": "Khan Academy — Official Digital SAT Prep (bepul)", "url": "https://www.khanacademy.org/digital-sat" }
   ],
   "references": [
-    { "title": "College Board — How the SAT is structured", "url": "https://satsuite.collegeboard.org/in-school-assessments/sat-school-day/structure" },
-    { "title": "College Board — How scores are calculated", "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated" },
-    { "title": "College Board International — Format, content and scoring", "url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring" }
+    { "title": "College Board — How the SAT is structured", "url": "https://satsuite.collegeboard.org/sat" }
   ],
   "quiz": {
     "passingScore": 70,

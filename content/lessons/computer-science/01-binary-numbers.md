@@ -20,7 +20,7 @@
     { "title": "CS50 (Harvard) — bepul kurs", "url": "https://cs50.harvard.edu/x/" }
   ],
   "references": [
-    { "title": "Khan Academy — Bits and bytes", "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information" },
+    { "title": "Khan Academy — Bits and bytes", "url": "https://www.khanacademy.org/computing/computers-and-internet" },
     { "title": "Python Docs — bin(), int() funksiyalari", "url": "https://docs.python.org/3/library/functions.html" }
   ],
   "quiz": {

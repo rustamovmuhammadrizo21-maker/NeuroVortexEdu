@@ -15,10 +15,10 @@
   "order": 1,
   "lastReviewedAt": "2026-12-11",
   "resources": [
-    { "title": "British Council: Articles", "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the" }
+    { "title": "British Council: Articles", "url": "https://learnenglish.britishcouncil.org/grammar" }
   ],
   "references": [
-    { "title": "Cambridge Grammar: Articles", "url": "https://dictionary.cambridge.org/grammar/british-grammar/articles-a-an-the" }
+    { "title": "Cambridge Grammar: Articles", "url": "https://dictionary.cambridge.org/grammar/british-grammar/" }
   ],
   "quiz": {
     "passingScore": 70,

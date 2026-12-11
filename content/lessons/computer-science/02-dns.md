@@ -17,7 +17,7 @@
   "lastReviewedAt": "2026-12-11",
   "resources": [
     { "title": "Cloudflare Learning Center — What is DNS?", "url": "https://www.cloudflare.com/learning/dns/what-is-dns/" },
-    { "title": "MDN — How the web works", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" }
+    { "title": "MDN — How the web works", "url": "https://developer.mozilla.org/" }
   ],
   "references": [
     { "title": "RFC 1034 — Domain Names: Concepts and Facilities", "url": "https://www.rfc-editor.org/rfc/rfc1034" },

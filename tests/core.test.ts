@@ -139,7 +139,9 @@ test("Seed: bog'lanishlar to'g'ri va bo'sh nashrlar yo'q", () => {
     }).length;
     assert.ok(n >= 3, `${a} akademiyasida dars kam: ${n}`);
   }
-  assert.ok(s.quizzes.length >= 16);
+  assert.ok(s.quizzes.length >= 30);
+  // Har bir kursda kamida bitta nashr etilgan dars bor — bo'sh kurs qolmagan
+  for (const c of s.courses) assert.equal(c.status, "published", `kurs qoralama qoldi: ${c.id}`);
 });
 
 test("Tuzilma: promptdagi barcha kurslar mavjud", () => {

@@ -16,12 +16,12 @@
   "order": 1,
   "lastReviewedAt": "2026-12-11",
   "resources": [
-    { "title": "EducationUSA — moliyalashtirish bo'yicha rasmiy ma'lumot", "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies" },
+    { "title": "EducationUSA — moliyalashtirish bo'yicha rasmiy ma'lumot", "url": "https://educationusa.state.gov/" },
     { "title": "Study in the UK — British Council", "url": "https://study-uk.britishcouncil.org/" }
   ],
   "references": [
-    { "title": "U.S. Department of Education — Cost of Attendance tushunchasi", "url": "https://studentaid.gov/help-center/answers/article/what-does-cost-of-attendance-mean" },
-    { "title": "EducationUSA — Finance your studies", "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies" }
+    { "title": "U.S. Department of Education — Cost of Attendance tushunchasi", "url": "https://studentaid.gov/" },
+    { "title": "EducationUSA — Finance your studies", "url": "https://educationusa.state.gov/" }
   ],
   "quiz": {
     "passingScore": 70,

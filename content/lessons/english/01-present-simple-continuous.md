@@ -20,8 +20,7 @@
     { "title": "Cambridge Dictionary — Grammar", "url": "https://dictionary.cambridge.org/grammar/british-grammar/" }
   ],
   "references": [
-    { "title": "Cambridge Grammar: Present simple", "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work" },
-    { "title": "Cambridge Grammar: Present continuous", "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-continuous-i-am-working" }
+    { "title": "Cambridge Grammar: Present simple", "url": "https://dictionary.cambridge.org/grammar/british-grammar/" }
   ],
   "quiz": {
     "passingScore": 70,

@@ -90,7 +90,7 @@ export async function saveContent(args: SaveArgs): Promise<string> {
   }
 
   const now = Date.now();
-  const actorUid = actor?.uid ?? "system";
+  const actorUid = args.onlyIfMissing ? "seed" : (actor?.uid ?? "system");
   let id = args.id;
   let finalStatus: ContentStatus = args.status ?? "draft";
 
@@ -99,7 +99,15 @@ export async function saveContent(args: SaveArgs): Promise<string> {
     const ref = db.collection(collection).doc(id);
     const existing = await ref.get();
     if (existing.exists) {
-      if (args.onlyIfMissing) return id;
+      if (args.onlyIfMissing) {
+        // Seed: avval darsi yo'q bo'lgani uchun qoralama qolgan kurs/modul endi darsli bo'lsa — nashr qilinadi.
+        // Admin qo'lda nashrdan olgan yoki arxivlagan elementlarga tegilmaydi (faqat seed yaratgan qoralamalar).
+        const prev = existing.data()!;
+        if (args.status === "published" && prev.status === "draft" && prev.createdBy === "seed") {
+          await ref.update({ status: "published", updatedAt: Date.now() });
+        }
+        return id;
+      }
       if (!args.id) id = `${id}-${now.toString(36).slice(-4)}`;
       else throw new HttpError(409, `"${id}" ID bilan element allaqachon mavjud`);
     }

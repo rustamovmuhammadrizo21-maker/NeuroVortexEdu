@@ -16,8 +16,7 @@
   "order": 1,
   "lastReviewedAt": "2026-12-11",
   "resources": [
-    { "title": "El-yurt umidi jamg'armasi — rasmiy sayt", "url": "https://eyuf.uz/" },
-    { "title": "my.gov.uz — Davlat ta'lim grantlari (ma'lumot sahifasi)", "url": "https://my.gov.uz/en/life-situations/535" }
+    { "title": "El-yurt umidi jamg'armasi — rasmiy sayt", "url": "https://eyuf.uz/" }
   ],
   "references": [
     { "title": "eyuf.uz — rasmiy sayt", "url": "https://eyuf.uz/" },

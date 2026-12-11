@@ -472,6 +472,471 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. Zinapoya masalasini 1, 2 **yoki 3** pog'onali qadamlar uchun yeching.\n2. Tangalar: qiymatlari `c₁, …, cₖ` bo'lgan tangalar bilan `x` summani yig'ishning minimal tangalar sonini toping. Holat va o'tishni avval so'z bilan yozing.\n3. Fibonacci'ni O(1) qo'shimcha xotira bilan hisoblang (faqat ikkita oxirgi qiymatni saqlang).\n4. AtCoder [Educational DP Contest](https://atcoder.jp/contests/dp) dagi A (Frog 1) masalasini yeching."
  },
  {
+  "id": "what-is-an-algorithm",
+  "module": "at-basics",
+  "title": "Algoritm nima: masalani tahlil qilish va psevdokod",
+  "summary": "Dastur yozishdan oldin yechimni boshda aniq tasavvur qilish kerak. Algoritm — masalani yechish uchun aniq, tartiblangan qadamlar ketma-ketligi. Bu darsda algoritmning xususiyatlarini, masalani tahlil qilish usulini va yechimni psevdokodda yozishni o'rganasiz.",
+  "objectives": [
+   "Algoritmni ta'riflash va uning asosiy xususiyatlarini sanash",
+   "Masalani kirish, chiqish va cheklovlarga ajratish",
+   "Yechimni psevdokodda yozish",
+   "Brute force yechimni tuzish va uni yaxshilash g'oyasini tushunish"
+  ],
+  "tags": [
+   "algorithm",
+   "pseudocode",
+   "problem analysis",
+   "brute force",
+   "beginner"
+  ],
+  "difficulty": "beginner",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "CS50 — Algorithms ma'ruzasi",
+    "url": "https://cs50.harvard.edu/x/"
+   },
+   {
+    "title": "CSES Problem Set — Introductory Problems",
+    "url": "https://cses.fi/problemset/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Competitive Programmer's Handbook, 1–2-boblar",
+    "url": "https://cses.fi/book/book.pdf"
+   },
+   {
+    "title": "MIT OpenCourseWare 6.006 Introduction to Algorithms",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Quyidagilardan qaysi biri algoritmning majburiy xususiyati?",
+     "options": [
+      "Faqat Python'da yozilishi",
+      "Chekli sondagi qadamda tugashi",
+      "Grafik interfeysga ega bo'lishi",
+      "Tasodifiy natija berishi"
+     ],
+     "correctIndex": 1,
+     "explanation": "Algoritm cheklilik xususiyatiga ega: u chekli sondagi qadamdan keyin to'xtashi kerak."
+    },
+    {
+     "id": "q2",
+     "type": "true_false",
+     "prompt": "Psevdokod — kompyuter to'g'ridan-to'g'ri bajaradigan dasturlash tili.",
+     "correctIndex": 1,
+     "explanation": "Psevdokod — odamlar uchun yozilgan, tilga bog'liq bo'lmagan yechim tavsifi. Uni kompyuter bajarmaydi."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Brute force (to'liq tanlash) yondashuvi nimani anglatadi?",
+     "options": [
+      "Barcha mumkin bo'lgan variantlarni tekshirish",
+      "Har doim eng tez yechim",
+      "Faqat rekursiya ishlatish",
+      "Kodni qisqartirish"
+     ],
+     "correctIndex": 0,
+     "explanation": "Brute force barcha variantlarni ko'rib chiqadi. U oddiy va ishonchli, lekin ko'pincha sekin."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Algoritm** — biror masalani yechish uchun bajariladigan **aniq, tartiblangan va chekli** qadamlar ketma-ketligi.\n\nKundalik misol — choy damlash: suvni qaynatish → choynakni chayish → choy solish → qaynoq suv quyish → 5 daqiqa kutish. Har bir qadam aniq, tartibi muhim va jarayon tugaydi.\n\n## Algoritmning xususiyatlari\n\n| Xususiyat | Ma'nosi |\n| --- | --- |\n| **Aniqlik** | Har bir qadam bir xil tushuniladi, noaniqlik yo'q |\n| **Cheklilik** | Chekli sondagi qadamdan keyin tugaydi |\n| **Kirish** | Nol yoki undan ko'p kirish ma'lumoti oladi |\n| **Chiqish** | Kamida bitta natija beradi |\n| **Samaradorlik** | Har bir qadam amalda bajarilishi mumkin |\n\n## Masalani tahlil qilish: 4 savol\n\nKod yozishdan oldin quyidagilarga javob bering:\n\n1. **Kirish nima?** Qanday ma'lumot beriladi va qanday formatda?\n2. **Chiqish nima?** Aynan nimani chiqarish kerak?\n3. **Cheklovlar qanday?** Masalan, `n ≤ 10⁵`, sonlar `|aᵢ| ≤ 10⁹`. Bu qaysi yechim yetarli ekanini ko'rsatadi.\n4. **Chegaraviy holatlar:** n = 1? Barcha sonlar bir xil? Manfiy sonlar?\n\n### Misol masala\n\n> `n` ta butun son berilgan. Ular orasidan **eng katta ikkinchi** turli qiymatni toping. Agar bunday qiymat yo'q bo'lsa, `-1` chiqaring.\n\n- **Kirish:** n va n ta son.\n- **Chiqish:** bitta son.\n- **Chegaraviy holatlar:** barcha sonlar teng → `-1`; n = 1 → `-1`.\n\n## Psevdokod\n\nPsevdokod — yechimni oddiy, tilga bog'liq bo'lmagan ko'rinishda yozish:\n\n```text\nBIRINCHI ← −∞\nIKKINCHI ← −∞\nhar bir x uchun ro'yxatda:\n    agar x > BIRINCHI bo'lsa:\n        IKKINCHI ← BIRINCHI\n        BIRINCHI ← x\n    aks holda agar BIRINCHI > x > IKKINCHI bo'lsa:\n        IKKINCHI ← x\nagar IKKINCHI = −∞ bo'lsa: chiqar −1\naks holda: chiqar IKKINCHI\n```\n\nEndi uni istalgan tilga o'tkazish oson:\n\n```python\ndef ikkinchi_max(a):\n    b1 = b2 = float(\"-inf\")\n    for x in a:\n        if x > b1:\n            b2, b1 = b1, x\n        elif b1 > x > b2:\n            b2 = x\n    return -1 if b2 == float(\"-inf\") else b2\n\nprint(ikkinchi_max([5, 1, 5, 3]))  # 3\nprint(ikkinchi_max([7, 7]))        # -1\n```\n\n## Brute force va optimallashtirish\n\n**Brute force** — barcha variantlarni tekshirish. Masalan, yuqoridagi masalani har bir element uchun \"undan katta nechta turli son bor?\" deb tekshirib yechish mumkin — bu O(n²). Psevdokoddagi yechim esa massivni bir marta aylanadi — O(n).\n\nYaxshi strategiya:\n1. Avval **to'g'ri** brute force yechim yozing.\n2. Uni kichik testlarda tekshiring.\n3. So'ng **tezroq** yechim yozing va ikkalasining javoblarini tasodifiy testlarda solishtiring (stress testing).\n\n## Keng tarqalgan xatolar\n\n1. Masalani to'liq o'qimasdan kod yozishni boshlash.\n2. Chegaraviy holatlarni (bo'sh ro'yxat, bitta element, bir xil qiymatlar) tekshirmaslik.\n3. Cheklovlarga qaramasdan sekin yechim yozish.\n4. Psevdokodni o'tkazib yuborib, birdaniga murakkab kod yozish.\n\n## Xulosa\n\nAlgoritm — aniq, chekli va tartiblangan qadamlar. Yaxshi yechim tahlildan boshlanadi: kirish, chiqish, cheklovlar va chegaraviy holatlar. Psevdokod fikrni tartibga soladi, brute force esa to'g'rilikni tekshirish uchun ishonchli poydevor.\n",
+  "exercises": "1. Choy damlash algoritmini 8–10 qadamda, iloji boricha aniq yozing. Qaysi qadamlarning tartibi muhim?\n2. Massivdagi juft sonlar yig'indisini topish uchun psevdokod yozing, so'ng uni Python yoki C++ ga o'tkazing.\n3. Berilgan so'z palindrom ekanini (oldindan va orqadan bir xil o'qilishini) tekshiradigan algoritmni psevdokodda yozing.\n4. \"Eng katta ikkinchi qiymat\" masalasi uchun O(n²) brute force yozing va uni darsdagi O(n) yechim bilan 100 ta tasodifiy massivda solishtiring."
+ },
+ {
+  "id": "stack-and-queue",
+  "module": "ds-linear",
+  "title": "Stack va Queue: LIFO va FIFO tuzilmalari",
+  "summary": "Stack (stek) va Queue (navbat) — eng ko'p ishlatiladigan ma'lumotlar tuzilmalari. Brauzerdagi \"orqaga\" tugmasi, qavslarni tekshirish, printerdagi navbat va BFS algoritmi aynan shularga asoslangan. Bu darsda ularning ishlash prinsipi, amallari va Python hamda C++ dagi qo'llanishini o'rganasiz.",
+  "objectives": [
+   "LIFO va FIFO tamoyillarini tushuntirish",
+   "Stack va queue asosiy amallari va murakkabligini bilish",
+   "Python va C++ da tayyor tuzilmalardan to'g'ri foydalanish",
+   "Qavslar muvozanati masalasini stack bilan yechish"
+  ],
+  "tags": [
+   "data structures",
+   "stack",
+   "queue",
+   "deque",
+   "python",
+   "c++"
+  ],
+  "difficulty": "beginner",
+  "minutes": 30,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Python Docs — collections.deque",
+    "url": "https://docs.python.org/3/library/collections.html#collections.deque"
+   },
+   {
+    "title": "cppreference — std::stack",
+    "url": "https://en.cppreference.com/w/cpp/container/stack"
+   }
+  ],
+  "references": [
+   {
+    "title": "cppreference — std::queue",
+    "url": "https://en.cppreference.com/w/cpp/container/queue"
+   },
+   {
+    "title": "Python Tutorial — Using lists as stacks and queues",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Stack qaysi tamoyil bo'yicha ishlaydi?",
+     "options": [
+      "FIFO",
+      "LIFO",
+      "Tasodifiy",
+      "Saralangan"
+     ],
+     "correctIndex": 1,
+     "explanation": "LIFO — Last In, First Out: oxirgi qo'shilgan element birinchi olinadi."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh stackka 1, 2, 3 ketma-ket qo'shildi, keyin ikki marta pop qilindi. Stack tepasida qaysi son qoldi?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "Stack bo'sh"
+     ],
+     "correctIndex": 0,
+     "explanation": "3 va 2 olinadi, tepada 1 qoladi."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "Python'da list.pop(0) bilan navbat (queue) qilish katta hajmda samarali.",
+     "correctIndex": 1,
+     "explanation": "list.pop(0) O(n), chunki barcha elementlar suriladi. collections.deque.popleft() O(1)."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Qavslar ketma-ketligi \"([)]\" to'g'rimi?",
+     "options": [
+      "Ha",
+      "Yo'q"
+     ],
+     "correctIndex": 1,
+     "explanation": "'[' ochilgan, lekin ')' bilan yopilmoqda — juftlik mos emas. Stack aynan shuni aniqlaydi."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n- **Stack (stek)** — **LIFO** (*Last In, First Out*) tamoyili: oxirgi qo'yilgan element birinchi olinadi. Ustma-ust qo'yilgan likopchalarni tasavvur qiling — faqat eng ustkisini olasiz.\n- **Queue (navbat)** — **FIFO** (*First In, First Out*) tamoyili: birinchi kelgan birinchi xizmat oladi. Do'kondagi navbat kabi.\n\n## Asosiy amallar va murakkablik\n\n| Tuzilma | Amal | Vazifasi | Murakkablik |\n| --- | --- | --- | --- |\n| Stack | `push(x)` | Tepaga qo'shish | O(1) |\n| Stack | `pop()` | Tepadagini olish | O(1) |\n| Stack | `top()` | Tepadagini ko'rish | O(1) |\n| Queue | `push(x)` / enqueue | Oxiriga qo'shish | O(1) |\n| Queue | `pop()` / dequeue | Boshidan olish | O(1) |\n| Queue | `front()` | Boshidagini ko'rish | O(1) |\n\n```text\nStack:   push 1, push 2, push 3        Queue:  push 1, push 2, push 3\n         ┌───┐                                 boshi → [1, 2, 3] ← oxiri\n         │ 3 │ ← top (pop shu yerdan)          pop → 1 chiqadi\n         │ 2 │\n         │ 1 │\n         └───┘\n```\n\n## Kod misollari\n\n**Python:**\n\n```python\n# Stack — oddiy list yetarli\nstack = []\nstack.append(1); stack.append(2); stack.append(3)\nprint(stack.pop())   # 3\nprint(stack[-1])     # 2 (tepadagi)\n\n# Queue — collections.deque ishlating\nfrom collections import deque\nq = deque()\nq.append(1); q.append(2); q.append(3)\nprint(q.popleft())   # 1\nprint(q[0])          # 2 (boshidagi)\n```\n\n**C++:**\n\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    stack<int> st;\n    st.push(1); st.push(2); st.push(3);\n    cout << st.top() << \"\\n\";  // 3\n    st.pop();\n\n    queue<int> q;\n    q.push(1); q.push(2); q.push(3);\n    cout << q.front() << \"\\n\"; // 1\n    q.pop();\n}\n```\n\n## Real hayotdagi qo'llanish\n\n| Stack | Queue |\n| --- | --- |\n| Brauzerdagi \"Orqaga\" tugmasi | Printer navbati |\n| Matn muharriridagi \"Undo\" | Server so'rovlari navbati |\n| Funksiya chaqiruvlari (call stack) | BFS — graf bo'ylab qidiruv |\n| Qavslarni tekshirish | Vazifalarni rejalashtirish |\n\n## Amaliy misol: qavslar muvozanati\n\n> `()[]{}` belgilaridan iborat satr to'g'ri yopilganmi?\n\nG'oya: ochuvchi qavsni stackka qo'yamiz; yopuvchi qavs kelganda tepadagi qavs unga mos bo'lishi kerak.\n\n```python\ndef togrimi(s):\n    juft = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    st = []\n    for ch in s:\n        if ch in \"([{\":\n            st.append(ch)\n        else:\n            if not st or st[-1] != juft[ch]:\n                return False\n            st.pop()\n    return not st   # oxirida stack bo'sh bo'lishi kerak\n\nprint(togrimi(\"([]{})\"))  # True\nprint(togrimi(\"([)]\"))    # False\nprint(togrimi(\"((\"))      # False\n```\n\nMurakkablik — O(n).\n\n## Keng tarqalgan xatolar\n\n1. **Bo'sh stack/queue dan olish.** C++ da `st.top()` bo'sh stackda aniqlanmagan xatti-harakatga olib keladi — avval `empty()` ni tekshiring.\n2. **Python'da `list.pop(0)` bilan navbat qilish** — O(n). `deque.popleft()` ishlating.\n3. **Qavslar masalasida oxirgi tekshiruvni unutish:** `\"((\"` uchun stack bo'sh emasligini tekshirish kerak.\n\n## Xulosa\n\nStack — LIFO, queue — FIFO. Ikkalasida ham asosiy amallar O(1). Python'da stack uchun `list`, queue uchun `deque`; C++ da `std::stack` va `std::queue` ishlating. Ular ko'plab algoritmlarning, jumladan BFS va DFS ning asosi.\n",
+  "exercises": "1. Satrni stack yordamida teskari tartibda chiqaring.\n2. Brauzer tarixini simulyatsiya qiling: `visit url`, `back`, `forward` buyruqlari uchun ikkita stack ishlating.\n3. Teskari Polsha yozuvidagi ifodani hisoblang: `3 4 + 2 *` → 14.\n4. `n` kishi doira bo'ylab turibdi, har `k`-kishi chiqib ketadi (Iosif masalasi). Oxirgi qolgan kishini queue yordamida toping."
+ },
+ {
+  "id": "breadth-first-search",
+  "module": "ga-traversal",
+  "title": "BFS: graf bo'ylab kenglik bo'yicha qidiruv",
+  "summary": "Ijtimoiy tarmoqda \"do'stingizning do'sti\" qanchalik uzoqda? Labirintdan chiqishning eng qisqa yo'li qaysi? Bunday savollarga BFS (Breadth-First Search) javob beradi. Bu darsda grafni xotirada tasvirlash va vaznsiz grafda eng qisqa masofani BFS bilan topishni o'rganasiz.",
+  "objectives": [
+   "Graf, uch (vertex) va qirra (edge) tushunchalarini bilish",
+   "Grafni qo'shnilik ro'yxati (adjacency list) bilan tasvirlash",
+   "BFS ni queue yordamida yozish",
+   "Vaznsiz grafda eng qisqa masofani topish"
+  ],
+  "tags": [
+   "graphs",
+   "bfs",
+   "shortest path",
+   "queue",
+   "python",
+   "c++"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "CP-Algorithms — Breadth-first search",
+    "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+   },
+   {
+    "title": "CSES — Graph Algorithms bo'limi",
+    "url": "https://cses.fi/problemset/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Competitive Programmer's Handbook, 11–12-boblar",
+    "url": "https://cses.fi/book/book.pdf"
+   },
+   {
+    "title": "CP-Algorithms — BFS",
+    "url": "https://cp-algorithms.com/graph/breadth-first-search.html"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "BFS qaysi ma'lumotlar tuzilmasidan foydalanadi?",
+     "options": [
+      "Stack",
+      "Queue",
+      "Heap",
+      "Hash table"
+     ],
+     "correctIndex": 1,
+     "explanation": "BFS uchlarni navbat (queue) bo'yicha, yaqinroqlarini birinchi qilib ko'rib chiqadi."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "V ta uch va E ta qirrali grafda qo'shnilik ro'yxati bilan BFS murakkabligi qanday?",
+     "options": [
+      "O(V)",
+      "O(V + E)",
+      "O(V · E)",
+      "O(V²·E)"
+     ],
+     "correctIndex": 1,
+     "explanation": "Har bir uch bir marta navbatga tushadi, har bir qirra bir (yoki yo'naltirilmagan bo'lsa ikki) marta ko'riladi."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "BFS vaznli grafda (qirralar uzunligi har xil) ham har doim eng qisqa yo'lni topadi.",
+     "correctIndex": 1,
+     "explanation": "BFS faqat vaznsiz (yoki barcha vaznlar teng) grafda eng qisqa yo'lni kafolatlaydi. Vaznli graf uchun Dijkstra ishlatiladi."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Uchni qachon 'ko'rilgan' deb belgilash to'g'ri?",
+     "options": [
+      "Navbatdan olinganda",
+      "Navbatga qo'shilganda",
+      "Algoritm oxirida",
+      "Hech qachon"
+     ],
+     "correctIndex": 1,
+     "explanation": "Qo'shilish paytida belgilansa, bitta uch navbatga bir necha marta tushmaydi."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n- **Graf** — uchlar (vertices) va ularni bog'lovchi qirralar (edges) to'plami. Masalan: shaharlar va yo'llar, odamlar va do'stlik aloqalari.\n- **BFS (Breadth-First Search, kenglik bo'yicha qidiruv)** — boshlang'ich uchdan boshlab avval barcha qo'shnilarni, keyin ularning qo'shnilarini va hokazo, **qatlam-qatlam** ko'rib chiqadigan algoritm.\n\nSuvga tosh tashlaganingizda to'lqinlar doira-doira tarqaladi — BFS ham shunday \"tarqaladi\".\n\n## Grafni tasvirlash: qo'shnilik ro'yxati\n\n```text\n   1 ── 2 ── 5\n   │    │\n   3 ── 4    6 ── 7\n```\n\n```python\nn = 7\nqirralar = [(1, 2), (1, 3), (2, 4), (3, 4), (2, 5), (6, 7)]\nadj = [[] for _ in range(n + 1)]\nfor u, v in qirralar:\n    adj[u].append(v)\n    adj[v].append(u)     # yo'naltirilmagan graf\n# adj[2] = [1, 4, 5]\n```\n\n## BFS qanday ishlaydi\n\n1. Boshlang'ich uchni navbatga qo'ying, masofasini 0 deb belgilang.\n2. Navbat bo'sh bo'lmaguncha: navbatdan uch `u` ni oling.\n3. `u` ning har bir **ko'rilmagan** qo'shnisi `v` uchun: `dist[v] = dist[u] + 1`, `v` ni navbatga qo'shing.\n\n1-uchdan boshlasak, qatlamlar: `{1}` → `{2, 3}` → `{4, 5}`. 6 va 7 ga yetib bo'lmaydi.\n\n## Kod\n\n**Python:**\n\n```python\nfrom collections import deque\n\ndef bfs(adj, start, n):\n    dist = [-1] * (n + 1)          # -1 = hali ko'rilmagan\n    dist[start] = 0\n    q = deque([start])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist\n\nprint(bfs(adj, 1, 7)[1:])   # [0, 1, 1, 2, 2, -1, -1]\n```\n\n**C++:**\n\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m; cin >> n >> m;\n    vector<vector<int>> adj(n + 1);\n    for (int i = 0; i < m; i++) {\n        int u, v; cin >> u >> v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n    vector<int> dist(n + 1, -1);\n    queue<int> q;\n    dist[1] = 0; q.push(1);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u])\n            if (dist[v] == -1) {\n                dist[v] = dist[u] + 1;\n                q.push(v);\n            }\n    }\n    for (int i = 1; i <= n; i++) cout << dist[i] << \" \";\n}\n```\n\nMurakkablik: **O(V + E)** vaqt va O(V) qo'shimcha xotira.\n\n## Nima uchun BFS eng qisqa yo'lni topadi?\n\nBFS uchlarni masofa bo'yicha o'sish tartibida ko'radi: avval 0, keyin 1, keyin 2 qadam uzoqdagilar. Shuning uchun uch birinchi marta topilganda, unga yetishning eng kam qadamli yo'li topilgan bo'ladi. Bu faqat **barcha qirralar bir xil uzunlikda** bo'lganda to'g'ri.\n\n## Panjara (grid) ustida BFS\n\nLabirint masalalarida har bir katak — uch, qo'shni bo'sh kataklar — qirra:\n\n```python\ndirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n# (r, c) dan qo'shnilar: (r+dr, c+dc), agar panjara ichida va devor emas bo'lsa\n```\n\n## Keng tarqalgan xatolar\n\n1. **Uchni navbatdan olinganda belgilash** — bitta uch navbatga ko'p marta tushadi va dastur sekinlashadi.\n2. **Vaznli grafda BFS ishlatish** — noto'g'ri javob beradi, Dijkstra kerak.\n3. **Bog'lanmagan grafni unutish** — ba'zi uchlarga yetib bo'lmaydi (`-1`).\n4. **Python'da `list.pop(0)`** — `deque` ishlating.\n\n## Xulosa\n\nBFS grafni qatlam-qatlam, queue yordamida aylanib chiqadi va vaznsiz grafda eng qisqa masofani O(V + E) da topadi. U labirintlar, ijtimoiy tarmoqlar va \"eng kam qadam\" masalalarining asosiy vositasi.\n",
+  "exercises": "1. Darsdagi grafda 4-uchdan boshlab BFS qiling. Har bir uchgacha masofani yozing.\n2. BFS ni shunday o'zgartiringki, u 1-uchdan `n`-uchgacha bo'lgan **yo'lning o'zini** ham chiqarsin (`parent` massivi yordamida).\n3. Panjaradagi labirint (`#` — devor, `.` — bo'sh) uchun S dan E gacha eng kam qadamni toping.\n4. Grafdagi bog'langan komponentlar sonini BFS yordamida toping."
+ },
+ {
+  "id": "primes-and-sieve",
+  "module": "nt-primes",
+  "title": "Tub sonlar va Eratosfen elagi",
+  "summary": "Tub sonlar sonlar nazariyasining va kriptografiyaning asosi. Olimpiada masalalarida ko'pincha millionlab sonlar orasidan tub sonlarni tez topish kerak bo'ladi. Bu darsda tub sonni tekshirishning samarali usulini va Eratosfen elagi algoritmini o'rganasiz.",
+  "objectives": [
+   "Tub va murakkab sonlarni ta'riflash",
+   "Tublikni O(√n) da tekshirish",
+   "Eratosfen elagini yozish va uning murakkabligini bilish",
+   "Elak yordamida sonni tub ko'paytuvchilarga ajratish"
+  ],
+  "tags": [
+   "number theory",
+   "primes",
+   "sieve",
+   "math",
+   "python",
+   "c++"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "CP-Algorithms — Sieve of Eratosthenes",
+    "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+   },
+   {
+    "title": "CSES — Mathematics bo'limi",
+    "url": "https://cses.fi/problemset/"
+   }
+  ],
+  "references": [
+   {
+    "title": "CP-Algorithms — Sieve of Eratosthenes",
+    "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+   },
+   {
+    "title": "Competitive Programmer's Handbook, 21-bob (Number theory)",
+    "url": "https://cses.fi/book/book.pdf"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "true_false",
+     "prompt": "1 tub son hisoblanadi.",
+     "correctIndex": 1,
+     "explanation": "Tub son aynan ikkita turli bo'luvchiga (1 va o'ziga) ega. 1 ning bitta bo'luvchisi bor, shuning uchun u tub emas."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "n ning tubligini tekshirish uchun bo'luvchilarni qaysi songacha tekshirish yetarli?",
+     "options": [
+      "n − 1",
+      "n / 2",
+      "√n",
+      "log n"
+     ],
+     "correctIndex": 2,
+     "explanation": "Agar n = a·b bo'lsa, a va b dan biri albatta √n dan katta emas."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Eratosfen elagining murakkabligi qanday?",
+     "options": [
+      "O(n²)",
+      "O(n log log n)",
+      "O(n√n)",
+      "O(2ⁿ)"
+     ],
+     "correctIndex": 1,
+     "explanation": "Elak O(n log log n) vaqtda ishlaydi — amalda deyarli chiziqli."
+    },
+    {
+     "id": "q4",
+     "type": "short_answer",
+     "prompt": "1 dan 30 gacha nechta tub son bor? (son bilan)",
+     "acceptedAnswers": [
+      "10"
+     ],
+     "explanation": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29 — jami 10 ta."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n- **Tub son** — 1 dan katta va faqat ikkita bo'luvchisi (1 va o'zi) bor natural son: 2, 3, 5, 7, 11, 13, …\n- **Murakkab son** — 1 dan katta va tub bo'lmagan son: 4, 6, 8, 9, …\n- **1** na tub, na murakkab.\n\n**Arifmetikaning asosiy teoremasi:** 1 dan katta har bir natural son tub sonlar ko'paytmasi ko'rinishida yagona tarzda yoziladi. Masalan, $360 = 2^3 \\cdot 3^2 \\cdot 5$.\n\n## Tublikni tekshirish: O(√n)\n\nAgar $n = a \\cdot b$ bo'lsa, $a$ va $b$ dan biri $\\sqrt{n}$ dan oshmaydi. Shuning uchun bo'luvchilarni faqat $\\sqrt{n}$ gacha tekshirish yetarli:\n\n```python\ndef tubmi(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:      # i <= sqrt(n), kasr sonlarsiz\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\nprint([x for x in range(1, 31) if tubmi(x)])\n# [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n```\n\n$n = 10^{12}$ uchun ham bor-yo'g'i $10^6$ qadam.\n\n## Eratosfen elagi\n\nAgar **1 dan n gacha barcha** tub sonlar kerak bo'lsa, har birini alohida tekshirish sekin. Elak g'oyasi:\n\n1. 2 dan n gacha barcha sonlarni \"tub\" deb belgilang.\n2. Eng kichik belgilangan son `p` ni oling — u tub.\n3. `p` ning barcha karralilarini (`p²` dan boshlab) \"tub emas\" deb o'chiring.\n4. Keyingi o'chirilmagan songa o'ting va `p² > n` bo'lguncha takrorlang.\n\n```text\n2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20\np=2: 4, 6, 8, 10, 12, 14, 16, 18, 20 o'chiriladi\np=3: 9, 15 o'chiriladi (6, 12, 18 allaqachon o'chgan)\np=5: 25 > 20 — to'xtaymiz\nQolganlar: 2 3 5 7 11 13 17 19\n```\n\nNega `p²` dan? Chunki `p` ning undan kichik karralilari (`2p`, `3p`, …) kichikroq tub sonlar tomonidan allaqachon o'chirilgan.\n\n**Python:**\n\n```python\ndef elak(n):\n    tub = [True] * (n + 1)\n    tub[0] = tub[1] = False\n    p = 2\n    while p * p <= n:\n        if tub[p]:\n            for k in range(p * p, n + 1, p):\n                tub[k] = False\n        p += 1\n    return [i for i in range(n + 1) if tub[i]]\n\nprint(len(elak(10**6)))   # 78498\n```\n\n**C++:**\n\n```cpp\nvector<bool> tub(n + 1, true);\ntub[0] = tub[1] = false;\nfor (long long p = 2; p * p <= n; p++)\n    if (tub[p])\n        for (long long k = p * p; k <= n; k += p)\n            tub[k] = false;\n```\n\nMurakkablik: **O(n log log n)** vaqt, O(n) xotira. $n = 10^7$ gacha C++ da bemalol ishlaydi.\n\n## Bonus: eng kichik tub bo'luvchi (SPF)\n\nElakda har bir son uchun uning eng kichik tub bo'luvchisini saqlasak, istalgan sonni O(log n) da ko'paytuvchilarga ajratish mumkin:\n\n```python\ndef spf_elak(n):\n    spf = list(range(n + 1))\n    p = 2\n    while p * p <= n:\n        if spf[p] == p:\n            for k in range(p * p, n + 1, p):\n                if spf[k] == k:\n                    spf[k] = p\n        p += 1\n    return spf\n\nspf = spf_elak(1000)\nx, kop = 360, []\nwhile x > 1:\n    kop.append(spf[x]); x //= spf[x]\nprint(kop)   # [2, 2, 2, 3, 3, 5]\n```\n\n## Keng tarqalgan xatolar\n\n1. **1 ni tub deb hisoblash.**\n2. **`i <= sqrt(n)` ni kasr son bilan yozish** — yaxlitlash xatolari. `i * i <= n` ishlating (C++ da `long long`).\n3. **`p * p` overflow** — katta n da `int` yetmaydi.\n4. **Juda katta n (10⁹) uchun elak** — xotiraga sig'maydi; bunday holda √n gacha tekshirish yoki segmentli elak kerak.\n\n## Xulosa\n\nBitta sonni tekshirish uchun √n gacha bo'luvchilarni ko'rish yetarli. Ko'p sonlar uchun Eratosfen elagi barcha tub sonlarni O(n log log n) da topadi, SPF varianti esa tez ko'paytuvchilarga ajratish imkonini beradi.\n",
+  "exercises": "1. 1 dan 100 gacha tub sonlarni elak bilan toping. Nechta chiqdi? (Javob: 25)\n2. Berilgan n (n ≤ 10¹²) uchun barcha tub ko'paytuvchilarini √n usulida toping.\n3. 10⁶ gacha bo'lgan \"egizak tub sonlar\" (farqi 2 ga teng juftliklar, masalan 11 va 13) sonini toping.\n4. `q` ta so'rov: har bir so'rovda [l, r] oraliqdagi tub sonlar sonini toping. *Maslahat: elak + prefix sum.*"
+ },
+ {
+  "id": "cp-platforms-roadmap",
+  "module": "cpe-platforms",
+  "title": "Sport dasturlash platformalari va o'rganish yo'l xaritasi",
+  "summary": "Sport dasturlashni qayerdan boshlash kerak? Codeforces, AtCoder, LeetCode, CSES — ularning farqi nimada? ICPC va IOI qanday olimpiadalar? Bu dars platformalar, musobaqa formatlari va reyting tizimlari bilan tanishtirib, bosqichma-bosqich amaliy yo'l xaritasini beradi.",
+  "objectives": [
+   "Asosiy platformalar va ularning maqsadini farqlash",
+   "ICPC va IOI olimpiadalarini bilish",
+   "Online judge hukmlarini (AC, WA, TLE …) tushunish",
+   "O'zingiz uchun realistik o'rganish rejasini tuzish"
+  ],
+  "tags": [
+   "competitive programming",
+   "codeforces",
+   "atcoder",
+   "leetcode",
+   "icpc",
+   "ioi",
+   "roadmap"
+  ],
+  "difficulty": "beginner",
+  "minutes": 20,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Codeforces",
+    "url": "https://codeforces.com/"
+   },
+   {
+    "title": "AtCoder",
+    "url": "https://atcoder.jp/"
+   },
+   {
+    "title": "CSES Problem Set",
+    "url": "https://cses.fi/problemset/"
+   },
+   {
+    "title": "USACO Guide",
+    "url": "https://usaco.guide/"
+   }
+  ],
+  "references": [
+   {
+    "title": "ICPC — rasmiy sayt",
+    "url": "https://icpc.global/"
+   },
+   {
+    "title": "IOI — rasmiy sayt",
+    "url": "https://ioinformatics.org/"
+   },
+   {
+    "title": "LeetCode",
+    "url": "https://leetcode.com/"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "IOI kimlar uchun mo'ljallangan?",
+     "options": [
+      "Universitet talabalari jamoalari uchun",
+      "Maktab o'quvchilari uchun",
+      "Professional dasturchilar uchun",
+      "Faqat o'qituvchilar uchun"
+     ],
+     "correctIndex": 1,
+     "explanation": "IOI — maktab o'quvchilari uchun Xalqaro informatika olimpiadasi. ICPC esa universitet talabalari jamoalari uchun."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Online judge'da \"TLE\" nimani anglatadi?",
+     "options": [
+      "Noto'g'ri javob",
+      "Vaqt chegarasidan oshib ketdi",
+      "Kompilyatsiya xatosi",
+      "Xotira chegarasidan oshdi"
+     ],
+     "correctIndex": 1,
+     "explanation": "TLE — Time Limit Exceeded: dastur belgilangan vaqtda tugamadi. Odatda samaraliroq algoritm kerak."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "Musobaqadan keyin editorial (rasmiy yechim tahlili)ni o'qish o'rganishning muhim qismi.",
+     "correctIndex": 0,
+     "explanation": "Yecha olmagan masalalaringizni editorial bilan tahlil qilish — eng tez o'sish usullaridan biri."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Sport (competitive) dasturlash** — algoritmik masalalarni cheklangan vaqtda to'g'ri va samarali yechish bo'yicha musobaqa. Yechimlar **online judge** — avtomatik tekshiruvchi tizim tomonidan yashirin testlarda tekshiriladi.\n\n## Asosiy platformalar\n\n| Platforma | Nima uchun yaxshi | Kim uchun |\n| --- | --- | --- |\n| [Codeforces](https://codeforces.com/) | Muntazam reytingli raundlar, katta hamjamiyat, editoriallar | Boshlang'ichdan yuqorigacha |\n| [AtCoder](https://atcoder.jp/) | Sifatli, aniq shartli masalalar; ABC raundlari boshlovchilarga qulay | Boshlang'ich va o'rta |\n| [CSES Problem Set](https://cses.fi/problemset/) | Mavzular bo'yicha tartiblangan klassik masalalar | Mavzularni tizimli o'rganish |\n| [LeetCode](https://leetcode.com/) | Texnik intervyu uslubidagi masalalar | Ishga tayyorgarlik |\n| [USACO Guide](https://usaco.guide/) | Bepul tuzilgan o'quv dasturi va izohlar | Maktab o'quvchilari |\n\n## Olimpiadalar\n\n- **IOI (International Olympiad in Informatics)** — maktab o'quvchilari uchun xalqaro olimpiada. Ishtirokchilar odatda milliy tanlovlar orqali saralanadi.\n- **ICPC (International Collegiate Programming Contest)** — universitet talabalari uchun jamoaviy musobaqa: uch kishilik jamoa bitta kompyuterda ishlaydi.\n\nTanlov tartibi va muddatlarini har doim rasmiy saytlar va milliy tashkilotchilardan tekshiring.\n\n## Online judge hukmlari\n\n| Hukm | Ma'nosi | Odatiy sabab |\n| --- | --- | --- |\n| **AC** — Accepted | Barcha testlar o'tdi ✅ | — |\n| **WA** — Wrong Answer | Noto'g'ri javob | Mantiqiy xato, chegaraviy holat |\n| **TLE** — Time Limit Exceeded | Vaqt yetmadi | Sekin algoritm, sekin kirish/chiqish |\n| **MLE** — Memory Limit Exceeded | Xotira yetmadi | Juda katta massivlar |\n| **RE** — Runtime Error | Dastur yiqildi | Massiv chegarasidan chiqish, nolga bo'lish |\n| **CE** — Compilation Error | Kompilyatsiya xatosi | Sintaksis, noto'g'ri til tanlangan |\n\n## Musobaqa formatlari va reyting\n\n- **Individual raundlar** (Codeforces, AtCoder): odatda 2–3 soat, bir nechta masala, qiyinlik o'sib boradi.\n- **Jarima tizimi:** ko'p platformalarda noto'g'ri urinishlar va vaqt natijaga ta'sir qiladi — aniq qoidalar platformaga bog'liq.\n- **Reyting:** har bir reytingli musobaqadan keyin natijangizga qarab o'zgaradi. Reyting — o'sishni o'lchash vositasi, maqsad emas.\n\n## Amaliy yo'l xaritasi\n\n| Bosqich | Mavzular | Amaliyot |\n| --- | --- | --- |\n| **1. Asoslar** (1–2 oy) | Bitta til (C++ yoki Python), kirish/chiqish, shart, sikl, massiv, satr | CSES Introductory, AtCoder ABC ning A–B masalalari |\n| **2. Asosiy algoritmlar** (2–3 oy) | Saralash, binary search, prefix sum, two pointers, greedy, Big O | Codeforces Div. 3/4, AtCoder ABC C masalalari |\n| **3. O'rta daraja** (3–6 oy) | Rekursiya, DP asoslari, BFS/DFS, sonlar nazariyasi | CSES DP va Graph bo'limlari, AtCoder Educational DP |\n| **4. Chuqurlashish** | Dijkstra, DSU, segment tree, murakkab DP | Div. 2 raundlari, virtual musobaqalar |\n\n### Kundalik odatlar\n\n1. **Har kuni oz-ozdan** — bir kunda 10 ta emas, har kuni 1–2 ta masala.\n2. **Darajangizdan biroz qiyinroq masalalar** tanlang.\n3. **30–45 daqiqa** urinib ko'ring, keyin editorialni o'qing va masalani **o'zingiz qaytadan yozing**.\n4. **Xatolar daftari** yuriting: qaysi g'oyani bilmagansiz?\n5. **Musobaqalarda muntazam qatnashing** — bosim ostida ishlash ham ko'nikma.\n\n## Mualliflik huquqi haqida\n\nPlatformalardagi masala shartlari ularning mualliflariga tegishli. Ularni ko'chirib tarqatmang — havolasini ulashing. NeuroVortex darslaridagi mashqlar original holda yozilgan.\n\n## Keng tarqalgan xatolar\n\n1. Faqat oson masalalarni yechib, \"comfort zone\" da qolish.\n2. Editorialni darhol o'qish — avval o'zingiz o'ylang.\n3. Reytingga haddan tashqari e'tibor berish.\n4. Bir vaqtda ko'p tilni o'rganishga urinish.\n\n## Xulosa\n\nBoshlash uchun bitta til, bitta asosiy platforma va muntazam reja yetarli. CSES mavzularni tizimli o'rgatadi, Codeforces va AtCoder musobaqa tajribasini beradi. Eng muhimi — izchillik va har bir yechilmagan masaladan saboq olish.\n",
+  "exercises": "1. Codeforces va AtCoder'da hisob oching va profilingizni sozlang.\n2. CSES Introductory Problems bo'limidan dastlabki 5 ta masalani yeching.\n3. Keyingi bir hafta ichidagi bitta AtCoder ABC yoki Codeforces Div. 3/4 raundida qatnashing. Natijangizni va yecha olmagan masalalar editorialini tahlil qiling.\n4. Yuqoridagi jadval asosida o'zingiz uchun 3 oylik haftalik reja tuzing."
+ },
+ {
   "id": "binary-number-system",
   "module": "csf-data",
   "title": "Ikkilik sanoq sistemasi: kompyuter sonlarni qanday ko'radi",
@@ -506,7 +971,7 @@ export const LESSONS: RawLesson[] = [
   "references": [
    {
     "title": "Khan Academy — Bits and bytes",
-    "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information"
+    "url": "https://www.khanacademy.org/computing/computers-and-internet"
    },
    {
     "title": "Python Docs — bin(), int() funksiyalari",
@@ -593,7 +1058,7 @@ export const LESSONS: RawLesson[] = [
    },
    {
     "title": "MDN — How the web works",
-    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+    "url": "https://developer.mozilla.org/"
    }
   ],
   "references": [
@@ -854,6 +1319,295 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. Python'da `hashlib.sha256` yordamida \"NeuroVortex\" va \"neurovortex\" so'zlarining xeshlarini hisoblang. Natijalar qanchalik farq qiladi?\n2. Quyidagi vaziyatlarning har biri uchun shifrlash yoki xeshlashdan qaysi biri kerakligini va nima uchunligini yozing: (a) parol saqlash, (b) maxfiy xat yuborish, (c) yuklab olingan faylni tekshirish, (d) noutbuk diskini himoyalash.\n3. OWASP Password Storage Cheat Sheet'ni o'qing va parollarni saqlash bo'yicha 3 ta asosiy tavsiyani o'z so'zlaringiz bilan yozing."
  },
  {
+  "id": "propositional-logic",
+  "module": "mcs-discrete",
+  "title": "Mantiq asoslari: mulohazalar va haqiqat jadvallari",
+  "summary": "Har bir `if` sharti, qidiruv filtri va raqamli sxema mantiqqa asoslanadi. Bu darsda mulohaza nima ekanini, AND, OR, NOT va implikatsiya amallarini, haqiqat jadvallarini hamda De Morgan qonunlarini o'rganasiz va ularni dasturlashda qo'llashni ko'rasiz.",
+  "objectives": [
+   "Mulohaza (proposition) tushunchasini bilish",
+   "AND, OR, NOT, XOR va implikatsiya amallarini qo'llash",
+   "Haqiqat jadvalini tuzish",
+   "De Morgan qonunlari bilan shartlarni soddalashtirish"
+  ],
+  "tags": [
+   "logic",
+   "discrete math",
+   "boolean",
+   "truth table",
+   "de morgan"
+  ],
+  "difficulty": "beginner",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "MIT OCW 6.042J Mathematics for Computer Science",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+   },
+   {
+    "title": "Khan Academy — Computing",
+    "url": "https://www.khanacademy.org/computing"
+   }
+  ],
+  "references": [
+   {
+    "title": "MIT OCW 6.042J — Mathematics for Computer Science (ma'ruzalar va kitob)",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+   },
+   {
+    "title": "Python Docs — Boolean operations",
+    "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "p = rost, q = yolg'on bo'lsa, p AND q nimaga teng?",
+     "options": [
+      "Rost",
+      "Yolg'on"
+     ],
+     "correctIndex": 1,
+     "explanation": "AND faqat ikkala qism ham rost bo'lganda rost."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "p → q (agar p bo'lsa, u holda q) qachon yolg'on?",
+     "options": [
+      "p rost, q rost",
+      "p rost, q yolg'on",
+      "p yolg'on, q rost",
+      "p yolg'on, q yolg'on"
+     ],
+     "correctIndex": 1,
+     "explanation": "Implikatsiya faqat shart bajarilib (p rost), natija bajarilmaganda (q yolg'on) yolg'on."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "De Morgan qonuniga ko'ra NOT (p OR q) nimaga teng?",
+     "options": [
+      "NOT p OR NOT q",
+      "NOT p AND NOT q",
+      "p AND q",
+      "p OR q"
+     ],
+     "correctIndex": 1,
+     "explanation": "¬(p ∨ q) ≡ ¬p ∧ ¬q."
+    },
+    {
+     "id": "q4",
+     "type": "short_answer",
+     "prompt": "3 ta mulohazali ifoda uchun haqiqat jadvalida nechta qator bo'ladi? (son bilan)",
+     "acceptedAnswers": [
+      "8"
+     ],
+     "explanation": "Har bir mulohaza 2 qiymat oladi: 2³ = 8."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Mulohaza (proposition)** — rost (**1**, *true*) yoki yolg'on (**0**, *false*) bo'la oladigan darak gap.\n\n- *\"Toshkent — O'zbekiston poytaxti.\"* — mulohaza (rost).\n- *\"5 > 8\"* — mulohaza (yolg'on).\n- *\"Soat necha?\"* — mulohaza emas (savol).\n- *\"x > 3\"* — x noma'lum bo'lsa, mulohaza emas (predikat).\n\n## Mantiqiy amallar\n\n| Amal | Belgisi | Python | C++ | Ma'nosi |\n| --- | --- | --- | --- | --- |\n| Inkor (NOT) | ¬p | `not p` | `!p` | Teskari qiymat |\n| Konyunksiya (AND) | p ∧ q | `p and q` | `p && q` | Ikkalasi ham rost |\n| Dizyunksiya (OR) | p ∨ q | `p or q` | `p \\|\\| q` | Kamida bittasi rost |\n| Istisno qiluvchi YOKI (XOR) | p ⊕ q | `p != q` | `p != q` | Aynan bittasi rost |\n| Implikatsiya | p → q | `(not p) or q` | `!p \\|\\| q` | \"Agar p bo'lsa, q\" |\n\n## Haqiqat jadvali\n\n`n` ta mulohaza uchun $2^n$ ta qator bo'ladi.\n\n| p | q | ¬p | p ∧ q | p ∨ q | p ⊕ q | p → q |\n| --- | --- | --- | --- | --- | --- | --- |\n| 0 | 0 | 1 | 0 | 0 | 0 | 1 |\n| 0 | 1 | 1 | 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 | 1 | 1 | 0 |\n| 1 | 1 | 0 | 1 | 1 | 0 | 1 |\n\n### Implikatsiyani tushunish\n\n*\"Agar yomg'ir yog'sa (p), men soyabon olaman (q).\"* Bu va'da **faqat** yomg'ir yog'ib, soyabon olmasam buziladi. Yomg'ir yog'masa, soyabon olsam ham, olmasam ham va'da buzilmagan — shuning uchun p = 0 bo'lgan qatorlarda natija 1.\n\n## De Morgan qonunlari\n\n$$\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$$\n$$\\neg(p \\lor q) \\equiv \\neg p \\land \\neg q$$\n\n**Dasturdagi misol.** \"Foydalanuvchi admin ham, muallif ham **emas**\":\n\n```python\n# Bir xil ma'noli ikki yozuv:\nif not (role == \"admin\" or role == \"contributor\"):\n    print(\"Ruxsat yo'q\")\n\nif role != \"admin\" and role != \"contributor\":\n    print(\"Ruxsat yo'q\")\n```\n\n## Haqiqat jadvalini kod bilan tuzish\n\n```python\nfrom itertools import product\n\nprint(\"p q | p→q  ¬(p∧q)  ¬p∨¬q\")\nfor p, q in product([False, True], repeat=2):\n    imp = (not p) or q\n    a = not (p and q)\n    b = (not p) or (not q)\n    print(int(p), int(q), \"|\", int(imp), \"    \", int(a), \"     \", int(b))\n# oxirgi ikki ustun har doim teng — De Morgan qonuni tasdiqlandi\n```\n\n## Muhim tushunchalar\n\n- **Tavtologiya** — har doim rost ifoda: $p \\lor \\neg p$.\n- **Ziddiyat** — har doim yolg'on ifoda: $p \\land \\neg p$.\n- **Ekvivalentlik** — barcha qatorlarda bir xil natija beruvchi ifodalar.\n\n## Keng tarqalgan xatolar\n\n1. **Kundalik \"yoki\" ni XOR deb tushunish.** Mantiqdagi OR — \"kamida bittasi\", ikkalasi ham bo'lishi mumkin.\n2. **Inkorni noto'g'ri tarqatish:** ¬(p ∧ q) ni ¬p ∧ ¬q deb yozish — xato, to'g'risi ¬p ∨ ¬q.\n3. **p → q ni q → p bilan aralashtirish.** \"Yomg'ir yog'sa, yo'l ho'l\" rost bo'lsa ham, \"yo'l ho'l bo'lsa, yomg'ir yoqqan\" shart emas.\n\n## Xulosa\n\nMantiq — rost/yolg'on qiymatlar bilan ishlash qoidalari. AND, OR, NOT, XOR va implikatsiya haqiqat jadvallari bilan aniq ta'riflanadi. De Morgan qonunlari murakkab shartlarni soddalashtiradi va dasturdagi xatolarni kamaytiradi.\n",
+  "exercises": "1. $(p \\lor q) \\land \\neg p$ uchun haqiqat jadvalini tuzing. U qachon rost?\n2. $p \\to q$ va $\\neg q \\to \\neg p$ ekvivalent ekanini haqiqat jadvali bilan isbotlang.\n3. Shartni De Morgan yordamida soddalashtiring: `not (age < 13 or not has_consent)`.\n4. Kod yozing: 3 ta mulohaza uchun $(p \\land q) \\lor \\neg r$ ning to'liq haqiqat jadvalini chiqaring (8 qator)."
+ },
+ {
+  "id": "ai-and-ml-types",
+  "module": "ai-intro",
+  "title": "Sun'iy intellekt va mashinali o'qitish turlari",
+  "summary": "Sun'iy intellekt (SI), mashinali o'qitish, chuqur o'qitish — bu atamalar ko'p ishlatiladi, lekin ko'pincha aralashtiriladi. Bu darsda ularning o'zaro bog'liqligini hamda mashinali o'qitishning uch asosiy turini — supervised, unsupervised va reinforcement learning — oddiy misollar bilan o'rganasiz.",
+  "objectives": [
+   "SI, mashinali o'qitish va chuqur o'qitish farqini tushuntirish",
+   "Supervised, unsupervised va reinforcement learning ni farqlash",
+   "Har bir tur uchun real misol keltirish",
+   "SI tizimlarining cheklovlari haqida tanqidiy fikrlash"
+  ],
+  "tags": [
+   "artificial intelligence",
+   "machine learning",
+   "supervised",
+   "unsupervised",
+   "reinforcement learning"
+  ],
+  "difficulty": "beginner",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Google — Machine Learning Crash Course (bepul)",
+    "url": "https://developers.google.com/machine-learning/crash-course"
+   },
+   {
+    "title": "Elements of AI (bepul onlayn kurs)",
+    "url": "https://www.elementsofai.com/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Google Developers — Machine Learning Crash Course",
+    "url": "https://developers.google.com/machine-learning/crash-course"
+   },
+   {
+    "title": "scikit-learn — User Guide (supervised va unsupervised learning)",
+    "url": "https://scikit-learn.org/stable/user_guide.html"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Elektron pochtani \"spam\" yoki \"spam emas\" deb tasniflash uchun yorliqli misollar bilan o'qitilgan model qaysi turga kiradi?",
+     "options": [
+      "Supervised learning",
+      "Unsupervised learning",
+      "Reinforcement learning",
+      "Hech qaysi"
+     ],
+     "correctIndex": 0,
+     "explanation": "Har bir misolning to'g'ri javobi (yorlig'i) berilgan — bu supervised learning."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Mijozlarni oldindan berilgan toifalarsiz, xarid odatlariga ko'ra guruhlarga ajratish qaysi tur?",
+     "options": [
+      "Supervised",
+      "Unsupervised",
+      "Reinforcement",
+      "Rule-based"
+     ],
+     "correctIndex": 1,
+     "explanation": "Yorliqlar yo'q, model o'zi o'xshash guruhlarni (klasterlarni) topadi."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Reinforcement learning'da agent nimadan o'rganadi?",
+     "options": [
+      "Yorliqli ma'lumotlardan",
+      "Atrof-muhitdan oladigan mukofot va jazodan",
+      "Faqat qoidalardan",
+      "Tasodifan"
+     ],
+     "correctIndex": 1,
+     "explanation": "Agent harakat qiladi, mukofot yoki jarima oladi va jami mukofotni oshirishga intiladi."
+    },
+    {
+     "id": "q4",
+     "type": "true_false",
+     "prompt": "Har qanday mashinali o'qitish chuqur o'qitish (deep learning) hisoblanadi.",
+     "correctIndex": 1,
+     "explanation": "Aksincha: chuqur o'qitish mashinali o'qitishning bir qismi. Masalan, qaror daraxtlari ham ML, lekin deep learning emas."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n- **Sun'iy intellekt (Artificial Intelligence, AI)** — odatda inson aqlini talab qiladigan vazifalarni (tushunish, rejalashtirish, qaror qabul qilish, tilni qayta ishlash) bajaruvchi kompyuter tizimlarini yaratish sohasi.\n- **Mashinali o'qitish (Machine Learning, ML)** — SI ning bir yo'nalishi: tizim har bir qoidani dasturchi yozib bermasdan, **ma'lumotlardan qonuniyatlarni o'rganadi**.\n- **Chuqur o'qitish (Deep Learning)** — ML ning ko'p qatlamli **neyron tarmoqlar**dan foydalanadigan qismi.\n\n```text\n┌──────────────── Sun'iy intellekt ────────────────┐\n│   ┌────────── Mashinali o'qitish ──────────┐      │\n│   │      ┌──── Chuqur o'qitish ────┐       │      │\n│   │      │  neyron tarmoqlar, LLM  │       │      │\n│   │      └─────────────────────────┘       │      │\n│   └────────────────────────────────────────┘      │\n└───────────────────────────────────────────────────┘\n```\n\n## Oddiy dasturlash va mashinali o'qitish\n\n| Oddiy dasturlash | Mashinali o'qitish |\n| --- | --- |\n| Qoidalar + ma'lumot → **javob** | Ma'lumot + javoblar → **qoidalar (model)** |\n| \"Agar xatda 'yutuq' so'zi bo'lsa — spam\" | Minglab spam va oddiy xatlardan model o'zi belgilarni topadi |\n\n## Mashinali o'qitishning uch turi\n\n### 1. Supervised learning (o'qituvchili o'qitish)\nHar bir misol bilan **to'g'ri javob (yorliq, label)** beriladi.\n\n- **Klassifikatsiya** — toifani bashorat qilish: spam / spam emas, rasmda mushuk bormi?\n- **Regressiya** — sonni bashorat qilish: uy narxi, ertangi harorat.\n\n### 2. Unsupervised learning (o'qituvchisiz o'qitish)\nYorliqlar **yo'q**. Model ma'lumotdagi tuzilmani o'zi topadi.\n\n- **Klasterlash** — o'xshash mijozlarni guruhlash.\n- **O'lchamni kamaytirish** — ko'p belgili ma'lumotni soddalashtirish.\n\n### 3. Reinforcement learning (mustahkamlovchi o'qitish)\n**Agent** muhitda harakat qiladi, har bir harakat uchun **mukofot** yoki **jarima** oladi va uzoq muddatda jami mukofotni oshirishni o'rganadi.\n\n- O'yin o'ynashni o'rganuvchi dasturlar.\n- Robot harakatini boshqarish.\n\n| | Supervised | Unsupervised | Reinforcement |\n| --- | --- | --- | --- |\n| Ma'lumot | Yorliqli | Yorliqsiz | Muhit bilan o'zaro ta'sir |\n| Maqsad | Javobni bashorat qilish | Tuzilmani topish | Mukofotni oshirish |\n| Misol | Spam filtri | Mijozlar segmentatsiyasi | O'yin agenti |\n\n## Neyron tarmoqlar va LLM — qisqacha\n\n**Neyron tarmoq** — ko'plab oddiy hisoblash birliklaridan (neyronlardan) iborat qatlamlar. Har bir bog'lanishning **og'irligi** bor va o'qitish jarayonida bu og'irliklar xatoni kamaytiradigan qilib sozlanadi.\n\n**Katta til modellari (LLM)** — juda katta matn to'plamlarida o'qitilgan, matndagi keyingi qismni bashorat qilishga asoslangan neyron tarmoqlar. Ular matn yozish, tarjima qilish va savollarga javob berishda ishlatiladi.\n\n## Tanqidiy fikrlash: SI ning cheklovlari\n\n1. **Ma'lumot sifati.** Model o'rgangan ma'lumot qanday bo'lsa, xatolari ham shunday bo'ladi.\n2. **Xolislik (bias).** Ma'lumotdagi noto'g'ri munosabatlar modelga o'tishi mumkin.\n3. **Xatolar.** Til modellari ishonchli ohangda noto'g'ri ma'lumot berishi mumkin — muhim faktlarni tekshiring.\n4. **Maxfiylik.** Shaxsiy ma'lumotlarni SI xizmatlariga kiritishdan oldin o'ylang.\n\n## Keng tarqalgan xatolar (tushunchalarda)\n\n1. SI, ML va deep learning ni bir narsa deb o'ylash.\n2. \"Model o'zi hamma narsani biladi\" deb hisoblash — u faqat o'rgangan ma'lumotdan qonuniyat chiqaradi.\n3. Klasterlashni klassifikatsiya bilan aralashtirish (yorliq bor-yo'qligi farqi).\n\n## Xulosa\n\nSI — keng soha, ML — ma'lumotdan o'rganadigan qismi, deep learning — neyron tarmoqlarga asoslangan qismi. ML ning uch asosiy turi bor: supervised (yorliqli), unsupervised (yorliqsiz) va reinforcement (mukofot orqali). SI natijalariga doimo tanqidiy yondashing.\n",
+  "exercises": "1. Har bir vazifani supervised, unsupervised yoki reinforcement turiga ajrating: (a) rasmdagi raqamni tanish, (b) yangiliklarni mavzular bo'yicha avtomatik guruhlash, (c) shaxmat o'ynashni o'rganish, (d) kvartira narxini bashorat qilish.\n2. Kundalik hayotingizda SI ishlatiladigan 5 ta joyni toping va qaysi turga kirishini taxmin qiling.\n3. Spam filtri uchun qanday ma'lumot va qanday yorliqlar kerak bo'lishini yozing. Qanday xolislik muammosi paydo bo'lishi mumkin?"
+ },
+ {
+  "id": "overfitting-underfitting",
+  "module": "ml-training",
+  "title": "Training, validation va test: overfitting va underfitting",
+  "summary": "Imtihon savollarini yodlab olgan o'quvchi yangi savolga javob bera olmaydi. Mashinali o'qitish modellari ham shunday — o'qitish ma'lumotini \"yodlab\" olishi mumkin. Bu darsda ma'lumotni train/validation/test qismlarga bo'lishni, overfitting va underfittingni aniqlash va oldini olishni o'rganasiz.",
+  "objectives": [
+   "Dataset, features va labels tushunchalarini bilish",
+   "Ma'lumotni training, validation va test qismlarga ajratish sababini tushuntirish",
+   "Overfitting va underfittingni xatolar orqali aniqlash",
+   "Ularning oldini olish usullarini bilish"
+  ],
+  "tags": [
+   "machine learning",
+   "overfitting",
+   "underfitting",
+   "validation",
+   "train test split",
+   "python"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Google ML Crash Course — Overfitting",
+    "url": "https://developers.google.com/machine-learning/crash-course"
+   },
+   {
+    "title": "scikit-learn — Cross-validation",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+   }
+  ],
+  "references": [
+   {
+    "title": "scikit-learn — Cross-validation: evaluating estimator performance",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+   },
+   {
+    "title": "scikit-learn — Underfitting vs. Overfitting (rasmiy misol)",
+    "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Training xatosi juda past, validation xatosi esa ancha yuqori. Bu nimani bildiradi?",
+     "options": [
+      "Underfitting",
+      "Overfitting",
+      "Ideal model",
+      "Ma'lumot yo'q"
+     ],
+     "correctIndex": 1,
+     "explanation": "Model o'qitish ma'lumotini yodlab olgan, lekin yangi ma'lumotga umumlashtira olmayapti — overfitting."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Test to'plamidan qachon foydalanish kerak?",
+     "options": [
+      "Har bir sozlashdan keyin",
+      "Faqat oxirida, yakuniy baholash uchun",
+      "O'qitish uchun",
+      "Hech qachon"
+     ],
+     "correctIndex": 1,
+     "explanation": "Test to'plami model sozlash jarayonida ishlatilmaydi, aks holda baho haddan tashqari optimistik bo'ladi."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Training va validation xatolari ikkalasi ham yuqori. Eng ehtimolli sabab?",
+     "options": [
+      "Overfitting",
+      "Underfitting — model juda sodda",
+      "Test to'plami kichik",
+      "Hammasi joyida"
+     ],
+     "correctIndex": 1,
+     "explanation": "Model hatto o'qitish ma'lumotidagi qonuniyatni ham ushlay olmayapti — underfitting."
+    },
+    {
+     "id": "q4",
+     "type": "true_false",
+     "prompt": "Ko'proq va xilma-xil o'qitish ma'lumoti odatda overfittingni kamaytirishga yordam beradi.",
+     "correctIndex": 0,
+     "explanation": "Ko'proq misollar modelga tasodifiy shovqinni emas, umumiy qonuniyatni o'rganishga yordam beradi."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n- **Dataset** — misollar to'plami. Masalan, uylar haqidagi jadval.\n- **Features (belgilar)** — har bir misolning kirish xususiyatlari: maydon, xonalar soni, joylashuv.\n- **Label (yorliq)** — bashorat qilinadigan javob: uy narxi.\n- **Model** — belgilardan yorliqni bashorat qiluvchi funksiya.\n- **Overfitting (haddan tashqari moslashish)** — model o'qitish ma'lumotini, hatto undagi tasodifiy shovqinni ham \"yodlab\" oladi va yangi ma'lumotda yomon ishlaydi.\n- **Underfitting (yetarli moslashmaslik)** — model juda sodda va hatto o'qitish ma'lumotidagi asosiy qonuniyatni ham ushlay olmaydi.\n\n## Ma'lumotni uch qismga bo'lish\n\n| Qism | Taxminiy ulush | Vazifasi |\n| --- | --- | --- |\n| **Training** | ~60–80% | Modelni o'qitish |\n| **Validation** | ~10–20% | Model va sozlamalarni tanlash |\n| **Test** | ~10–20% | Faqat oxirida — yakuniy, xolis baho |\n\nImtihon misolida: training — darslik mashqlari, validation — sinov imtihoni, test — haqiqiy imtihon. Agar haqiqiy imtihon savollarini oldindan ko'rsangiz, natijangiz haqiqiy bilimingizni ko'rsatmaydi. Test to'plami ham shunday — u **faqat bir marta, oxirida** ishlatiladi.\n\n## Overfitting va underfittingni aniqlash\n\n| Holat | Training xatosi | Validation xatosi | Ma'nosi |\n| --- | --- | --- | --- |\n| **Underfitting** | Yuqori | Yuqori | Model juda sodda |\n| **Yaxshi model** | Past | Past (trainingga yaqin) | Umumlashtiradi ✅ |\n| **Overfitting** | Juda past | Yuqori | Yodlab olgan |\n\n```text\nxato\n │\\                       ╱ validation\n │ \\                    ╱\n │  \\______        ___╱\n │         \\______/      ← eng yaxshi murakkablik\n │                 \\____\n │                      \\____ training\n └──────────────────────────────► model murakkabligi\n   underfitting   ✓   overfitting\n```\n\n## Kod misoli (scikit-learn)\n\nBir xil ma'lumotda turli darajali polinom modellarni solishtiramiz:\n\n```python\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.metrics import mean_squared_error\n\nrng = np.random.default_rng(0)\nX = np.sort(rng.uniform(0, 1, 40)).reshape(-1, 1)\ny = np.cos(1.5 * np.pi * X).ravel() + rng.normal(0, 0.1, 40)   # haqiqiy qonuniyat + shovqin\n\nX_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.3, random_state=0)\n\nfor daraja in [1, 4, 15]:\n    model = make_pipeline(PolynomialFeatures(daraja), LinearRegression())\n    model.fit(X_tr, y_tr)\n    tr = mean_squared_error(y_tr, model.predict(X_tr))\n    val = mean_squared_error(y_val, model.predict(X_val))\n    print(f\"daraja={daraja:2d}  train={tr:.3f}  validation={val:.3f}\")\n```\n\nOdatda kutiladigan manzara: **1-daraja** — ikkala xato ham yuqori (underfitting); **4-daraja** — ikkalasi ham past; **15-daraja** — training xatosi juda past, validation xatosi esa ancha yuqori (overfitting). Aniq sonlar tasodifiy ma'lumotga bog'liq.\n\n## Oldini olish usullari\n\n**Overfitting'ga qarshi:**\n1. Ko'proq va xilma-xil ma'lumot to'plash.\n2. Soddaroq model tanlash yoki belgilar sonini kamaytirish.\n3. **Regularizatsiya** — katta og'irliklarni jarimalash.\n4. **Early stopping** — validation xatosi o'sishni boshlaganda o'qitishni to'xtatish.\n5. **Cross-validation** — modelni turli bo'linmalarda tekshirish.\n\n**Underfitting'ga qarshi:**\n1. Murakkabroq model.\n2. Foydaliroq belgilar qo'shish.\n3. Uzoqroq o'qitish yoki regularizatsiyani kamaytirish.\n\n## Keng tarqalgan xatolar\n\n1. **Test to'plamida sozlash** — natija haqiqatdan yaxshiroq ko'rinadi.\n2. **Data leakage** — test ma'lumoti o'qitishga \"sizib\" kirishi (masalan, normalizatsiyani butun ma'lumotda hisoblash).\n3. **Faqat training aniqligiga qarash.**\n4. **Vaqtga bog'liq ma'lumotni tasodifiy aralashtirish** — kelajak ma'lumoti bilan o'tmishni bashorat qilish.\n\n## Xulosa\n\nModel maqsadi — yangi ma'lumotda yaxshi ishlash. Shuning uchun ma'lumot training, validation va test qismlarga bo'linadi. Training va validation xatolarini solishtirib, underfitting (ikkalasi yuqori) va overfittingni (katta farq) aniqlaysiz va mos usul bilan tuzatasiz.\n",
+  "exercises": "1. Darsdagi kodni ishga tushiring (`pip install scikit-learn numpy`) va 1–15 darajalar uchun train/validation xatolari grafigini chizing. Eng yaxshi daraja qaysi?\n2. `random_state` ni o'zgartirib, natijalar qanday o'zgarishini kuzating. Nima uchun?\n3. O'z so'zlaringiz bilan tushuntiring: nega test to'plamida modelni sozlash mumkin emas?\n4. Quyidagi holatga tashxis qo'ying va yechim taklif qiling: training aniqligi 99%, validation aniqligi 62%."
+ },
+ {
   "id": "present-simple-vs-continuous",
   "module": "ge-tenses",
   "title": "Present Simple va Present Continuous",
@@ -888,11 +1642,7 @@ export const LESSONS: RawLesson[] = [
   "references": [
    {
     "title": "Cambridge Grammar: Present simple",
-    "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work"
-   },
-   {
-    "title": "Cambridge Grammar: Present continuous",
-    "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-continuous-i-am-working"
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
    }
   ],
   "quiz": {
@@ -990,13 +1740,13 @@ export const LESSONS: RawLesson[] = [
   "resources": [
    {
     "title": "British Council: Articles",
-    "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the"
+    "url": "https://learnenglish.britishcouncil.org/grammar"
    }
   ],
   "references": [
    {
     "title": "Cambridge Grammar: Articles",
-    "url": "https://dictionary.cambridge.org/grammar/british-grammar/articles-a-an-the"
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
    }
   ],
   "quiz": {
@@ -1082,21 +1832,21 @@ export const LESSONS: RawLesson[] = [
    },
    {
     "title": "British Council: IELTS test format",
-    "url": "https://takeielts.britishcouncil.org/take-ielts/test-format"
+    "url": "https://takeielts.britishcouncil.org/"
    },
    {
     "title": "IDP IELTS: tayyorgarlik materiallari",
-    "url": "https://ielts.idp.com/prepare"
+    "url": "https://ielts.idp.com/"
    }
   ],
   "references": [
    {
     "title": "British Council — Understand the test format",
-    "url": "https://takeielts.britishcouncil.org/prepare-test/understand-test-format"
+    "url": "https://takeielts.britishcouncil.org/"
    },
    {
     "title": "Cambridge English — IELTS test format",
-    "url": "https://www.cambridgeenglish.org/exams-and-tests/ielts/test-format/"
+    "url": "https://www.cambridgeenglish.org/"
    }
   ],
   "quiz": {
@@ -1195,7 +1945,7 @@ export const LESSONS: RawLesson[] = [
   "references": [
    {
     "title": "Council of Europe — Global scale (CEFR darajalari tavsifi)",
-    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale"
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
    }
   ],
   "quiz": {
@@ -1253,6 +2003,183 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. Har bir ko'nikma (Listening, Reading, Writing, Speaking) uchun o'z darajangizni jadvaldan aniqlang va yozib qo'ying.\n2. Keyingi darajadagi tavsiflardan 3 tasini tanlang va ularga erishish uchun 4 haftalik reja tuzing (har hafta nima qilasiz?).\n3. O'zingiz haqingizda A2, B1 va B2 darajalarida bittadan qisqa paragraf yozib ko'ring. Farqlar nimada?"
  },
  {
+  "id": "collocations-basics",
+  "module": "vd-word-relations",
+  "title": "Collocations: so'zlarni tabiiy birlashtirish",
+  "summary": "Nega inglizlar \"make a mistake\" deydi-yu, \"do a mistake\" demaydi? Chunki ba'zi so'zlar odatda birga ishlatiladi — bular collocation deyiladi. Kollokatsiyalarni bilish nutqingizni tabiiyroq qiladi va IELTS kabi imtihonlarda Lexical Resource bahosiga bevosita ta'sir qiladi.",
+  "objectives": [
+   "Collocation tushunchasini tushuntirish",
+   "Asosiy kollokatsiya turlarini farqlash",
+   "make va do bilan keng tarqalgan birikmalarni to'g'ri ishlatish",
+   "Yangi kollokatsiyalarni samarali o'rganish usulini qo'llash"
+  ],
+  "tags": [
+   "vocabulary",
+   "collocations",
+   "make do",
+   "ielts",
+   "b1"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 20,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Cambridge Dictionary",
+    "url": "https://dictionary.cambridge.org/"
+   },
+   {
+    "title": "British Council LearnEnglish — Vocabulary",
+    "url": "https://learnenglish.britishcouncil.org/vocabulary"
+   }
+  ],
+  "references": [
+   {
+    "title": "Cambridge Dictionary — collocation ta'rifi",
+    "url": "https://dictionary.cambridge.org/dictionary/english/collocation"
+   },
+   {
+    "title": "British Council — Vocabulary resources",
+    "url": "https://learnenglish.britishcouncil.org/vocabulary"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Qaysi birikma to'g'ri?",
+     "options": [
+      "do a mistake",
+      "make a mistake",
+      "take a mistake",
+      "have a mistake"
+     ],
+     "correctIndex": 1,
+     "explanation": "make a mistake — standart kollokatsiya."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "I need to ___ my homework before dinner.",
+     "options": [
+      "make",
+      "do",
+      "take",
+      "give"
+     ],
+     "correctIndex": 1,
+     "explanation": "do homework — vazifa yoki ishni bajarish ma'nosida do ishlatiladi."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Kuchli yomg'ir inglizcha qanday aytiladi?",
+     "options": [
+      "strong rain",
+      "heavy rain",
+      "big rain",
+      "hard rain"
+     ],
+     "correctIndex": 1,
+     "explanation": "heavy rain — tabiiy kollokatsiya. \"strong rain\" grammatik jihatdan tushunarli, lekin tabiiy emas."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Qaysi birikma \"adjective + noun\" kollokatsiyasiga misol?",
+     "options": [
+      "make a decision",
+      "deeply sorry",
+      "fast food",
+      "pay attention"
+     ],
+     "correctIndex": 2,
+     "explanation": "fast food — sifat + ot. make a decision va pay attention — fe'l + ot, deeply sorry — ravish + sifat."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Collocation (kollokatsiya)** — ma'lum bir so'zlarning odatda **birga** ishlatiladigan va ona tili sohiblariga **tabiiy** eshitiladigan birikmasi.\n\n| Tabiiy ✅ | G'alati ❌ |\n| --- | --- |\n| make a mistake | do a mistake |\n| heavy rain | strong rain |\n| fast food | quick food |\n| take a photo | make a photo |\n\nG'alati birikmalarni ham tushunish mumkin, lekin ular nutqni \"tarjima qilingan\"dek ko'rsatadi.\n\n## Nima uchun muhim?\n\n1. **Tabiiy nutq.** So'zni bilish — uning qaysi so'zlar bilan ishlatilishini ham bilish demak.\n2. **Imtihonlar.** IELTS Writing va Speaking'dagi Lexical Resource mezoni so'z boyligining aniq va tabiiy qo'llanishini ham baholaydi.\n3. **Tezroq gapirish.** Tayyor birikmalar xotirada \"bo'lak\" sifatida saqlanadi.\n\n## Asosiy turlari\n\n| Tur | Misollar |\n| --- | --- |\n| Verb + noun | make a decision, take a break, pay attention, catch a cold |\n| Adjective + noun | heavy traffic, strong coffee, high price, close friend |\n| Adverb + adjective | deeply sorry, highly recommended, fully aware |\n| Verb + adverb | apologise sincerely, work hard |\n| Noun + noun | a sense of humour, a round of applause |\n| Verb + preposition | depend on, listen to, apply for |\n\n## MAKE yoki DO?\n\nUmumiy yo'nalish (har doim emas, shuning uchun birikmalarni yodlash kerak):\n- **make** — biror narsa yaratish, hosil qilish: *make a cake, make a plan, make noise*\n- **do** — ish, vazifa, faoliyatni bajarish: *do homework, do the dishes, do business*\n\n| MAKE | DO |\n| --- | --- |\n| a mistake | homework |\n| a decision | the shopping |\n| an effort | your best |\n| progress | research |\n| money | exercise |\n| friends | a favour |\n| a phone call | business |\n\n## Amaliy misollar\n\n> *I **made a lot of mistakes** in my first essay, but my teacher said I'd **made good progress**.*\n\n> *Could you **do me a favour** and **pay attention** to the time?*\n\n> *There was **heavy traffic**, so I **took a taxi** and **caught the train** just in time.*\n\n## Kollokatsiyalarni qanday o'rganish kerak\n\n1. **So'zni yolg'iz emas, birikma bilan yozing:** \"decision\" emas, \"**make** a decision\".\n2. **Kollokatsiyali lug'atdan foydalaning:** Cambridge Dictionary'dagi misol gaplarga qarang.\n3. **Mavzu bo'yicha guruhlang:** ob-havo (heavy rain, strong wind), ish (meet a deadline, run a business).\n4. **Ko'p o'qing va eshiting**, uchragan birikmalarni belgilab boring.\n5. **O'z gaplaringizda ishlating** — passiv bilim faol bo'lishi uchun.\n\n## Keng tarqalgan xatolar (o'zbek tilidan tarjima)\n\n| ❌ | ✅ | Sabab |\n| --- | --- | --- |\n| do a photo | take a photo | \"rasm qilmoq\" dan tarjima |\n| open the light | turn on the light | \"chiroqni ochmoq\" |\n| say a joke | tell a joke | |\n| make sport | do sport / play sport | |\n| strong rain | heavy rain | |\n\n## Xulosa\n\nKollokatsiya — so'zlarning tabiiy \"juftligi\". Ularni yakka so'zlar emas, birikmalar sifatida o'rganing, ayniqsa make/do, take va ob-havo bilan bog'liq ifodalarni. Bu sizning nutq va yozuvingizni tabiiyroq qiladi.\n",
+  "exercises": "Bo'sh joylarni **make**, **do**, **take** yoki **pay** bilan to'ldiring:\n\n1. Please ___ attention to the instructions.\n2. I always ___ my best in exams.\n3. Let's ___ a short break.\n4. She ___ a very important decision yesterday.\n5. Can you ___ me a favour?\n6. We need to ___ some research before writing.\n\n**Yozma topshiriq:** \"My weekend\" mavzusida 6 gaplik matn yozing va kamida 5 ta kollokatsiyani ishlating. Ularning tagiga chizing.\n\n*Javoblar: 1) pay; 2) do; 3) take; 4) made; 5) do; 6) do.*"
+ },
+ {
+  "id": "paraphrasing-basics",
+  "module": "ae-writing",
+  "title": "Paraphrasing: fikrni o'z so'zlaringiz bilan ifodalash",
+  "summary": "Akademik yozuvda boshqa muallif fikrini so'zma-so'z ko'chirish (va manbani ko'rsatmaslik) plagiat hisoblanadi. Parafraz — asl ma'noni saqlagan holda fikrni butunlay o'z so'zlaringiz va tuzilmangiz bilan qayta yozish. Bu dars parafrazning asosiy usullari va eng ko'p uchraydigan xatolarni o'rgatadi.",
+  "objectives": [
+   "Parafraz, iqtibos va xulosani farqlash",
+   "Sinonim, so'z turkumi va gap tuzilmasini o'zgartirish usullarini qo'llash",
+   "Ma'noni o'zgartirmasdan qayta yozish",
+   "Parafrazdan keyin ham manbani ko'rsatish zarurligini tushunish"
+  ],
+  "tags": [
+   "academic writing",
+   "paraphrasing",
+   "plagiarism",
+   "ielts writing",
+   "b2"
+  ],
+  "difficulty": "advanced",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Purdue OWL — Paraphrasing",
+    "url": "https://owl.purdue.edu/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Purdue OWL — Quoting, Paraphrasing, and Summarizing",
+    "url": "https://owl.purdue.edu/"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "true_false",
+     "prompt": "Agar matnni parafraz qilsangiz, manbani ko'rsatish shart emas.",
+     "correctIndex": 1,
+     "explanation": "G'oya boshqa muallifniki bo'lgani uchun parafrazdan keyin ham manba ko'rsatiladi."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Asl gap: \"Regular exercise significantly improves mental health.\" Eng yaxshi parafraz qaysi?",
+     "options": [
+      "Regular exercise greatly improves mental health.",
+      "People who are physically active on a regular basis tend to experience considerable psychological benefits.",
+      "Exercise is good.",
+      "Mental health improves exercise significantly."
+     ],
+     "correctIndex": 1,
+     "explanation": "Ikkinchi variant ma'noni saqlab, so'zlar va tuzilmani to'liq o'zgartirgan. Birinchisi faqat bitta so'zni almashtirgan, uchinchisi ma'noni kambag'allashtirgan, to'rtinchisi ma'noni buzgan."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Parafraz va xulosa (summary) farqi nimada?",
+     "options": [
+      "Farqi yo'q",
+      "Parafraz uzunligi asl matnga yaqin, xulosa esa faqat asosiy g'oyani qisqa beradi",
+      "Xulosa so'zma-so'z ko'chirish",
+      "Parafraz har doim qisqaroq"
+     ],
+     "correctIndex": 1,
+     "explanation": "Parafraz barcha muhim tafsilotlarni o'z so'zlaringizda beradi; xulosa asosiy g'oyani qisqartirib beradi."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Paraphrasing (parafraz)** — boshqa muallif fikrini **asl ma'nosini saqlagan holda**, butunlay **o'z so'zlaringiz va o'z gap tuzilmangiz** bilan qayta ifodalash.\n\n| Usul | Nima qilinadi | Uzunlik |\n| --- | --- | --- |\n| **Quotation (iqtibos)** | So'zma-so'z, qo'shtirnoq ichida | Asl matn bilan bir xil |\n| **Paraphrase (parafraz)** | O'z so'zlaringizda, barcha muhim tafsilotlar bilan | Asl matnga yaqin |\n| **Summary (xulosa)** | Faqat asosiy g'oya | Ancha qisqa |\n\n> **Muhim:** parafraz qilsangiz ham g'oya boshqa muallifniki — shuning uchun **manbani albatta ko'rsating**.\n\n## Nima uchun kerak?\n\n- **Akademik halollik:** so'zma-so'z ko'chirish va manbasiz ishlatish plagiat hisoblanadi.\n- **Tushunishni ko'rsatish:** matnni qayta yoza olsangiz, uni haqiqatan tushungansiz.\n- **IELTS:** Writing Task 1 kirish qismida savol shartini o'z so'zlaringiz bilan qayta yozish odatiy usul. Topshiriq so'zlarini ko'chirish so'z boyligi bahosiga yaxshi ta'sir qilmaydi.\n\n## Parafraz usullari\n\n### 1. Sinonimlar\n*significant* → *considerable*, *show* → *demonstrate*, *increase* → *rise*.\n⚠️ Sinonim har doim kontekstga to'g'ri kelavermaydi — lug'atdagi misollarni tekshiring.\n\n### 2. So'z turkumini o'zgartirish\n*The economy **grew** rapidly.* → *There was rapid economic **growth**.*\n\n### 3. Gap tuzilmasini o'zgartirish\n- Faol ↔ majhul nisbat: *Researchers conducted the study.* → *The study was conducted by researchers.*\n- Gaplarni birlashtirish yoki bo'lish.\n- Ergash gap tartibini o'zgartirish: *Because it rained, the match was cancelled.* → *The match was cancelled due to the rain.*\n\n### 4. Umumlashtirish yoki aniqlashtirish\n*cars, buses and trains* → *various forms of transport*\n\n**Eng yaxshi natija — bir nechta usulni birga qo'llash.**\n\n## Qadamma-qadam usul\n\n1. Asl matnni **ikki marta** o'qing va ma'nosini tushuning.\n2. Matnni **yoping** (yoki chetga suring).\n3. Fikrni o'z so'zlaringiz bilan **xotiradan** yozing.\n4. Asl matn bilan **solishtiring**: ma'no to'g'rimi? Ko'chirilgan iboralar qolmadimi?\n5. Saqlanib qolgan maxsus atamalarni (masalan, *photosynthesis*) o'zgartirish shart emas.\n6. **Manbani ko'rsating.**\n\n## Misol\n\n**Asl matn:**\n> *\"Students who sleep fewer than seven hours a night tend to perform worse in exams than their well-rested peers.\"*\n\n❌ **Yomon (faqat sinonim almashtirish):**\n> *Students who sleep less than seven hours per night usually do worse in tests than their well-rested classmates.*\n\n✅ **Yaxshi:**\n> *Insufficient sleep — under seven hours nightly — appears to be linked to lower examination results compared with students who get enough rest.*\n\n## IELTS Task 1 misoli\n\n> **Topshiriq:** *The graph below shows the number of tourists visiting a country between 2010 and 2020.*\n\n> **Parafraz:** *The line graph illustrates how many people travelled to the country as tourists over a ten-year period starting in 2010.*\n\n## Keng tarqalgan xatolar\n\n1. **\"Patchwriting\"** — asl gap tuzilmasini saqlab, faqat ayrim so'zlarni almashtirish.\n2. **Ma'noni o'zgartirib yuborish** — masalan, \"tend to\" (moyil) ni \"always\" (har doim) ga aylantirish.\n3. **Noto'g'ri sinonim** — *\"big rain\"* kabi tabiiy bo'lmagan birikmalar.\n4. **Manbani ko'rsatmaslik.**\n\n## Xulosa\n\nYaxshi parafraz ma'noni saqlaydi, lekin so'zlar ham, tuzilma ham o'zgacha bo'ladi. Sinonim, so'z turkumi va gap tuzilmasini birga o'zgartiring, natijani asl matn bilan solishtiring va doim manbani ko'rsating.\n",
+  "exercises": "Quyidagi gaplarni parafraz qiling (kamida ikki usulni birga qo'llang):\n\n1. *Online learning has become increasingly popular among university students.*\n2. *The government should invest more money in public transport.*\n3. *Many species are at risk of extinction because of habitat loss.*\n4. IELTS Task 1 topshirig'ini parafraz qiling: *The table below shows the percentage of households with internet access in five countries in 2015 and 2025.*\n\n**O'z-o'zini tekshirish:** asl gap va sizning variantingizda ketma-ket kelgan 3 tadan ortiq bir xil so'z bormi? Bo'lsa, qayta yozing."
+ },
+ {
   "id": "digital-sat-structure",
   "module": "sat-intro",
   "title": "Digital SAT: tuzilishi, adaptiv modullar va ballar",
@@ -1291,15 +2218,7 @@ export const LESSONS: RawLesson[] = [
   "references": [
    {
     "title": "College Board — How the SAT is structured",
-    "url": "https://satsuite.collegeboard.org/in-school-assessments/sat-school-day/structure"
-   },
-   {
-    "title": "College Board — How scores are calculated",
-    "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated"
-   },
-   {
-    "title": "College Board International — Format, content and scoring",
-    "url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring"
+    "url": "https://satsuite.collegeboard.org/sat"
    }
   ],
   "quiz": {
@@ -1381,7 +2300,7 @@ export const LESSONS: RawLesson[] = [
   "resources": [
    {
     "title": "EducationUSA — moliyalashtirish bo'yicha rasmiy ma'lumot",
-    "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies"
+    "url": "https://educationusa.state.gov/"
    },
    {
     "title": "Study in the UK — British Council",
@@ -1391,11 +2310,11 @@ export const LESSONS: RawLesson[] = [
   "references": [
    {
     "title": "U.S. Department of Education — Cost of Attendance tushunchasi",
-    "url": "https://studentaid.gov/help-center/answers/article/what-does-cost-of-attendance-mean"
+    "url": "https://studentaid.gov/"
    },
    {
     "title": "EducationUSA — Finance your studies",
-    "url": "https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies"
+    "url": "https://educationusa.state.gov/"
    }
   ],
   "quiz": {
@@ -1563,10 +2482,6 @@ export const LESSONS: RawLesson[] = [
    {
     "title": "El-yurt umidi jamg'armasi — rasmiy sayt",
     "url": "https://eyuf.uz/"
-   },
-   {
-    "title": "my.gov.uz — Davlat ta'lim grantlari (ma'lumot sahifasi)",
-    "url": "https://my.gov.uz/en/life-situations/535"
    }
   ],
   "references": [
@@ -1727,5 +2642,270 @@ export const LESSONS: RawLesson[] = [
   "references": [],
   "content": "> ⚠️ **ASOSCHILAR UCHUN: bu dars qoralama.** Promptdagi talabga ko'ra universitetga oid hech bir qabul talabi o'ylab topilmaydi. Har bir universitet uchun quyidagi jadvalni **rasmiy qabul sahifasi** asosida to'ldiring, so'ng darsni nashr qiling.\n\n## Ma'lumot jadvali (to'ldiriladi)\n\n| Maydon | University of Westminster in Tashkent | Tashkent International University of Education |\n| --- | --- | --- |\n| Tegishli dastur | … | … |\n| Ta'lim talabi (11 yillik attestat yetarlimi?) | … | … |\n| Foundation / muqobil yo'llar | … | … |\n| Til talabi | … | … |\n| Rasmiy manba havolasi | … | … |\n| Oxirgi tekshirilgan sana | … | … |\n\n## Tekshirish tartibi\n\n1. Universitetning rasmiy saytidagi qabul (Admissions) bo'limini oching.\n2. \"Entry requirements\" va \"Foundation\" sahifalarini toping.\n3. Har bir talabni so'zma-so'z emas, o'z so'zlaringiz bilan qisqa yozing va havolasini qo'shing.\n4. Tushunarsiz joyni qabul bo'limidan yozma ravishda so'rang.\n5. Tekshirilgan sanani yozing va darsdagi \"Oxirgi tekshirilgan sana\" maydonini yangilang.\n\n## Umumiy kontekst\n\nUmumiy tushunchalar (11 va 12 yillik tizimlar, Foundation, ekvivalentlik) **\"11 yillik va 12 yillik ta'lim: xorijga o'qishga kirish yo'llari\"** darsida batafsil yoritilgan.\n",
   "exercises": ""
+ },
+ {
+  "id": "duolingo-english-test-format",
+  "module": "det-format",
+  "title": "Duolingo English Test: tuzilishi, adaptiv format va ballar",
+  "summary": "Duolingo English Test (DET) — onlayn, uyda kompyuterda topshiriladigan, taxminan bir soat davom etadigan adaptiv ingliz tili imtihoni. Ko'plab universitetlar uni qabul qiladi, lekin hammasi emas. Bu darsda testning tuzilishi, adaptiv format, ballar va subballar tizimini o'rganasiz.",
+  "objectives": [
+   "DET ning umumiy tuzilishi va davomiyligini bilish",
+   "Adaptiv testlash qanday ishlashini tushunish",
+   "10–160 ball shkalasi va to'rtta subballni tushunish",
+   "Universitet talablarini rasmiy manbadan tekshirish odatini shakllantirish"
+  ],
+  "tags": [
+   "duolingo english test",
+   "det",
+   "english test",
+   "admissions",
+   "adaptive"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 20,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Duolingo English Test — rasmiy sayt",
+    "url": "https://englishtest.duolingo.com/"
+   },
+   {
+    "title": "DET rasmiy blog — test qanday baholanadi",
+    "url": "https://blog.englishtest.duolingo.com/how-is-the-duolingo-english-test-scored/"
+   }
+  ],
+  "references": [
+   {
+    "title": "DET Official Blog — How is the Duolingo English Test scored?",
+    "url": "https://blog.englishtest.duolingo.com/how-is-the-duolingo-english-test-scored/"
+   },
+   {
+    "title": "DET Official Blog — subscores (Literacy, Comprehension, Conversation, Production)",
+    "url": "https://blog.englishtest.duolingo.com/how-is-the-duoling-english-test-scored-2"
+   },
+   {
+    "title": "DET Scoring Guide for Teachers (2026, PDF)",
+    "url": "https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20%282026%29.pdf"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "DET umumiy balli qaysi shkalada beriladi?",
+     "options": [
+      "0–9",
+      "0–120",
+      "10–160",
+      "400–1600"
+     ],
+     "correctIndex": 2,
+     "explanation": "DET natijasi 10 dan 160 gacha, 5 ballik qadamlar bilan beriladi."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "DET subballaridan biri \"Conversation\" qaysi ko'nikmalarni birlashtiradi?",
+     "options": [
+      "Reading + Writing",
+      "Reading + Listening",
+      "Speaking + Listening",
+      "Speaking + Writing"
+     ],
+     "correctIndex": 2,
+     "explanation": "Literacy = Reading + Writing, Comprehension = Reading + Listening, Conversation = Speaking + Listening, Production = Speaking + Writing."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "Barcha universitetlar DET'ni qabul qiladi va bir xil minimal ball talab qiladi.",
+     "correctIndex": 1,
+     "explanation": "Har bir muassasa DET'ni qabul qilish-qilmasligi va minimal ballni o'zi belgilaydi."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Adaptiv test nimani anglatadi?",
+     "options": [
+      "Savollar qiyinligi javoblaringizga qarab o'zgaradi",
+      "Barcha uchun bir xil savollar",
+      "Faqat yozma savollar",
+      "Vaqt chegarasi yo'q"
+     ],
+     "correctIndex": 0,
+     "explanation": "To'g'ri javob berganda savollar qiyinlashadi, qiynalganda osonlashadi."
+    }
+   ]
+  },
+  "content": "> Format, narx va qoidalar vaqti-vaqti bilan yangilanadi (masalan, ayrim savol turlari olib tashlangan). Imtihondan oldin **[englishtest.duolingo.com](https://englishtest.duolingo.com/)** dagi eng so'nggi ma'lumotni tekshiring. Ma'lumot tekshirilgan sana: **2026-12-11**.\n\n## Ta'rif\n\n**Duolingo English Test (DET)** — ingliz tilini bilish darajasini o'lchaydigan, **onlayn**, kompyuterda va odatda **uyda** topshiriladigan imtihon. Imtihon kamera orqali nazorat qilinadi va yozib olinadi.\n\n## Tuzilishi\n\nTaxminiy tuzilma (rasmiy sayt va manbalar asosida):\n\n| Qism | Taxminiy vaqt | Mazmuni |\n| --- | --- | --- |\n| Kirish va sozlash | ~5 daqiqa | Qoidalar, kamera, mikrofon va hujjat tekshiruvi |\n| Adaptiv qism (baholanadi) | ~45 daqiqa | Reading, Listening, Writing, Speaking bo'yicha aralash topshiriqlar |\n| Writing va Speaking namunasi | ~10 daqiqa | Erkin yozma va og'zaki javob; universitetlarga yuboriladi |\n\n**Jami:** taxminan **1 soat**.\n\n## Adaptiv testlash\n\nDET **kompyuter-adaptiv**: har bir javobingizga qarab keyingi savol qiyinligi tanlanadi. To'g'ri javob bersangiz, savollar qiyinlashadi; qiynalsangiz, osonlashadi. Shuning uchun:\n- Testni boshqalardan farqli savollar bilan topshirasiz.\n- Savollar qiyinlashayotganini his qilsangiz — bu yaxshi belgi.\n\n## Ballar tizimi\n\n- **Umumiy ball:** **10–160**, **5 ballik** qadamlar bilan.\n- **To'rtta integratsiyalashgan subball** (har biri ham 10–160):\n\n| Subball | Qaysi ko'nikmalar |\n| --- | --- |\n| **Literacy** | Reading + Writing |\n| **Comprehension** | Reading + Listening |\n| **Conversation** | Speaking + Listening |\n| **Production** | Speaking + Writing |\n\nNatijalar odatda **taxminan 48 soat** ichida chiqadi. Natijaga writing va speaking namunalari ham biriktiriladi — universitet ularni ko'rishi mumkin.\n\n## Universitetlar va DET\n\n- Ko'plab universitetlar DET'ni qabul qiladi, lekin **hammasi emas**.\n- Har bir muassasa **o'z minimal ballini** va ba'zan subballar bo'yicha talabini belgilaydi.\n- DET ballarini IELTS yoki CEFR bilan taqqoslash jadvallari mavjud, lekin universitet aynan qaysi ballni talab qilishini **uning rasmiy qabul sahifasidan** tekshiring.\n\n## Tayyorgarlik bo'yicha maslahatlar\n\n1. **Rasmiy bepul amaliy testni** bir necha marta ishlang — interfeys va vaqtga ko'nikasiz.\n2. **Texnik talablarni oldindan tekshiring:** kamera, mikrofon, internet, ruxsat etilgan brauzer.\n3. **Imtihon qoidalarini diqqat bilan o'qing:** tinch xona, quloqchinsiz, ekrandan ko'z uzmaslik kabi talablar buzilsa, natija bekor qilinishi mumkin.\n4. **Tez javob berishni mashq qiling** — har bir savolga vaqt cheklangan.\n5. **Writing/Speaking namunasini jiddiy qabul qiling** — universitetlar uni o'qishi va tinglashi mumkin.\n\n## Keng tarqalgan xatolar\n\n1. Universitet talabini tekshirmay DET topshirish.\n2. Texnik muammolarni imtihon kuniga qoldirish.\n3. Qoidalarni bilmaslik tufayli natijaning bekor qilinishi.\n4. Eski formatdagi tayyorgarlik materiallaridan foydalanish.\n\n## Xulosa\n\nDET — taxminan bir soatlik, onlayn, adaptiv imtihon. Natija 10–160 shkalada, to'rtta integratsiyalashgan subball bilan beriladi. Universitet talablari va imtihon qoidalarini har doim rasmiy manbalardan tekshiring.\n",
+  "exercises": "1. [englishtest.duolingo.com](https://englishtest.duolingo.com/) da rasmiy amaliy testni ishlang va taxminiy ballingizni yozib oling.\n2. O'zingiz qiziqqan 3 ta universitet DET'ni qabul qiladimi? Qabul qilsa, minimal ball qancha? Jadval tuzing: universitet, dastur, DET talabi, manba havolasi, tekshirilgan sana.\n3. DET va IELTS ni 5 ta jihat bo'yicha solishtiring: format, davomiyligi, joyi, ballar shkalasi, natija chiqish vaqti."
+ },
+ {
+  "id": "choosing-country-and-university",
+  "module": "sa-choosing",
+  "title": "Davlat va universitet tanlash: tizimli yondashuv",
+  "summary": "\"Eng yaxshi universitet\" degan narsa yo'q — siz uchun eng mos universitet bor. Bu darsda xorijda o'qish uchun davlat va universitetni maqsad, dastur, xarajat, talablar va hayot sharoitlari bo'yicha qanday tizimli solishtirishni hamda reytinglardan to'g'ri foydalanishni o'rganasiz.",
+  "objectives": [
+   "Davlat va universitet tanlash mezonlarini bilish",
+   "Reytinglarning foydasi va cheklovlarini tushunish",
+   "Universitetlarni solishtirish jadvalini tuzish",
+   "Ma'lumotni rasmiy manbalardan tekshirish"
+  ],
+  "tags": [
+   "study abroad",
+   "university research",
+   "rankings",
+   "admissions"
+  ],
+  "difficulty": "beginner",
+  "minutes": 20,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat",
+    "url": "https://educationusa.state.gov/"
+   },
+   {
+    "title": "Study in the UK — British Council",
+    "url": "https://study-uk.britishcouncil.org/"
+   },
+   {
+    "title": "DAAD — Germaniyada o'qish",
+    "url": "https://www.daad.de/en/"
+   }
+  ],
+  "references": [
+   {
+    "title": "EducationUSA — Research your options",
+    "url": "https://educationusa.state.gov/"
+   },
+   {
+    "title": "QS World University Rankings — metodologiya",
+    "url": "https://www.topuniversities.com/"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "true_false",
+     "prompt": "Umumiy reytingda yuqori bo'lgan universitet har qanday dastur bo'yicha eng yaxshi tanlov hisoblanadi.",
+     "correctIndex": 1,
+     "explanation": "Umumiy reyting butun universitetni o'lchaydi. Aniq dastur sifati, narxi va sizning maqsadingizga mosligi alohida tekshiriladi."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Universitet talablari bo'yicha eng ishonchli manba qaysi?",
+     "options": [
+      "Ijtimoiy tarmoqlardagi postlar",
+      "Universitetning rasmiy qabul sahifasi",
+      "Agentlik reklamasi",
+      "Forumlar"
+     ],
+     "correctIndex": 1,
+     "explanation": "Rasmiy qabul sahifasi va qabul bo'limi bilan yozishma eng ishonchli manba."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Ro'yxat tuzishda \"reach\", \"match\", \"safety\" toifalari nimani anglatadi?",
+     "options": [
+      "Narx darajalari",
+      "Qabul qilinish ehtimoliga ko'ra universitetlar guruhi",
+      "Davlatlar",
+      "Dastur davomiyligi"
+     ],
+     "correctIndex": 1,
+     "explanation": "Reach — kirish qiyin, match — profilingizga mos, safety — kirish ehtimoli yuqori universitetlar."
+    }
+   ]
+  },
+  "content": "## Ta'rif\n\n**Universitet tadqiqoti (university research)** — o'zingizning maqsad va imkoniyatlaringizga mos davlat, universitet va dasturni rasmiy ma'lumotlar asosida tanlash jarayoni.\n\n## 1-qadam: o'zingizdan boshlang\n\nUniversitetlarni ko'rishdan oldin quyidagilarga javob bering:\n\n1. **Qaysi soha va nima uchun?** Kelajakdagi kasbingiz qanday?\n2. **Qaysi daraja?** Bakalavr, foundation, magistr?\n3. **Byudjet:** oila yiliga qancha sarflay oladi? Grant kerakmi?\n4. **Akademik profilingiz:** baholar, til sertifikati, test natijalari.\n5. **Shaxsiy omillar:** iqlim, uzoqlik, til, madaniyat, xavfsizlik.\n\n## 2-qadam: davlat tanlash mezonlari\n\n| Mezon | Nimaga qarash kerak |\n| --- | --- |\n| **O'qish tili** | Dastur ingliz tilidami yoki mahalliy tilda? |\n| **Xarajatlar** | O'qish to'lovi va yashash narxi (Cost of Attendance) |\n| **Grant imkoniyatlari** | Xalqaro talabalar uchun stipendiyalar bormi? |\n| **Ta'lim tizimi** | Dastur davomiyligi, 11 yillik attestat tan olinishi, foundation talabi |\n| **Viza va ish** | Viza talablari, o'qish paytida va keyin ishlash qoidalari |\n| **Hayot sharoiti** | Iqlim, madaniyat, xavfsizlik, O'zbekistondan uzoqlik |\n\n> Viza va ish qoidalari tez-tez o'zgaradi — ularni faqat davlatning rasmiy immigratsiya saytidan tekshiring.\n\n## 3-qadam: universitet va dasturni solishtirish\n\n| Mezon | Savollar |\n| --- | --- |\n| **Dastur** | Fanlar ro'yxati qanday? Amaliyot, stajirovka bormi? |\n| **Kirish talablari** | Attestat, baholar, IELTS/DET/SAT, esse, tavsiyanoma |\n| **Xarajat va yordam** | Tuition, COA, grantlar |\n| **Natijalar** | Bitiruvchilar qayerda ishlaydi? |\n| **Joylashuv** | Shahar, kampus, yotoqxona |\n| **Muddatlar** | Ariza topshirish muddati |\n\n## Reytinglar: foydali, lekin yetarli emas\n\nMashhur reytinglar (masalan, QS, Times Higher Education) universitetlarni turli ko'rsatkichlar — ilmiy faoliyat, obro', xalqarolik va boshqalar bo'yicha baholaydi. Ular:\n\n✅ Universitet haqida umumiy tasavvur beradi.\n✅ Soha bo'yicha reytinglar (subject rankings) aniqroq ma'lumot beradi.\n❌ Siz uchun dastur mosligini, narx va grant imkoniyatini, o'qitish sifatini to'liq ko'rsatmaydi.\n❌ Turli reytinglar turli metodologiyadan foydalanadi, shuning uchun natijalari farq qiladi.\n\n**Qoida:** reytingdan ro'yxatni boshlash uchun foydalaning, yakuniy qarorni esa aniq dastur ma'lumotlari asosida qiling.\n\n## 4-qadam: muvozanatli ro'yxat\n\nOdatda 6–10 universitetdan iborat ro'yxat tuziladi:\n\n| Toifa | Ma'nosi | Taxminiy soni |\n| --- | --- | --- |\n| **Reach** | Kirish qiyin, profilingizdan yuqori | 2–3 |\n| **Match** | Profilingizga mos | 3–4 |\n| **Safety** | Kirish ehtimoli yuqori va byudjetga mos | 2–3 |\n\n## Solishtirish jadvali namunasi\n\n| Universitet | Dastur | Talablar | Tuition / COA | Grant | Muddat | Manba | Tekshirilgan sana |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| … | … | … | … | … | … | havola | YYYY-MM-DD |\n\n## Keng tarqalgan xatolar\n\n1. Faqat reyting yoki mashhurlikka qarab tanlash.\n2. Umumiy xarajat (COA) o'rniga faqat o'qish to'lovini hisoblash.\n3. Ro'yxatda faqat \"reach\" universitetlar bo'lishi.\n4. Talablarni norasmiy manbalardan olish.\n5. Muddatlarni kech bilish.\n\n## Xulosa\n\nAvval o'z maqsad va imkoniyatlaringizni aniqlang, so'ng davlat va dasturlarni aniq mezonlar bo'yicha solishtiring. Reytinglar — boshlang'ich nuqta, yakuniy qaror esa rasmiy ma'lumot, xarajatlar va sizga moslik asosida qabul qilinadi.\n",
+  "exercises": "1. \"1-qadam\"dagi beshta savolga yozma javob bering.\n2. 3 ta davlatni darsdagi 6 ta mezon bo'yicha solishtiring.\n3. 6 ta universitetdan iborat (2 reach, 2 match, 2 safety) solishtirish jadvalini to'ldiring — har bir ma'lumot uchun rasmiy havola va tekshirilgan sanani yozing."
+ },
+ {
+  "id": "personal-statement-common-app",
+  "module": "ua-essays",
+  "title": "Personal statement: Common App essesini yozish",
+  "summary": "Baholar va test natijalari sizning raqamlaringiz, personal statement esa sizning ovozingiz. AQShdagi ko'plab universitetlar Common App orqali yagona asosiy esseni so'raydi. Bu darsda essening talablari, mavzu tanlash, tuzilma va eng ko'p uchraydigan xatolarni o'rganasiz.",
+  "objectives": [
+   "Common App personal statement talablarini bilish",
+   "O'zingizga mos mavzu va hikoyani tanlash",
+   "\"Show, don't tell\" tamoyilini qo'llash",
+   "Esseni tahrirlash va tekshirish rejasini tuzish"
+  ],
+  "tags": [
+   "common app",
+   "personal statement",
+   "college essay",
+   "admissions",
+   "usa"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-11",
+  "resources": [
+   {
+    "title": "Common App — rasmiy sayt",
+    "url": "https://www.commonapp.org/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Common App — rasmiy sayt va ariza yo'riqnomalari",
+    "url": "https://www.commonapp.org/"
+   },
+   {
+    "title": "College Transitions — 2026-27 Common App prompts (o'zgarishsiz qolgani haqida)",
+    "url": "https://www.collegetransitions.com/blog/common-app-essay-prompts/"
+   }
+  ],
+  "quiz": {
+   "passingScore": 70,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Common App personal statement uchun so'z chegarasi qanday?",
+     "options": [
+      "100–300",
+      "250–650",
+      "500–1000",
+      "Chegara yo'q"
+     ],
+     "correctIndex": 1,
+     "explanation": "Essening hajmi 250 dan 650 so'zgacha bo'lishi kerak."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "\"Show, don't tell\" tamoyili nimani anglatadi?",
+     "options": [
+      "Sifatlarni sanab o'tish",
+      "Xususiyatlaringizni aniq voqea va harakatlar orqali ko'rsatish",
+      "Rasm qo'shish",
+      "Faqat yutuqlarni ro'yxatlash"
+     ],
+     "correctIndex": 1,
+     "explanation": "\"Men qat'iyatliman\" demasdan, qat'iyatingizni ko'rsatadigan aniq vaziyatni hikoya qiling."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "Personal statement — bu CV dagi yutuqlarni batafsil qayta sanab chiqish uchun joy.",
+     "correctIndex": 1,
+     "explanation": "Yutuqlar faoliyatlar bo'limida yoziladi. Esse sizning shaxsiyatingiz, qadriyatlaringiz va fikrlashingizni ko'rsatishi kerak."
+    }
+   ]
+  },
+  "content": "> Talablar har yili ko'rib chiqiladi. Ariza topshirishdan oldin **[commonapp.org](https://www.commonapp.org/)** dagi joriy yo'riqnomani va har bir universitetning qo'shimcha talablarini tekshiring. Ma'lumot tekshirilgan sana: **2026-12-11**.\n\n## Ta'rif\n\n**Common App** — AQSh va boshqa ba'zi davlatlardagi ko'plab universitetlarga **bitta onlayn ariza** orqali hujjat topshirish platformasi.\n\n**Personal statement (asosiy esse)** — siz tanlagan mavzu bo'yicha yoziladigan va Common App orqali ariza topshirgan **barcha universitetlarga yuboriladigan** esse.\n\n## Asosiy talablar (2026–27 ariza mavsumi)\n\n| Talab | Qiymati |\n| --- | --- |\n| Hajmi | **250–650 so'z** |\n| Mavzular | **7 ta** mavzudan bittasini tanlaysiz (oxirgisi — erkin mavzu) |\n| 2026–27 mavsumidagi o'zgarish | Mavzular oldingi yil bilan deyarli bir xil qoldi |\n\n650 so'z — maqsad emas, chegara. Ko'pchilik kuchli esselar 500–650 so'z atrofida bo'ladi.\n\n> Ko'p universitetlar bundan tashqari **qo'shimcha esselar (supplemental essays)** ham so'raydi — ularni har bir universitet sahifasida tekshiring.\n\n## Esse nima uchun kerak?\n\nQabul komissiyasi sizni hali ko'rmagan. Baholar va testlar nima qila olishingizni ko'rsatadi, esse esa **kim ekaningizni** ko'rsatadi: qadriyatlaringiz, fikrlashingiz, qiyinchiliklarga munosabatingiz va o'sishingiz.\n\n## Mavzu tanlash\n\nYaxshi mavzu — **katta voqea** bo'lishi shart emas. Ko'pincha kichik, aniq va shaxsiy vaziyat kuchliroq chiqadi.\n\n**Miya hujumi uchun savollar:**\n- Sizni nima o'zgartirdi?\n- Qachon fikringizni o'zgartirgansiz?\n- Qaysi muammo haqida soatlab o'ylay olasiz?\n- Oilangiz, mahallangiz yoki madaniyatingizdan nima olib kelasiz?\n- Qaysi kichik odatingiz sizni yaxshi tasvirlaydi?\n\n**Ehtiyot bo'ling:**\n- Faqat yutuqlar ro'yxati.\n- Boshqa odam haqida — o'zingizdan ko'ra ko'proq.\n- Juda umumiy mavzular (\"sport menga jamoaviy ishlashni o'rgatdi\"), agar uni noyob, shaxsiy tafsilot bilan bermasangiz.\n\n## Tuzilma\n\n1. **Kirish (hook):** aniq lahza yoki tasvir bilan boshlang.\n2. **Kontekst:** vaziyat nima edi?\n3. **Rivojlanish:** nima qildingiz, nimani his qildingiz, nimani tushundingiz?\n4. **Mulohaza (reflection):** bu tajriba sizni qanday o'zgartirdi?\n5. **Yakun:** kelajak bilan bog'lang, lekin \"shuning uchun universitetingizga kirmoqchiman\" kabi umumiy jumlalarsiz.\n\n**Mulohaza (reflection)** — eng muhim qism. Voqeaning o'zi emas, undan **nima o'rganganingiz** sizni ajratib turadi.\n\n## \"Show, don't tell\"\n\n❌ *I am a very hardworking and curious person.*\n\n✅ *At 2 a.m., with the third version of my code still crashing, I printed every variable onto paper and spread the pages across my bedroom floor.*\n\nIkkinchi gap mehnatsevarlik va qiziquvchanlikni **ko'rsatadi**, shunchaki aytmaydi.\n\n## Yozish va tahrirlash jarayoni\n\n| Bosqich | Vazifa |\n| --- | --- |\n| 1 | 3–5 ta mavzu bo'yicha qisqa qoralamalar |\n| 2 | Eng kuchlisini tanlab, birinchi to'liq variant |\n| 3 | Bir necha kun kutib, qayta o'qish va mazmunni tahrirlash |\n| 4 | Ishonchli 1–2 kishidan fikr so'rash (o'qituvchi, maslahatchi) |\n| 5 | Grammatika va so'z sonini tekshirish |\n| 6 | Ovoz chiqarib o'qish — bu sizning ovozingizmi? |\n\n> **Halollik:** esse **sizning** so'zlaringiz va tajribangiz bo'lishi kerak. Boshqa odam yozib bergan yoki sun'iy intellekt yaratgan esse qabul jarayonining qoidalariga zid bo'lishi mumkin va sizni haqiqiy ko'rsatmaydi. Har bir universitetning bu boradagi siyosatini o'qing.\n\n## Keng tarqalgan xatolar\n\n1. CV ni qayta yozish.\n2. Mulohaza yo'q — faqat voqea tasviri.\n3. Juda ko'p mavzuni bitta essega sig'dirish.\n4. Klishelar: \"Since I was a child, I have always dreamed of…\"\n5. Universitet nomini noto'g'ri yozish (agar qo'shimcha essede ishlatilsa).\n6. Oxirgi kunga qoldirish.\n\n## Xulosa\n\nPersonal statement — 250–650 so'zlik, siz tanlagan mavzudagi shaxsiy esse. Kichik, aniq hikoya tanlang, voqeani ko'rsating va undan nima o'rganganingizni chuqur mulohaza qiling. Bir necha marta qayta yozish — normal jarayon.\n",
+  "exercises": "1. \"Mavzu tanlash\" bo'limidagi 5 ta savolning har biriga 3–4 gapdan javob yozing.\n2. Eng qiziq javobingizni tanlab, 150 so'zlik \"lahza\" yozing: aniq joy, vaqt va harakat bilan.\n3. \"I am a responsible person\" gapini \"show, don't tell\" tamoyili bo'yicha 2–3 gaplik sahnaga aylantiring.\n4. Ishonchli bir kishidan qoralamangiz haqida fikr so'rang: \"Esseni o'qib, men haqimda nimani bilib oldingiz?\""
  }
 ];

@@ -18,7 +18,7 @@
     { "title": "Council of Europe — CEFR rasmiy sahifasi", "url": "https://www.coe.int/en/web/common-european-framework-reference-languages" }
   ],
   "references": [
-    { "title": "Council of Europe — Global scale (CEFR darajalari tavsifi)", "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale" }
+    { "title": "Council of Europe — Global scale (CEFR darajalari tavsifi)", "url": "https://www.coe.int/en/web/common-european-framework-reference-languages" }
   ],
   "quiz": {
     "passingScore": 70,

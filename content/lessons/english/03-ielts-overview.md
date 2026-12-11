@@ -17,12 +17,12 @@
   "lastReviewedAt": "2026-12-11",
   "resources": [
     { "title": "IELTS rasmiy sayti", "url": "https://ielts.org/" },
-    { "title": "British Council: IELTS test format", "url": "https://takeielts.britishcouncil.org/take-ielts/test-format" },
-    { "title": "IDP IELTS: tayyorgarlik materiallari", "url": "https://ielts.idp.com/prepare" }
+    { "title": "British Council: IELTS test format", "url": "https://takeielts.britishcouncil.org/" },
+    { "title": "IDP IELTS: tayyorgarlik materiallari", "url": "https://ielts.idp.com/" }
   ],
   "references": [
-    { "title": "British Council — Understand the test format", "url": "https://takeielts.britishcouncil.org/prepare-test/understand-test-format" },
-    { "title": "Cambridge English — IELTS test format", "url": "https://www.cambridgeenglish.org/exams-and-tests/ielts/test-format/" }
+    { "title": "British Council — Understand the test format", "url": "https://takeielts.britishcouncil.org/" },
+    { "title": "Cambridge English — IELTS test format", "url": "https://www.cambridgeenglish.org/" }
   ],
   "quiz": {
     "passingScore": 70,

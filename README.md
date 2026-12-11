@@ -21,7 +21,7 @@ Bepul ta'lim platformasi: **English**, **Global**, **Competitive Programming** v
 | Muallif darslarini admin tasdiqlashi | ✅ |
 | Qoralama / nashr / arxiv, yumshoq o'chirish | ✅ |
 | Tungi va yorug' rejim, mobil moslashuv | ✅ |
-| Boshlang'ich kontent: 28 kurs tuzilmasi, 18 ta to'liq dars + test | ✅ |
+| Boshlang'ich kontent: 28 kurs, har birida kamida bitta to'liq dars + test (jami 31 dars) | ✅ |
 
 **Kelajakdagi bosqichlar (hali qilinmagan):** hamjamiyat va muhokamalar, mentor tizimi, kengaytirilgan analitika, AI Tutor va RAG, kod tekshiruvchi (judge), mobil ilova, boshqa tillar. Arxitektura bunga tayyor (bilimlar bazasi Akademiya → Kurs → Modul → Dars tuzilmasida, teg va manbalar bilan).
 
