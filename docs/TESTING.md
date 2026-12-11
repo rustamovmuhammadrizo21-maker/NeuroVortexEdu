@@ -20,13 +20,28 @@ Sinov paytida topilgan va tuzatilgan xato: qisqa javob oxiridagi nuqta tufayli t
 ## Vizual tekshiruv (o'tdi ✅)
 Bosh sahifa (kompyuter va telefon), Kirish, Biz haqimizda (tungi rejim), dars sahifalari (jadval, kod, formula, test) — konsolda xatolarsiz.
 
-## Hali bajarilmagan — haqiqiy Firebase loyihasi kerak
-Ishlab chiqish muhitida Google serverlariga kirish yo'qligi sababli quyidagilar haqiqiy loyiha ulangach sinovdan o'tkazilishi kerak:
-- [ ] Ro'yxatdan o'tish, email tasdiqlash, kirish/chiqish, parolni tiklash
-- [ ] Asoschi admin roli avtomatik berilishi (ikkala asoschi)
-- [ ] Oddiy foydalanuvchi admin panelga va qoralamalarga kira olmasligi
-- [ ] Seed yuklash, kurs/modul/dars yaratish, nashr qilish, arxivlash
-- [ ] YouTube video biriktirish va telefonda ko'rish
-- [ ] Testni topshirish, natija va urinish tarixi
-- [ ] Progress va kabinet statistikasi
-- [ ] Audit log yozuvlari
+## Jonli saytda tekshiruv (https://neuro-vortex-edu.vercel.app) — 2026-12-11 ✅
+| Tekshiruv | Natija |
+| --- | --- |
+| Server ↔ Firebase Admin SDK (`/api/health`) | ✅ ok |
+| Asoschi Google orqali kirdi va admin roli berildi | ✅ |
+| Boshlang'ich kontent yuklandi (paketli yozuv) | ✅ 4 akademiya, 28 kurs, 31 nashr etilgan dars, 31 test |
+| Akademiya → kurs → modul → dars sahifalari | ✅ |
+| Dars testi ko'rsatiladi | ✅ |
+| Bilimlar bazasi qidiruvi ("ielts" → 5 dars) | ✅ |
+| E'lonlar va resurslar | ✅ |
+| Kirmagan foydalanuvchi /admin → kirish sahifasiga yo'naltiriladi | ✅ |
+| Firestore'ga to'g'ridan-to'g'ri so'rov (kirmagan holda): nashr etilgan dars | ✅ 200 |
+| … qoralama dars | ✅ 403 (yopiq) |
+| … test javoblari (`quizKeys`) | ✅ 403 (yopiq) |
+| … `users`, `adminActivityLogs` | ✅ 403 (yopiq) |
+| … `quizzes` hujjatida to'g'ri javoblar yo'q | ✅ |
+
+Deploy paytida topilib tuzatilgan muammolar: firebase-admin 14 Vercel'da ESM xatosi (→ 13-versiya); seed Vercel vaqt chegarasidan oshardi (→ BulkWriter).
+
+## Qo'lda sinab ko'rish tavsiya etiladi
+- [ ] Ikkinchi asoschi kirishi va admin roli
+- [ ] Email/parol bilan ro'yxatdan o'tish va email tasdiqlash
+- [ ] Oddiy o'quvchi: kursga yozilish, darsni tugatish, test topshirish, kabinetdagi progress
+- [ ] Admin: yangi dars yaratish, YouTube video biriktirish, nashr qilish, arxivlash
+- [ ] Audit logda ikkala asoschi amallari ko'rinishi
