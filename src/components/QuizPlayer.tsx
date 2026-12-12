@@ -61,8 +61,8 @@ export function QuizPlayer({ quiz, onFinished }: { quiz: Quiz; onFinished?: (r: 
           const opts = q.type === "true_false" ? ["To'g'ri", "Noto'g'ri"] : q.options;
           return (
             <fieldset key={q.id} disabled={!!result} className="space-y-2.5">
-              <legend className="font-semibold">
-                {i + 1}. {q.prompt}
+              <legend className="w-full font-semibold">
+                {i + 1}. <PromptText text={q.prompt} />
               </legend>
               {q.type === "short_answer" ? (
                 <input
@@ -147,5 +147,34 @@ export function QuizPlayer({ quiz, onFinished }: { quiz: Quiz; onFinished?: (r: 
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Savol matni: `kod` bo'laklari kod ko'rinishida chiqadi.
+ * Bo'sh qatordan keyingi qism (masalan, Python kodi) alohida kod blokida, bo'sh joylari saqlangan holda ko'rsatiladi.
+ */
+function PromptText({ text }: { text: string }) {
+  const cut = text.indexOf("\n\n");
+  const head = cut === -1 ? text : text.slice(0, cut);
+  const code = cut === -1 ? "" : text.slice(cut + 2);
+  const parts = head.split(/(`[^`\n]+`)/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.length > 2 && p.startsWith("`") && p.endsWith("`") ? (
+          <code key={i} className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/10">
+            {p.slice(1, -1)}
+          </code>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+      {code && (
+        <span className="mt-2 block overflow-x-auto rounded-xl bg-black/5 p-3 font-mono text-sm font-normal whitespace-pre dark:bg-white/10">
+          {code}
+        </span>
+      )}
+    </>
   );
 }

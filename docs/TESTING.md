@@ -13,7 +13,7 @@ Sana: 2026-12-11
 Testlar qamrab oladi:
 - YouTube havolalari: 3 asosiy format, qo'shimcha parametrlar, mobil/nocookie/shorts, 8 xil noto'g'ri havola (jumladan soxta domenlar va `javascript:`).
 - Test baholash: barcha savol turlari, katta-kichik harf, apostrof turlari, oxirgi tinish belgisi, bo'sh javob.
-- Boshlang'ich kontent: barcha hujjatlar server Zod sxemalaridan o'tadi; ID formati; bog'lanishlar butunligi; bo'sh kurs/modul nashr etilmaydi; har bir nashr etilgan darsda matn, mashqlar va manbalar bor; har akademiyada ≥3 dars.
+- Boshlang'ich kontent: barcha hujjatlar server Zod sxemalaridan o'tadi; ID formati; bog'lanishlar butunligi; bo'sh kurs/modul nashr etilmaydi; har bir nashr etilgan darsda matn, mashqlar va manbalar bor; har akademiyada ≥3 dars; har bir nashr etilgan darsda test bor; hozircha faqat boshlang'ich (beginner) darslar nashr etiladi, eski murakkab darslar qoralamada saqlanadi.
 
 Sinov paytida topilgan va tuzatilgan xato: qisqa javob oxiridagi nuqta tufayli to'g'ri javob noto'g'ri deb baholanardi.
 

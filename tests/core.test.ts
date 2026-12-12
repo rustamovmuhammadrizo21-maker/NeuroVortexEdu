@@ -139,9 +139,26 @@ test("Seed: bog'lanishlar to'g'ri va bo'sh nashrlar yo'q", () => {
     }).length;
     assert.ok(n >= 3, `${a} akademiyasida dars kam: ${n}`);
   }
-  assert.ok(s.quizzes.length >= 30);
-  // Har bir kursda kamida bitta nashr etilgan dars bor — bo'sh kurs qolmagan
-  for (const c of s.courses) assert.equal(c.status, "published", `kurs qoralama qoldi: ${c.id}`);
+  // Har bir nashr etilgan darsda test bor
+  const pubQuizLessons = new Set(s.quizzes.filter((q) => q.status === "published").map((q) => q.data.lessonId));
+  for (const l of pubLessons) assert.ok(pubQuizLessons.has(l.id), `${l.id} testi yo'q`);
+  assert.ok(pubQuizLessons.size >= 20);
+});
+
+test("Kontent: hozircha faqat boshlang'ich darslar nashr etilgan", () => {
+  const s = buildSeed();
+  const pub = s.lessons.filter((l) => l.status === "published");
+  assert.ok(pub.length >= 20, `nashr etilgan darslar kam: ${pub.length}`);
+  for (const l of pub) assert.equal(l.data.difficulty, "beginner", `${l.id} boshlang'ich emas`);
+  // Bitta modul ichida tartib raqamlari takrorlanmaydi
+  const seen = new Set<string>();
+  for (const l of pub) {
+    const key = `${l.data.moduleId}#${l.data.order}`;
+    assert.ok(!seen.has(key), `takroriy tartib: ${key}`);
+    seen.add(key);
+  }
+  // Eski murakkab darslar o'chirilmagan, qoralamada saqlanadi
+  assert.ok(s.lessons.some((l) => l.id === "breadth-first-search" && l.status === "draft"));
 });
 
 test("Tuzilma: promptdagi barcha kurslar mavjud", () => {

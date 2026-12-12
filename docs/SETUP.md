@@ -25,3 +25,13 @@ Uning **butun mazmunini** `FIREBASE_SERVICE_ACCOUNT_KEY` ga qo'ying (yoki base64
 - **Firebase Spark (bepul):** Firestore kuniga ~50 000 o'qish, 20 000 yozish, 1 GiB saqlash; Auth email/parol bepul. Limitdan oshsa so'rovlar to'xtaydi (pul yechilmaydi).
 - **Vercel Hobby (bepul):** shaxsiy/notijorat loyihalar uchun. Tijorat maqsadida Pro tarif talab qilinadi — Vercel shartlarini tekshiring.
 - Aniq limitlar o'zgarishi mumkin — rasmiy narx sahifalarini tekshiring.
+
+## Kontentni yangilash (seed sinxronlash)
+
+Darslar `content/lessons/**` dagi Markdown fayllardan olinadi. Repozitoriydagi o'zgarishlarni bazaga o'tkazish uchun admin panelda **Sozlamalar → Boshlang'ich kontentni yuklash** tugmasini bosing.
+
+- Yangi darslar, kurslar va testlar yaratiladi.
+- Seed yaratgan va hech kim qo'lda tahrirlamagan hujjatlar repozitoriydagi holatga sinxronlanadi: matn, tartib va nashr yoki qoralama holati.
+- Admin panelda qo'lda tahrirlangan yoki asoschilar yaratgan hujjatlarga tegilmaydi.
+
+Hozirgi holat: faqat boshlang'ich darslar nashr etilgan (`content/lessons/{competitive-programming,computer-science,english,global}`). Avvalgi murakkab darslar `content/lessons/_archive/` da `"status": "draft"` bilan saqlanadi. Ularni qayta yoqish uchun faylda `status` ni o'chiring yoki `"published"` qiling va seed'ni qayta ishga tushiring.

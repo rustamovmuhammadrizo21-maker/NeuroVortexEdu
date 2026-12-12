@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { adminDb } from "@/lib/firebase/admin";
 import { HttpError, errorResponse, requireRole } from "@/lib/server/auth";
 import { audit } from "@/lib/server/audit";
@@ -11,8 +12,11 @@ type Item = { id: string; status: "draft" | "published"; data: Record<string, un
 
 /**
  * Boshlang'ich ta'limiy kontentni Firestore'ga yuklaydi — paketli (batch) yozuv bilan, bir necha soniyada.
- * Idempotent: mavjud hujjatlar qayta yozilmaydi (asoschilar tahrirlari saqlanadi).
- * Yagona istisno: seed o'zi yaratgan va hali qoralama turgan kurs/modul endi darsli bo'lsa — nashr qilinadi.
+ * Idempotent va xavfsiz:
+ * - yangi hujjatlar yaratiladi;
+ * - seed yaratgan va hech kim qo'lda tahrirlamagan (updatedBy === "seed") hujjatlar repozitoriydagi
+ *   eng so'nggi holatga sinxronlanadi (matn, tartib va nashr/qoralama holati);
+ * - asoschilar tahrirlagan yoki o'zlari yaratgan hujjatlarga umuman tegilmaydi.
  */
 export async function POST(req: Request) {
   try {
@@ -62,55 +66,65 @@ export async function POST(req: Request) {
     );
 
     const writer = db.bulkWriter();
-    const counts: Record<string, { created: number; skipped: number; published: number }> = {};
+    const counts: Record<string, { created: number; updated: number; skipped: number }> = {};
+
+    // Viktorina: to'g'ri javoblar alohida, faqat admin o'qiy oladigan kolleksiyaga
+    function splitQuiz(data: Record<string, unknown>) {
+      const qs = data.questions as Array<Record<string, unknown>>;
+      const answers: Record<string, unknown> = {};
+      const questions = qs.map((q) => {
+        answers[q.id as string] = {
+          explanation: q.explanation ?? "",
+          ...(q.type === "short_answer" ? { acceptedAnswers: q.acceptedAnswers ?? [] } : { correctIndex: q.correctIndex ?? 0 }),
+        };
+        return { id: q.id, type: q.type, prompt: q.prompt, options: q.type === "short_answer" ? [] : q.options };
+      });
+      return { publicData: { ...data, questions }, answers };
+    }
 
     for (const [col, items] of groups) {
-      const c = (counts[col] = { created: 0, skipped: 0, published: 0 });
+      const c = (counts[col] = { created: 0, updated: 0, skipped: 0 });
       const ex = existing.get(col)!;
       for (const it of items) {
         const ref = db.collection(col).doc(it.id);
         const prev = ex.get(it.id);
+        const seedHash = createHash("sha1").update(JSON.stringify([it.status, it.data])).digest("hex");
+
         if (prev) {
-          if (it.status === "published" && prev.status === "draft" && prev.createdBy === "seed") {
-            writer.update(ref, { status: "published", updatedAt: now });
-            if (col === "quizzes") writer.set(db.collection("quizKeys").doc(it.id), { status: "published" }, { merge: true });
-            c.published++;
-          } else c.skipped++;
-          continue;
+          const untouched = prev.createdBy === "seed" && prev.updatedBy === "seed";
+          if (!untouched || prev.seedHash === seedHash) {
+            c.skipped++;
+            continue;
+          }
         }
-        const data = { ...it.data };
+
+        let data: Record<string, unknown> = { ...it.data };
         if (col === "quizzes") {
-          // To'g'ri javoblar alohida, faqat admin o'qiy oladigan kolleksiyaga
-          const qs = data.questions as Array<Record<string, unknown>>;
-          const answers: Record<string, unknown> = {};
-          data.questions = qs.map((q) => {
-            answers[q.id as string] = {
-              explanation: q.explanation ?? "",
-              ...(q.type === "short_answer" ? { acceptedAnswers: q.acceptedAnswers ?? [] } : { correctIndex: q.correctIndex ?? 0 }),
-            };
-            return { id: q.id, type: q.type, prompt: q.prompt, options: q.type === "short_answer" ? [] : q.options };
-          });
+          const { publicData, answers } = splitQuiz(data);
+          data = publicData;
           writer.set(db.collection("quizKeys").doc(it.id), { answers, status: it.status, updatedAt: now });
         }
         writer.set(ref, {
           ...data,
           status: it.status,
-          createdAt: now,
+          seedHash,
+          createdAt: prev?.createdAt ?? now,
           updatedAt: now,
           createdBy: "seed",
           updatedBy: "seed",
-          ...(col === "announcements" && it.status === "published" ? { publishedAt: now } : {}),
+          ...(col === "announcements" && it.status === "published" ? { publishedAt: prev?.publishedAt ?? now } : {}),
         });
-        c.created++;
+        if (prev) c.updated++;
+        else c.created++;
       }
     }
     await writer.close();
 
     const summary = Object.entries(counts)
-      .map(([k, v]) => `${k}: +${v.created}${v.published ? `, nashr ${v.published}` : ""}${v.skipped ? `, mavjud ${v.skipped}` : ""}`)
+      .map(([k, v]) => `${k}: +${v.created}${v.updated ? `, yangilandi ${v.updated}` : ""}${v.skipped ? `, o'zgarmagan ${v.skipped}` : ""}`)
       .join("; ");
     await audit(actor, "seed.run", "-", "-", `Boshlang'ich kontent: ${summary}`);
-    return Response.json({ ok: true, counts: Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, v.created + v.published])), summary });
+    return Response.json({ ok: true, counts: Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, v.created + v.updated])), summary });
   } catch (e) {
     return errorResponse(e);
   }
