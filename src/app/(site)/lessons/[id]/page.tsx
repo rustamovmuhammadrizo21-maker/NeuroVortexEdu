@@ -13,6 +13,7 @@ import { QuizPlayer } from "@/components/QuizPlayer";
 import { Breadcrumbs, DifficultyBadge } from "@/components/ContentBits";
 import { ErrorBox, Loading, NotConfigured } from "@/components/ui/States";
 import type { LinkItem } from "@/lib/types";
+import { ParticlesBackground } from "@/components/ParticlesBackground";
 
 function LinkList({ items }: { items: LinkItem[] }) {
   return (
@@ -86,7 +87,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   return (
     <article>
       <header className="nv-hero-bg relative overflow-hidden bg-light dark:bg-surface">
-        <div className="nv-grid pointer-events-none absolute inset-0" />
+        <ParticlesBackground />
         <div className="container-page relative pt-10 pb-20">
           <Breadcrumbs
             items={[

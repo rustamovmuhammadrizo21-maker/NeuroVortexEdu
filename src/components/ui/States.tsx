@@ -1,5 +1,6 @@
 import { AlertTriangle, Inbox, Loader2, Settings } from "lucide-react";
 import Link from "next/link";
+import { ParticlesBackground } from "@/components/ParticlesBackground";
 
 export function Loading({ label = "Yuklanmoqda..." }: { label?: string }) {
   return (
@@ -66,7 +67,7 @@ export function PageHeader({
 }) {
   return (
     <section className="nv-hero-bg relative overflow-hidden bg-light dark:bg-surface">
-      <div className="nv-grid pointer-events-none absolute inset-0" />
+      <ParticlesBackground />
       <div className="container-page relative pt-14 pb-24 sm:pt-20 sm:pb-28">
         {eyebrow && (
           <span className="inline-block rounded-full border border-emerald/30 bg-emerald/5 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-emerald uppercase">

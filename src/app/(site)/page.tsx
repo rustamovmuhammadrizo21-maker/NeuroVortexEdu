@@ -18,6 +18,7 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { LatestLessons } from "@/components/LatestLessons";
 import { CountUp, Reveal, Wave } from "@/components/Motion";
 import { Founders } from "@/components/Founders";
+import { ParticlesBackground } from "@/components/ParticlesBackground";
 
 const PUBLISHED_LESSONS = LESSONS.filter((l) => (l.status ?? "published") === "published").length;
 
@@ -244,7 +245,7 @@ export default function HomePage() {
         <div className="container-page">
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] bg-black px-8 py-16 text-center text-white sm:px-16 dark:border dark:border-white/10">
-              <div className="nv-grid absolute inset-0 opacity-70 [--grid-line:rgba(255,255,255,0.07)]" />
+              <ParticlesBackground tone="dark" fade={false} />
               <div className="absolute -bottom-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(16,185,129,0.45),transparent)]" />
               <div className="relative mx-auto max-w-3xl">
                 <p className="text-sm font-bold tracking-[0.2em] text-[#34d399] uppercase">Missiyamiz</p>
