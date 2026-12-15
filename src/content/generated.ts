@@ -3657,6 +3657,132 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. Son berilgan. U 10 dan 99 gacha (ikki xonali musbat son) bo'lsa `Ha`, aks holda `Yo'q` deb chiqaring.\n2. Son berilgan. U 3 ga **ham**, 5 ga **ham** bo'linsa `FizzBuzz`, faqat 3 ga bo'linsa `Fizz`, faqat 5 ga bo'linsa `Buzz`, hech biriga bo'linmasa sonning o'zini chiqaring.\n3. Yil berilgan. Kabisa yili ekanini aniqlang va 2024, 1900, 2000, 2023 yillarida sinab ko'ring.\n4. Uchta son berilgan. Ular uchburchak tomonlari bo'la oladimi? Har qanday ikki tomon yig'indisi uchinchisidan katta bo'lishi kerak. `YES` yoki `NO` deb chiqaring.\n5. Codeforces 4A \"Watermelon\" masalasiga yechim yuboring."
  },
  {
+  "id": "cp-lists",
+  "module": "pf-structures",
+  "title": "Ro'yxatlar (list): ko'p qiymatni bitta o'zgaruvchida saqlash",
+  "summary": "Mingta son bo'lsa, mingta o'zgaruvchi yozamizmi? Yo'q! Python'dagi ro'yxatlar (C++ da vector) bilan tanishasiz: indekslar, elementni o'zgartirish, append, n ta sonni bitta qatorda o'qish, ro'yxat bo'ylab for sikli, sum/max/min/sorted va javobni to'g'ri chiqarish.",
+  "objectives": [
+   "Ro'yxat yaratish va len() bilan uzunligini topish",
+   "Indekslar noldan boshlanishini va manfiy indekslarni tushunish",
+   "Elementni o'zgartirish va append() bilan qo'shish",
+   "list(map(int, input().split())) bilan n ta sonni o'qish",
+   "for sikli, sum, max, min, sorted bilan masala yechish"
+  ],
+  "tags": [
+   "boshlang'ich",
+   "ro'yxat",
+   "list",
+   "massiv",
+   "vector",
+   "python",
+   "c++"
+  ],
+  "difficulty": "beginner",
+  "minutes": 25,
+  "order": 1,
+  "lastReviewedAt": "2026-12-15",
+  "video": "https://www.youtube.com/watch?v=KuueGi2SSzk",
+  "resources": [
+   {
+    "title": "Codeforces 339A — Helpful Maths (split va sorted)",
+    "url": "https://codeforces.com/problemset/problem/339/A"
+   },
+   {
+    "title": "Codeforces 160A — Twins (ro'yxat, sort va sum)",
+    "url": "https://codeforces.com/problemset/problem/160/A"
+   }
+  ],
+  "references": [
+   {
+    "title": "Python Tutorial — Lists",
+    "url": "https://docs.python.org/3/tutorial/introduction.html#lists"
+   },
+   {
+    "title": "Python Docs — More on Lists",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+   },
+   {
+    "title": "cppreference — std::vector",
+    "url": "https://en.cppreference.com/w/cpp/container/vector"
+   }
+  ],
+  "quiz": {
+   "passingScore": 60,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `a[1]` nimaga teng?",
+     "options": [
+      "3",
+      "8",
+      "2",
+      "Xato"
+     ],
+     "correctIndex": 1,
+     "explanation": "Indekslar noldan boshlanadi: a[0] = 3, a[1] = 8."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `a[-1]` nimaga teng?",
+     "options": [
+      "3",
+      "9",
+      "5",
+      "Xato"
+     ],
+     "correctIndex": 2,
+     "explanation": "Manfiy indeks oxiridan sanaydi: a[-1] — oxirgi element, ya'ni 5."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `a[5]` IndexError xatosini beradi.",
+     "correctIndex": 0,
+     "explanation": "To'g'ri. Ro'yxatda 5 ta element bor, oxirgi indeks len(a) - 1 = 4. a[5] mavjud emas."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Bitta qatorda bo'sh joy bilan berilgan sonlarni ro'yxatga o'qishning to'g'ri usuli qaysi?",
+     "options": [
+      "a = input()",
+      "a = int(input())",
+      "a = list(map(int, input().split()))",
+      "a = input().split()"
+     ],
+     "correctIndex": 2,
+     "explanation": "split() satrni bo'laklarga ajratadi, map(int, ...) har bir bo'lakni songa aylantiradi, list(...) esa ro'yxatga yig'adi. input().split() faqat matnlar ro'yxatini beradi."
+    },
+    {
+     "id": "q5",
+     "type": "multiple_choice",
+     "prompt": "`a = [3, 1, 2]` uchun `print(*a)` ekranga nima chiqaradi?",
+     "options": [
+      "[3, 1, 2]",
+      "3 1 2",
+      "312",
+      "3, 1, 2"
+     ],
+     "correctIndex": 1,
+     "explanation": "Yulduzcha ro'yxatni alohida qiymatlarga yoyadi, print ularni bo'sh joy bilan chiqaradi."
+    },
+    {
+     "id": "q6",
+     "type": "short_answer",
+     "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `sum(a)` nechaga teng?",
+     "acceptedAnswers": [
+      "27"
+     ],
+     "explanation": "3 + 8 + 2 + 9 + 5 = 27."
+    }
+   ]
+  },
+  "content": "## Nega ro'yxat kerak?\n\nSinfdagi beshta o'quvchining bahosini saqlash kerak, deylik. Beshta o'zgaruvchi yozasiz: `a1, a2, a3, a4, a5`. Mingta o'quvchi bo'lsa-chi? Mingta o'zgaruvchi yozasizmi? Albatta yo'q!\n\nBuning uchun Python'da **ro'yxatlar** (`list`) bor. C++ da ularning o'rnini **vector** bosadi. Ro'yxat bir nechta qiymatni **bitta o'zgaruvchida** saqlaydi. Uni bir qator qutilar deb tasavvur qiling: har bir qutida bitta qiymat turadi.\n\n## Ro'yxat yaratish\n\nRo'yxat kvadrat qavs ichida yoziladi, qiymatlar vergul bilan ajratiladi. Qiymatlar tartibi saqlanadi. `len()` funksiyasi ro'yxatdagi elementlar sonini beradi.\n\n```python\na = [3, 8, 2, 9, 5]\nprint(len(a))   # 5\n```\n\n```cpp\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> a = {3, 8, 2, 9, 5};\n    cout << a.size() << endl;   // 5\n    return 0;\n}\n```\n\n## Indekslar noldan boshlanadi\n\nHar bir qutining o'z raqami bor, uni **indeks** deyiladi. Diqqat: indekslar **noldan** boshlanadi!\n\n| Indeks | 0 | 1 | 2 | 3 | 4 |\n| --- | --- | --- | --- | --- | --- |\n| Qiymat | 3 | 8 | 2 | 9 | 5 |\n\n```python\na = [3, 8, 2, 9, 5]\nprint(a[0])    # 3\nprint(a[1])    # 8\nprint(a[4])    # 5 — oxirgi element\nprint(a[-1])   # 5 — manfiy indeks oxiridan sanaydi\n```\n\n- Oxirgi indeks doim `len(a) - 1` bo'ladi.\n- Python'da `a[-1]` — oxirgi element, `a[-2]` — oxiridan ikkinchisi. C++ da manfiy indeks **yo'q**, oxirgi element `a[a.size() - 1]` yoki `a.back()`.\n- Mavjud bo'lmagan indeksni so'rasak, masalan `a[5]`, Python `IndexError` xatosini beradi. C++ da esa dastur ogohlantirishsiz noto'g'ri ishlashi mumkin, shuning uchun indeks chegaradan chiqmasligiga o'zingiz e'tibor bering.\n\n## Ro'yxatni o'zgartirish va element qo'shish\n\nElementga yangi qiymat berish mumkin. `append()` esa ro'yxat **oxiriga** yangi element qo'shadi.\n\n```python\na = [3, 8, 2, 9, 5]\na[2] = 7          # [3, 8, 7, 9, 5]\na.append(4)       # [3, 8, 7, 9, 5, 4]\nprint(len(a))     # 6\n```\n\n```cpp\nvector<int> a = {3, 8, 2, 9, 5};\na[2] = 7;          // {3, 8, 7, 9, 5}\na.push_back(4);    // {3, 8, 7, 9, 5, 4}\ncout << a.size() << endl;   // 6\n```\n\n## Competitive programmingdagi eng muhim qator\n\nMasalalarda ko'pincha avval `n` soni, keyingi qatorda esa `n` ta son beriladi:\n\n```\n5\n3 8 2 9 5\n```\n\nPython'da buni shunday o'qiymiz:\n\n```python\nn = int(input())\na = list(map(int, input().split()))\n```\n\nQadamma-qadam:\n\n1. `input()` — `\"3 8 2 9 5\"` degan **satr** qaytaradi.\n2. `.split()` — uni bo'sh joylar bo'yicha bo'ladi: `[\"3\", \"8\", \"2\", \"9\", \"5\"]` (hali matnlar).\n3. `map(int, ...)` — har bir matnni songa aylantiradi.\n4. `list(...)` — natijani ro'yxatga yig'adi: `[3, 8, 2, 9, 5]`.\n\nShu qatorni yod oling, u deyarli har bir masalada kerak bo'ladi!\n\nC++ da esa `n` ni o'qib, shuncha joyli vector yaratamiz va sonlarni sikl bilan o'qiymiz:\n\n```cpp\nint n;\ncin >> n;\nvector<int> a(n);\nfor (int i = 0; i < n; i++) {\n    cin >> a[i];\n}\n```\n\n## Ro'yxat bo'ylab yurish: for sikli\n\n`for x in a` deb yozsak, `x` navbat bilan har bir elementning qiymatini oladi.\n\n**Misol: ro'yxatdagi juft sonlarni sanaymiz.**\n\n```python\nn = int(input())\na = list(map(int, input().split()))\ncnt = 0\nfor x in a:\n    if x % 2 == 0:\n        cnt += 1\nprint(cnt)\n```\n\n```cpp\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    int cnt = 0;\n    for (int x : a) {\n        if (x % 2 == 0) cnt++;\n    }\n    cout << cnt << endl;\n    return 0;\n}\n```\n\n`3 8 2 9 5` uchun: 3 toq, 8 juft, 2 juft, 9 va 5 toq. Javob: **2**.\n\nAgar element bilan birga uning **indeksi** ham kerak bo'lsa:\n\n```python\nfor i in range(len(a)):\n    print(i, a[i])\n```\n\n## Tayyor funksiyalar\n\n| Python | C++ | Nima qiladi | `[3, 8, 2, 9, 5]` uchun |\n| --- | --- | --- | --- |\n| `sum(a)` | `accumulate(a.begin(), a.end(), 0LL)` | yig'indi | 27 |\n| `max(a)` | `*max_element(a.begin(), a.end())` | eng kattasi | 9 |\n| `min(a)` | `*min_element(a.begin(), a.end())` | eng kichigi | 2 |\n| `sorted(a)` | `sort(a.begin(), a.end())` | kichikdan kattaga tartiblash | 2 3 5 8 9 |\n\nC++ dagi bu funksiyalar uchun `#include <algorithm>` va `#include <numeric>` kerak.\n\n**sorted va sort farqi:**\n\n```python\na = [3, 8, 2, 9, 5]\nb = sorted(a)   # b = [2, 3, 5, 8, 9], a o'zgarmaydi\na.sort()        # a ning O'ZI tartiblanadi\na.sort(reverse=True)   # kattadan kichikka: [9, 8, 5, 3, 2]\n```\n\n`sorted()` **yangi** ro'yxat qaytaradi, `a.sort()` esa ro'yxatning **o'zini** o'zgartiradi. Teskari tartib kerak bo'lsa, `reverse=True` yoziladi.\n\n## Javobni to'g'ri chiqarish\n\n`print(a)` deb yozsak, ekranga kvadrat qavslar va vergullar bilan chiqadi: `[2, 3, 5, 8, 9]`. Masalalarda esa sonlar odatda **bo'sh joy bilan** chiqarilishi kerak: `2 3 5 8 9`. Buning uchun yulduzcha ishlatamiz:\n\n```python\nprint(*a)   # 2 3 5 8 9\n```\n\nYulduzcha ro'yxatni alohida sonlarga yoyadi. C++ da esa sikl bilan chiqaramiz:\n\n```cpp\nfor (int x : a) cout << x << \" \";\ncout << endl;\n```\n\n## Keng tarqalgan xatolar\n\n1. **Indeksni 1 dan boshlash.** Birinchi element — `a[0]`, oxirgisi — `a[len(a) - 1]`.\n2. **`input().split()` ni songa aylantirmaslik.** Natija matnlar bo'ladi: `\"10\" + \"2\"` = `\"102\"`. `map(int, ...)` ni unutmang.\n3. **`print(a)` bilan javob chiqarish.** Tekshiruvchi tizim `[1, 2, 3]` ni qabul qilmaydi, `print(*a)` yozing.\n4. **`a = a.sort()`.** `sort()` hech narsa qaytarmaydi, natijada `a` `None` bo'lib qoladi. Yoki `a.sort()`, yoki `a = sorted(a)` yozing.\n\n## Xulosa\n\n- Ro'yxat ko'p qiymatni bitta o'zgaruvchida saqlaydi, uzunligi — `len(a)`.\n- Indekslar **noldan** boshlanadi, `a[-1]` — oxirgi element.\n- `a.append(x)` — oxiriga qo'shish, `a[i] = x` — o'zgartirish.\n- Kiritish: `a = list(map(int, input().split()))`.\n- `sum`, `max`, `min`, `sorted` — tayyor yordamchilar, chiqarish uchun `print(*a)`.\n",
+  "exercises": "1. `n` va `n` ta son berilgan. Ularning yig'indisini va o'rta arifmetigini chiqaring.\n2. `n` ta son berilgan. Eng katta va eng kichik son orasidagi farqni chiqaring.\n3. `n` ta son berilgan. Ularni teskari tartibda (oxiridan boshiga) chiqaring.\n4. `n` ta son berilgan. Nechta son manfiy ekanini sanang.\n5. `n` ta son berilgan. Ularni kichikdan kattaga tartiblab, bo'sh joy bilan chiqaring."
+ },
+ {
   "id": "cs-what-is-computer",
   "module": "csf-hardware",
   "title": "Kompyuter nima va u qanday ishlaydi?",

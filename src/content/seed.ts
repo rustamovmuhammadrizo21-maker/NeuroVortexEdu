@@ -1,6 +1,7 @@
 import { ACADEMIES } from "./academies";
 import { COURSES } from "./structure";
 import { LESSONS } from "./generated";
+import { buildVideoInfo } from "@/lib/youtube";
 
 type Status = "draft" | "published";
 interface SeedItem {
@@ -67,7 +68,7 @@ export function buildSeed() {
       objectives: l.objectives,
       content: l.content,
       exercises: l.exercises,
-      video: null,
+      video: l.video ? buildVideoInfo(l.video, l.title) : null,
       resources: l.resources,
       references: l.references,
       tags: l.tags,
