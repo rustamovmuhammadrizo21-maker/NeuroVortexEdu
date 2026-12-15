@@ -28,7 +28,7 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`dars.mp3` faylida, katta ehtimol bilan, nima bor?", "options": ["Rasm", "Ovoz (musiqa)", "Matn hujjati", "Python dasturi"], "correctIndex": 1, "explanation": "`.mp3` kengaytmasi audio (ovozli) faylni bildiradi." },
       { "id": "q3", "type": "true_false", "prompt": "Papka ichida boshqa papkalar ham bo'lishi mumkin.", "correctIndex": 0, "explanation": "To'g'ri. Papkalar ichma-ich joylashib, daraxtsimon tuzilma hosil qiladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Operatsion tizimning vazifasi qaysi?", "options": ["Faqat internetga ulanish", "Kompyuter qurilmalari va dasturlarini boshqarish", "Faqat o'yin o'ynash", "Faqat matn yozish"], "correctIndex": 1, "explanation": "Operatsion tizim protsessor, xotira, fayllar va qurilmalarni boshqaradi hamda boshqa dasturlarga ishlash imkonini beradi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python dasturi fayllari qaysi kengaytma bilan saqlanadi? (nuqtasiz yozing)", "acceptedAnswers": ["py", ".py"], "explanation": "Python fayllari `.py` bilan tugaydi, masalan `salom.py`. C++ fayllari esa odatda `.cpp`." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python dasturi fayllari qaysi kengaytma bilan saqlanadi? (nuqtasiz yozing)", "acceptedAnswers": ["py", ".py"], "explanation": "Python fayllari `.py` bilan tugaydi, masalan `salom.py`." }
     ]
   }
 }
@@ -80,7 +80,6 @@ uy_vazifasi.docx
 | `.mp3` | Audio | `qo'shiq.mp3` |
 | `.mp4` | Video | `dars.mp4` |
 | `.py` | Python dasturi | `salom.py` |
-| `.cpp` | C++ dasturi | `salom.cpp` |
 | `.exe` | Windows dasturi (ishga tushiriladigan) | `setup.exe` |
 
 ⚠️ **Xavfsizlik maslahati:** notanish odamlardan kelgan `.exe` yoki Android'dagi `.apk` fayllarni ochmang. Ular kompyuter yoki telefoningizga zarar yetkazishi mumkin.

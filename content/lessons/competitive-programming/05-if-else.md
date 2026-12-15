@@ -3,14 +3,14 @@
   "id": "cp-if-else",
   "module": "pf-basics",
   "title": "Shart operatori: if va else",
-  "summary": "Dastur qaror qabul qilishni o'rganadi: agar shart bajarilsa bir ish, aks holda boshqa ish. Taqqoslash belgilari (>, <, ==, !=), if va else, Python'dagi bo'sh joy (indentatsiya) va C++ dagi jingalak qavslar bilan tanishasiz.",
+  "summary": "Dastur qaror qabul qilishni o'rganadi: agar shart bajarilsa bir ish, aks holda boshqa ish. Taqqoslash belgilari (>, <, ==, !=), if va else hamda Python'dagi bo'sh joy (indentatsiya) qoidasi bilan tanishasiz.",
   "objectives": [
     "Taqqoslash amallarini (>, <, >=, <=, ==, !=) qo'llash",
     "if va else yordamida ikki yo'ldan birini tanlash",
-    "Python'da indentatsiya, C++ da { } qoidalarini bilish",
+    "Python'da indentatsiya (bo'sh joy) qoidasini bilish",
     "Juft-toq va kattasini topish kabi masalalarni yechish"
   ],
-  "tags": ["boshlang'ich", "if", "else", "shart", "python", "c++"],
+  "tags": ["boshlang'ich", "if", "else", "shart", "python"],
   "difficulty": "beginner",
   "minutes": 20,
   "order": 4,
@@ -19,8 +19,7 @@
     { "title": "Codeforces 4A — Watermelon (shart operatori uchun klassik masala)", "url": "https://codeforces.com/problemset/problem/4/A" }
   ],
   "references": [
-    { "title": "Python Tutorial — if Statements", "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements" },
-    { "title": "cppreference — if statement", "url": "https://en.cppreference.com/w/cpp/language/if" }
+    { "title": "Python Tutorial — if Statements", "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements" }
   ],
   "quiz": {
     "passingScore": 60,
@@ -80,25 +79,6 @@ Python qaysi qatorlar `if` ichida ekanini **bo'sh joy** orqali biladi:
 - ichidagi qatorlar **4 ta bo'sh joy** bilan suriladi (Tab tugmasi ham bo'ladi);
 - surilmagan qator `if` ga tegishli emas, u har doim bajariladi.
 
-### C++ da
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int yosh;
-    cin >> yosh;
-    if (yosh >= 18) {
-        cout << "Siz kattasiz" << endl;
-    }
-    cout << "Dastur tugadi" << endl;
-    return 0;
-}
-```
-
-C++ da shart **oddiy qavs** `( )` ichiga yoziladi, `if` ga tegishli buyruqlar esa **jingalak qavslar** `{ }` ichida bo'ladi. Bo'sh joy bu yerda faqat chiroylilik uchun, lekin uni ham yozish yaxshi odat.
-
 ## else — "aks holda"
 
 Shart yolg'on bo'lganda boshqa ish qilish uchun `else` ishlatiladi:
@@ -109,16 +89,6 @@ if n % 2 == 0:
     print("Juft")
 else:
     print("Toq")
-```
-
-```cpp
-int n;
-cin >> n;
-if (n % 2 == 0) {
-    cout << "Juft" << endl;
-} else {
-    cout << "Toq" << endl;
-}
 ```
 
 Oldingi darsdan eslang: `n % 2` — 2 ga bo'lgandagi qoldiq. Qoldiq 0 bo'lsa, son juft.
@@ -135,16 +105,6 @@ if a > b:
     print(a)
 else:
     print(b)
-```
-
-```cpp
-int a, b;
-cin >> a >> b;
-if (a > b) {
-    cout << a << endl;
-} else {
-    cout << b << endl;
-}
 ```
 
 Sonlar teng bo'lsa nima bo'ladi? `a > b` yolg'on, `else` ishlaydi va `b` chiqadi. Sonlar teng bo'lgani uchun bu baribir to'g'ri javob.
@@ -169,13 +129,12 @@ Bu yerda `>=` (katta **yoki teng**) muhim: aynan 60 bal olgan o'quvchi ham o'tad
 2. **Python'da `:` ni unutish:** `if a > b` — xato, to'g'risi `if a > b:`.
 3. **Bo'sh joylar aralash:** bir joyda 4 ta, boshqa joyda 2 ta bo'sh joy — Python xato beradi. Hamma joyda bir xil suring.
 4. **`>` va `>=` ni adashtirish:** "60 va undan yuqori" — `>= 60`, "60 dan yuqori" — `> 60`.
-5. **C++ da shartni qavssiz yozish:** `if a > b` — xato, to'g'risi `if (a > b)`.
 
 ## Xulosa
 
 - Shart — rost yoki yolg'on bo'ladigan ifoda: `a > b`, `n % 2 == 0`.
 - `if` — shart rost bo'lsa bajariladi; `else` — yolg'on bo'lsa.
-- Python: `if shart:` va 4 ta bo'sh joy. C++: `if (shart) { ... }`.
+- Yozilishi: `if shart:`, ichidagi qatorlar 4 ta bo'sh joy bilan suriladi.
 - Tenglik — `==`, teng emas — `!=`.
 
 <!-- exercises -->

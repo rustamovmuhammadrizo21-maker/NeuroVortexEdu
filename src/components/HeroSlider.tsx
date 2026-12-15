@@ -19,7 +19,7 @@ const SLIDES = [
     img: "/hero/hero-2",
     eyebrow: "Competitive Programming Academy",
     title: "Dasturlashni noldan boshlang",
-    text: "Birinchi dastur, kiritish va chiqarish, A + B masalasi va shartlar — Python va C++ da, qadam-baqadam.",
+    text: "Birinchi dastur, kiritish va chiqarish, A + B masalasi va shartlar — Python tilida, qadam-baqadam.",
     primary: { href: "/academies/competitive-programming", label: "Dasturlashni boshlash" },
     secondary: { href: "/lessons/cp-what-is-programming", label: "Birinchi dars" },
   },

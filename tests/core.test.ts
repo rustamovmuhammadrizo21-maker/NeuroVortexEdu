@@ -157,6 +157,14 @@ test("Kontent: hozircha faqat boshlang'ich darslar nashr etilgan", () => {
     assert.ok(!seen.has(key), `takroriy tartib: ${key}`);
     seen.add(key);
   }
+  // Hozircha faqat Python: nashr etilgan darslarda C++ kodi yoki eslatmasi yo'q
+  for (const l of pub) {
+    const text = JSON.stringify(l.data);
+    assert.ok(!/```cpp|C\+\+|cout|cin\s*>>/.test(text), `${l.id} da C++ bor`);
+  }
+  for (const q of s.quizzes.filter((x) => x.status === "published")) {
+    assert.ok(!/C\+\+|cout|cin\s*>>/.test(JSON.stringify(q.data)), `${q.id} testida C++ bor`);
+  }
   // Eski murakkab darslar o'chirilmagan, qoralamada saqlanadi
   assert.ok(s.lessons.some((l) => l.id === "breadth-first-search" && l.status === "draft"));
 });

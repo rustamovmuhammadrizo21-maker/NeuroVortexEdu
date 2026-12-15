@@ -3,7 +3,7 @@
   "id": "cp-lists",
   "module": "pf-structures",
   "title": "Ro'yxatlar (list): ko'p qiymatni bitta o'zgaruvchida saqlash",
-  "summary": "Mingta son bo'lsa, mingta o'zgaruvchi yozamizmi? Yo'q! Python'dagi ro'yxatlar (C++ da vector) bilan tanishasiz: indekslar, elementni o'zgartirish, append, n ta sonni bitta qatorda o'qish, ro'yxat bo'ylab for sikli, sum/max/min/sorted va javobni to'g'ri chiqarish.",
+  "summary": "Mingta son bo'lsa, mingta o'zgaruvchi yozamizmi? Yo'q! Python'dagi ro'yxatlar (list) bilan tanishasiz: indekslar, elementni o'zgartirish, append, n ta sonni bitta qatorda o'qish, ro'yxat bo'ylab for sikli, sum/max/min/sorted va javobni to'g'ri chiqarish.",
   "objectives": [
     "Ro'yxat yaratish va len() bilan uzunligini topish",
     "Indekslar noldan boshlanishini va manfiy indekslarni tushunish",
@@ -11,7 +11,7 @@
     "list(map(int, input().split())) bilan n ta sonni o'qish",
     "for sikli, sum, max, min, sorted bilan masala yechish"
   ],
-  "tags": ["boshlang'ich", "ro'yxat", "list", "massiv", "vector", "python", "c++"],
+  "tags": ["boshlang'ich", "ro'yxat", "list", "massiv", "python"],
   "difficulty": "beginner",
   "minutes": 25,
   "order": 1,
@@ -23,8 +23,7 @@
   ],
   "references": [
     { "title": "Python Tutorial — Lists", "url": "https://docs.python.org/3/tutorial/introduction.html#lists" },
-    { "title": "Python Docs — More on Lists", "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists" },
-    { "title": "cppreference — std::vector", "url": "https://en.cppreference.com/w/cpp/container/vector" }
+    { "title": "Python Docs — More on Lists", "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists" }
   ],
   "quiz": {
     "passingScore": 60,
@@ -43,7 +42,7 @@
 
 Sinfdagi beshta o'quvchining bahosini saqlash kerak, deylik. Beshta o'zgaruvchi yozasiz: `a1, a2, a3, a4, a5`. Mingta o'quvchi bo'lsa-chi? Mingta o'zgaruvchi yozasizmi? Albatta yo'q!
 
-Buning uchun Python'da **ro'yxatlar** (`list`) bor. C++ da ularning o'rnini **vector** bosadi. Ro'yxat bir nechta qiymatni **bitta o'zgaruvchida** saqlaydi. Uni bir qator qutilar deb tasavvur qiling: har bir qutida bitta qiymat turadi.
+Buning uchun Python'da **ro'yxatlar** (`list`) bor. Ro'yxat bir nechta qiymatni **bitta o'zgaruvchida** saqlaydi. Uni bir qator qutilar deb tasavvur qiling: har bir qutida bitta qiymat turadi.
 
 ## Ro'yxat yaratish
 
@@ -52,18 +51,6 @@ Ro'yxat kvadrat qavs ichida yoziladi, qiymatlar vergul bilan ajratiladi. Qiymatl
 ```python
 a = [3, 8, 2, 9, 5]
 print(len(a))   # 5
-```
-
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main() {
-    vector<int> a = {3, 8, 2, 9, 5};
-    cout << a.size() << endl;   // 5
-    return 0;
-}
 ```
 
 ## Indekslar noldan boshlanadi
@@ -83,8 +70,8 @@ print(a[-1])   # 5 — manfiy indeks oxiridan sanaydi
 ```
 
 - Oxirgi indeks doim `len(a) - 1` bo'ladi.
-- Python'da `a[-1]` — oxirgi element, `a[-2]` — oxiridan ikkinchisi. C++ da manfiy indeks **yo'q**, oxirgi element `a[a.size() - 1]` yoki `a.back()`.
-- Mavjud bo'lmagan indeksni so'rasak, masalan `a[5]`, Python `IndexError` xatosini beradi. C++ da esa dastur ogohlantirishsiz noto'g'ri ishlashi mumkin, shuning uchun indeks chegaradan chiqmasligiga o'zingiz e'tibor bering.
+- Python'da `a[-1]` — oxirgi element, `a[-2]` — oxiridan ikkinchisi.
+- Mavjud bo'lmagan indeksni so'rasak, masalan `a[5]`, Python `IndexError` xatosini beradi. Shuning uchun indeks chegaradan chiqmasligiga e'tibor bering.
 
 ## Ro'yxatni o'zgartirish va element qo'shish
 
@@ -95,13 +82,6 @@ a = [3, 8, 2, 9, 5]
 a[2] = 7          # [3, 8, 7, 9, 5]
 a.append(4)       # [3, 8, 7, 9, 5, 4]
 print(len(a))     # 6
-```
-
-```cpp
-vector<int> a = {3, 8, 2, 9, 5};
-a[2] = 7;          // {3, 8, 7, 9, 5}
-a.push_back(4);    // {3, 8, 7, 9, 5, 4}
-cout << a.size() << endl;   // 6
 ```
 
 ## Competitive programmingdagi eng muhim qator
@@ -129,17 +109,6 @@ Qadamma-qadam:
 
 Shu qatorni yod oling, u deyarli har bir masalada kerak bo'ladi!
 
-C++ da esa `n` ni o'qib, shuncha joyli vector yaratamiz va sonlarni sikl bilan o'qiymiz:
-
-```cpp
-int n;
-cin >> n;
-vector<int> a(n);
-for (int i = 0; i < n; i++) {
-    cin >> a[i];
-}
-```
-
 ## Ro'yxat bo'ylab yurish: for sikli
 
 `for x in a` deb yozsak, `x` navbat bilan har bir elementning qiymatini oladi.
@@ -156,25 +125,6 @@ for x in a:
 print(cnt)
 ```
 
-```cpp
-#include <iostream>
-#include <vector>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) cin >> a[i];
-    int cnt = 0;
-    for (int x : a) {
-        if (x % 2 == 0) cnt++;
-    }
-    cout << cnt << endl;
-    return 0;
-}
-```
-
 `3 8 2 9 5` uchun: 3 toq, 8 juft, 2 juft, 9 va 5 toq. Javob: **2**.
 
 Agar element bilan birga uning **indeksi** ham kerak bo'lsa:
@@ -186,14 +136,12 @@ for i in range(len(a)):
 
 ## Tayyor funksiyalar
 
-| Python | C++ | Nima qiladi | `[3, 8, 2, 9, 5]` uchun |
-| --- | --- | --- | --- |
-| `sum(a)` | `accumulate(a.begin(), a.end(), 0LL)` | yig'indi | 27 |
-| `max(a)` | `*max_element(a.begin(), a.end())` | eng kattasi | 9 |
-| `min(a)` | `*min_element(a.begin(), a.end())` | eng kichigi | 2 |
-| `sorted(a)` | `sort(a.begin(), a.end())` | kichikdan kattaga tartiblash | 2 3 5 8 9 |
-
-C++ dagi bu funksiyalar uchun `#include <algorithm>` va `#include <numeric>` kerak.
+| Funksiya | Nima qiladi | `[3, 8, 2, 9, 5]` uchun |
+| --- | --- | --- |
+| `sum(a)` | yig'indi | 27 |
+| `max(a)` | eng kattasi | 9 |
+| `min(a)` | eng kichigi | 2 |
+| `sorted(a)` | kichikdan kattaga tartiblash | 2 3 5 8 9 |
 
 **sorted va sort farqi:**
 
@@ -214,12 +162,7 @@ a.sort(reverse=True)   # kattadan kichikka: [9, 8, 5, 3, 2]
 print(*a)   # 2 3 5 8 9
 ```
 
-Yulduzcha ro'yxatni alohida sonlarga yoyadi. C++ da esa sikl bilan chiqaramiz:
-
-```cpp
-for (int x : a) cout << x << " ";
-cout << endl;
-```
+Yulduzcha ro'yxatni alohida sonlarga yoyadi.
 
 ## Keng tarqalgan xatolar
 

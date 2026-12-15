@@ -3,14 +3,14 @@
   "id": "cp-input-output",
   "module": "pf-basics",
   "title": "Kiritish va chiqarish (Input / Output)",
-  "summary": "Dastur foydalanuvchidan ma'lumot olishni o'rganadi. Python'da input() va print(), C++ da cin va cout bilan sonlar va matnlarni o'qish, bir qatorda bir nechta son kiritish va natijani chiroyli chiqarishni o'rganasiz.",
+  "summary": "Dastur foydalanuvchidan ma'lumot olishni o'rganadi. Python'da input() va print() bilan sonlar va matnlarni o'qish, bir qatorda bir nechta son kiritish va natijani chiroyli chiqarishni o'rganasiz.",
   "objectives": [
     "Klaviaturadan son va matn o'qish",
     "Bir qatorda berilgan bir nechta sonni o'qish",
     "Python'da input() matn qaytarishini tushunish va int() bilan songa aylantirish",
     "Natijani bo'sh joy yoki yangi qator bilan chiqarish"
   ],
-  "tags": ["boshlang'ich", "input", "output", "cin", "cout"],
+  "tags": ["boshlang'ich", "input", "output", "python"],
   "difficulty": "beginner",
   "minutes": 20,
   "order": 2,
@@ -19,16 +19,15 @@
     { "title": "OnlineGDB — onlayn muharrir (pastdagi oynaga kirish ma'lumotini yozish mumkin)", "url": "https://www.onlinegdb.com/" }
   ],
   "references": [
-    { "title": "Python Docs — input()", "url": "https://docs.python.org/3/library/functions.html#input" },
-    { "title": "cppreference — std::cin", "url": "https://en.cppreference.com/w/cpp/io/cin" }
+    { "title": "Python Docs — input()", "url": "https://docs.python.org/3/library/functions.html#input" }
   ],
   "quiz": {
     "passingScore": 60,
     "questions": [
       { "id": "q1", "type": "multiple_choice", "prompt": "Python'da `x = input()` dan keyin foydalanuvchi `5` kiritsa, x ning turi qanday bo'ladi?", "options": ["int (son)", "str (matn)", "float (kasr)", "bool"], "correctIndex": 1, "explanation": "`input()` har doim matn qaytaradi. Son kerak bo'lsa, `int(input())` deb yozish kerak." },
       { "id": "q2", "type": "multiple_choice", "prompt": "Python'da bir qatorda berilgan ikki sonni (`3 4`) o'qishning to'g'ri usuli qaysi?", "options": ["a, b = input()", "a, b = int(input())", "a, b = map(int, input().split())", "a = b = input()"], "correctIndex": 2, "explanation": "`input().split()` qatorni bo'sh joy bo'yicha bo'laklarga ajratadi, `map(int, ...)` esa har bir bo'lakni songa aylantiradi." },
-      { "id": "q3", "type": "multiple_choice", "prompt": "C++ da `int a, b;` ikki sonni o'qish uchun qaysi qator to'g'ri?", "options": ["cin << a << b;", "cin >> a >> b;", "cout >> a >> b;", "input(a, b);"], "correctIndex": 1, "explanation": "O'qishda `cin >>`, chiqarishda `cout <<` ishlatiladi. Strelkalar ma'lumot oqimi yo'nalishini ko'rsatadi." },
-      { "id": "q4", "type": "true_false", "prompt": "C++ da `cin >> a >> b;` ikki son bitta qatorda bo'lsa ham, alohida qatorlarda bo'lsa ham to'g'ri o'qiydi.", "correctIndex": 0, "explanation": "To'g'ri. `cin` bo'sh joy va yangi qatorni bir xil — ajratuvchi sifatida qabul qiladi." },
+      { "id": "q3", "type": "multiple_choice", "prompt": "`a, b = 3, 4` bo'lsa, `print(a, b)` nima chiqaradi?", "options": ["34", "3 4", "3, 4", "7"], "correctIndex": 1, "explanation": "`print` vergul bilan ajratilgan qiymatlar orasiga avtomatik bo'sh joy qo'yadi: `3 4`." },
+      { "id": "q4", "type": "true_false", "prompt": "Ikki son ikki alohida qatorda berilgan bo'lsa, ularni `a = int(input())` va `b = int(input())` bilan o'qish mumkin.", "correctIndex": 0, "explanation": "To'g'ri. Har bir `input()` bitta qatorni o'qiydi. Sonlar bitta qatorda bo'lsa esa `split()` kerak bo'ladi." },
       { "id": "q5", "type": "short_answer", "prompt": "Python'da `print(\"2\" + \"3\")` nima chiqaradi?", "acceptedAnswers": ["23"], "explanation": "Ikkala qiymat ham matn. Matnlarni `+` bilan qo'shish ularni yonma-yon yopishtiradi: \"23\"." }
     ]
   }
@@ -43,7 +42,7 @@ Oldingi darsda qiymatlarni kodning ichiga o'zimiz yozdik: `a = 5`. Lekin haqiqiy
 
 Olimpiada masalalarining hammasi shu sxema bo'yicha ishlaydi: **ma'lumotni o'qi → hisobla → javobni chiqar.**
 
-## Python'da kiritish
+## Kiritish: input()
 
 ```python
 ism = input()
@@ -92,37 +91,24 @@ Bu qatorni bo'laklab tushunamiz:
 
 Uchta son bo'lsa: `a, b, c = map(int, input().split())`.
 
-## C++ da kiritish
+### Bitta qatormi yoki alohida qatorlarmi?
 
-C++ da kiritish uchun `cin` (o'qiladi "si-in") ishlatiladi:
+Har bir `input()` **bitta qatorni** o'qiydi. Shuning uchun kirish ma'lumoti qanday joylashganiga qarang:
 
-```cpp
-#include <iostream>
-using namespace std;
+```python
+# Sonlar bitta qatorda: 3 4
+a, b = map(int, input().split())
 
-int main() {
-    int a, b;
-    cin >> a >> b;
-    cout << a + b << endl;
-    return 0;
-}
+# Sonlar alohida qatorlarda:
+# 3
+# 4
+a = int(input())
+b = int(input())
 ```
-
-- `int a, b;` — avval o'zgaruvchilarni yaratamiz;
-- `cin >> a >> b;` — klaviaturadan ikki son o'qiymiz.
-
-C++ ning qulay tomoni: sonlar bitta qatorda (`3 4`) yoki alohida qatorlarda bo'lishidan qat'i nazar, `cin` ularni bir xil o'qiydi. `int` turidagi o'zgaruvchiga son avtomatik son bo'lib tushadi.
-
-**Strelkalarni eslab qolish:** ma'lumot qayerga oqayotganini ko'rsatadi.
-
-- `cin >> a` — klaviaturadan `a` ga;
-- `cout << a` — `a` dan ekranga.
 
 ## Chiroyli chiqarish
 
 Ko'pincha javoblarni bo'sh joy bilan yoki alohida qatorlarda chiqarish kerak.
-
-**Python:**
 
 ```python
 a, b = 3, 4
@@ -132,16 +118,7 @@ print(a)
 print(b)             # har biri alohida qatorda
 ```
 
-**C++:**
-
-```cpp
-int a = 3, b = 4;
-cout << a << " " << b << endl;          // 3 4
-cout << a + b << " " << a * b << endl;  // 7 12
-cout << a << "\n" << b << "\n";         // alohida qatorlarda
-```
-
-C++ da `" "` — bo'sh joy, `"\n"` yoki `endl` — yangi qator. Ularni yozishni unutsangiz, sonlar yopishib qoladi: `cout << 3 << 4;` → `34`.
+Agar sonlar orasiga bo'sh joy kerak bo'lmasa, `sep` parametridan foydalanish mumkin: `print(3, 4, sep="")` → `34`. Lekin olimpiada masalalarida odatda sonlar bo'sh joy bilan chiqariladi.
 
 ## OnlineGDB'da qanday sinash kerak?
 
@@ -151,13 +128,13 @@ Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'
 
 1. **Python'da `int()` ni unutish** — sonlar matn bo'lib qoladi.
 2. **Bir qatordagi sonlarni alohida `input()` bilan o'qish.** `a = int(input())` butun qatorni (`"3 4"`) o'qiydi va xato beradi. `split()` dan foydalaning.
-3. **C++ da strelka yo'nalishini adashtirish:** `cin << a` — xato, to'g'risi `cin >> a`.
+3. **Kirish formatiga qaramaslik:** sonlar alohida qatorlarda bo'lsa `split()` kerak emas, bitta qatorda bo'lsa — kerak.
 4. **Ortiqcha matn chiqarish.** Olimpiadada `print("Javob:", s)` deb yozmang, faqat `print(s)`. Tekshiruvchi tizim ortiqcha so'zni xato deb hisoblaydi. Bu haqda keyingi darsda batafsil gaplashamiz.
 
 ## Xulosa
 
 - Python: `int(input())` — bitta son; `map(int, input().split())` — bir qatordagi bir nechta son.
-- C++: `cin >> a >> b;` — sonlar qanday joylashganidan qat'i nazar o'qiydi.
+- Har bir `input()` bitta qatorni o'qiydi — kirish formatiga qarab o'qish usulini tanlang.
 - Chiqarishda sonlar orasiga bo'sh joy yoki yangi qator qo'yishni unutmang.
 
 <!-- exercises -->

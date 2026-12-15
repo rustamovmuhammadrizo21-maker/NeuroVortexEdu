@@ -3,14 +3,14 @@
   "id": "cp-logical-operators",
   "module": "pf-basics",
   "title": "Mantiqiy amallar: and, or, not",
-  "summary": "Bir vaqtning o'zida bir nechta shartni qanday tekshirish mumkin? \"va\", \"yoki\", \"emas\" mantiqiy amallarini (Python'da and/or/not, C++ da &&/||/!) o'rganasiz va oraliqni tekshirish, kabisa yili kabi masalalarni yechasiz.",
+  "summary": "Bir vaqtning o'zida bir nechta shartni qanday tekshirish mumkin? \"va\", \"yoki\", \"emas\" mantiqiy amallarini (and, or, not) o'rganasiz va oraliqni tekshirish, kabisa yili kabi masalalarni yechasiz.",
   "objectives": [
-    "and (&&) — ikkala shart ham rost bo'lishini talab qilishini tushunish",
-    "or (||) — kamida bittasi rost bo'lishi yetarliligini tushunish",
-    "not (!) — shartni teskarisiga aylantirish",
+    "and — ikkala shart ham rost bo'lishini talab qilishini tushunish",
+    "or — kamida bittasi rost bo'lishi yetarliligini tushunish",
+    "not — shartni teskarisiga aylantirish",
     "Son oraliqda yotishini va murakkab shartlarni tekshirish"
   ],
-  "tags": ["boshlang'ich", "and", "or", "not", "mantiq", "python", "c++"],
+  "tags": ["boshlang'ich", "and", "or", "not", "mantiq", "python"],
   "difficulty": "beginner",
   "minutes": 20,
   "order": 6,
@@ -19,16 +19,15 @@
     { "title": "Codeforces 4A — Watermelon (endi and bilan yechib ko'ring)", "url": "https://codeforces.com/problemset/problem/4/A" }
   ],
   "references": [
-    { "title": "Python Docs — Boolean operations", "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations" },
-    { "title": "cppreference — Logical operators", "url": "https://en.cppreference.com/w/cpp/language/operator_logical" }
+    { "title": "Python Docs — Boolean operations", "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations" }
   ],
   "quiz": {
     "passingScore": 60,
     "questions": [
       { "id": "q1", "type": "multiple_choice", "prompt": "`a = 5` bo'lsa, `a > 0 and a < 3` ning qiymati qanday?", "options": ["Rost (True)", "Yolg'on (False)", "5", "Xato"], "correctIndex": 1, "explanation": "and uchun ikkala shart ham rost bo'lishi kerak. 5 > 0 rost, lekin 5 < 3 yolg'on, demak natija yolg'on." },
       { "id": "q2", "type": "multiple_choice", "prompt": "`a = 5` bo'lsa, `a > 0 or a < 3` ning qiymati qanday?", "options": ["Rost (True)", "Yolg'on (False)", "5", "Xato"], "correctIndex": 0, "explanation": "or uchun kamida bittasi rost bo'lsa yetarli. 5 > 0 rost, shuning uchun natija rost." },
-      { "id": "q3", "type": "multiple_choice", "prompt": "C++ da \"va\" mantiqiy amali qanday yoziladi?", "options": ["&", "&&", "and and", "||"], "correctIndex": 1, "explanation": "C++ da \"va\" — `&&`, \"yoki\" — `||`, \"emas\" — `!`." },
-      { "id": "q4", "type": "true_false", "prompt": "Python'da `1 <= x <= 10` ko'rinishidagi yozuv `x >= 1 and x <= 10` bilan bir xil ishlaydi.", "correctIndex": 0, "explanation": "To'g'ri. Python bunday zanjirli taqqoslashga ruxsat beradi. C++ da esa `x >= 1 && x <= 10` deb yozish shart." },
+      { "id": "q3", "type": "multiple_choice", "prompt": "`kun = 6` (shanba) yoki `kun = 7` (yakshanba) ekanini tekshirishning to'g'ri yozuvi qaysi?", "options": ["kun == 6 or 7", "kun == 6 or kun == 7", "kun == 6 and kun == 7", "kun == (6, 7)"], "correctIndex": 1, "explanation": "Har bir taqqoslash to'liq yoziladi: `kun == 6 or kun == 7`. `kun == 6 or 7` har doim rost bo'lib qoladi." },
+      { "id": "q4", "type": "true_false", "prompt": "Python'da `1 <= x <= 10` ko'rinishidagi yozuv `x >= 1 and x <= 10` bilan bir xil ishlaydi.", "correctIndex": 0, "explanation": "To'g'ri. Python bunday zanjirli taqqoslashga ruxsat beradi, bu juda qulay." },
       { "id": "q5", "type": "short_answer", "prompt": "Python'da `not (3 > 1)` ning qiymatini yozing (True yoki False).", "acceptedAnswers": ["False", "false", "Yolg'on"], "explanation": "3 > 1 rost, not uni teskarisiga aylantiradi — False." }
     ]
   }
@@ -43,11 +42,11 @@ Hayotda ko'pincha bir nechta shart birga keladi:
 
 Dasturlashda buning uchun **mantiqiy amallar** ishlatiladi:
 
-| Ma'nosi | Python | C++ | Qachon rost? |
-| --- | --- | --- | --- |
-| va | `and` | `&&` | **ikkala** shart ham rost bo'lsa |
-| yoki | `or` | `\|\|` | **kamida bittasi** rost bo'lsa |
-| emas | `not` | `!` | shart **yolg'on** bo'lsa |
+| Ma'nosi | Python | Qachon rost? |
+| --- | --- | --- |
+| va | `and` | **ikkala** shart ham rost bo'lsa |
+| yoki | `or` | **kamida bittasi** rost bo'lsa |
+| emas | `not` | shart **yolg'on** bo'lsa |
 
 ## and — "va"
 
@@ -70,17 +69,7 @@ else:
     print("Oraliqdan tashqarida")
 ```
 
-```cpp
-int x;
-cin >> x;
-if (x >= 1 && x <= 10) {
-    cout << "Oraliqda" << endl;
-} else {
-    cout << "Oraliqdan tashqarida" << endl;
-}
-```
-
-Python'da buni qisqaroq ham yozish mumkin: `if 1 <= x <= 10:`. C++ da bunday yozib **bo'lmaydi**: u xato bermaydi, lekin noto'g'ri ishlaydi. C++ da doim `&&` ishlating.
+Python'da buni qisqaroq ham yozish mumkin: `if 1 <= x <= 10:`. Ikkala yozuv bir xil ishlaydi.
 
 ## or — "yoki"
 
@@ -101,16 +90,6 @@ if kun == 6 or kun == 7:
     print("Dam olish kuni")
 else:
     print("Ish kuni")
-```
-
-```cpp
-int kun;
-cin >> kun;
-if (kun == 6 || kun == 7) {
-    cout << "Dam olish kuni" << endl;
-} else {
-    cout << "Ish kuni" << endl;
-}
 ```
 
 ⚠️ **Xato yozuv:** `if kun == 6 or 7:` — bu siz o'ylagandek ishlamaydi! Har bir taqqoslashni to'liq yozing: `kun == 6 or kun == 7`.
@@ -141,22 +120,6 @@ else:
     print("NO")
 ```
 
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int w;
-    cin >> w;
-    if (w % 2 == 0 && w > 2) {
-        cout << "YES" << endl;
-    } else {
-        cout << "NO" << endl;
-    }
-    return 0;
-}
-```
-
 Bu — Codeforces'dagi haqiqiy masala (4A). Havolasi pastda, "Manbalar" bo'limida. Endi uni o'zingiz yuborib ko'ring!
 
 ## Misol: kabisa yili
@@ -182,15 +145,13 @@ Tekshiramiz:
 ## Keng tarqalgan xatolar
 
 1. **`kun == 6 or 7`** — har bir taqqoslashni to'liq yozing.
-2. **C++ da `1 <= x <= 10`** — `x >= 1 && x <= 10` deb yozing.
-3. **C++ da `&` va `|` (bitta belgi)** — mantiqiy amallar uchun ikkita belgi kerak: `&&`, `||`.
-4. **`and` o'rniga `or` (yoki aksincha).** Oraliq ichida bo'lishni tekshirish uchun — `and`, oraliqdan tashqarida bo'lishni tekshirish uchun — `x < 1 or x > 10`.
+2. **`and` o'rniga `or` (yoki aksincha).** Oraliq ichida bo'lishni tekshirish uchun — `and`, oraliqdan tashqarida bo'lishni tekshirish uchun — `x < 1 or x > 10`.
 
 ## Xulosa
 
-- `and` / `&&` — ikkala shart ham rost bo'lishi kerak.
-- `or` / `||` — bittasi rost bo'lsa yetarli.
-- `not` / `!` — teskarisiga aylantiradi.
+- `and` — ikkala shart ham rost bo'lishi kerak.
+- `or` — bittasi rost bo'lsa yetarli.
+- `not` — teskarisiga aylantiradi.
 - Murakkab shartlarda qavs ishlating va chegaradagi qiymatlarni sinab ko'ring.
 
 **Tabriklaymiz!** Siz dasturlashning birinchi bosqichini tugatdingiz: endi ma'lumot o'qiy olasiz, hisoblay olasiz va shartlar bilan qaror qabul qila olasiz. Keyingi bosqichda **sikllar**ni (takrorlash) o'rganamiz.

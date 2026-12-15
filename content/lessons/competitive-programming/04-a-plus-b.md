@@ -6,7 +6,7 @@
   "summary": "Olimpiada masalasi qanday tuzilgan, uni qanday o'qish kerak va tekshiruvchi tizim (online judge) yechimingizni qanday baholaydi. Klassik A + B masalasini qadam-baqadam yechib, natijalar (Accepted, Wrong Answer va boshqalar) nimani anglatishini o'rganasiz.",
   "objectives": [
     "Masala shartining qismlarini (shart, kirish, chiqish, misollar) ajrata olish",
-    "A + B masalasini Python va C++ da yechish",
+    "A + B masalasini Python'da yechish",
     "Tekshiruvchi tizim javoblarini (AC, WA, CE, TLE, RE) tushunish",
     "Javobni aynan talab qilingan formatda chiqarish"
   ],
@@ -27,7 +27,7 @@
     "questions": [
       { "id": "q1", "type": "multiple_choice", "prompt": "Tekshiruvchi tizim \"Accepted\" (AC) desa, bu nimani bildiradi?", "options": ["Kod kompilyatsiya bo'lmadi", "Yechim barcha testlardan to'g'ri o'tdi", "Javob noto'g'ri", "Vaqt yetmadi"], "correctIndex": 1, "explanation": "Accepted — eng yaxshi natija: dastur barcha testlarda to'g'ri javob berdi va vaqt chegarasiga sig'di." },
       { "id": "q2", "type": "multiple_choice", "prompt": "Masala ikki sonning yig'indisini so'raydi. Qaysi Python yechimi \"Wrong Answer\" olishi mumkin?", "options": ["print(a + b)", "print(\"Javob:\", a + b)", "print(b + a)", "print(sum([a, b]))"], "correctIndex": 1, "explanation": "Tizim chiqishni misoldagi javob bilan solishtiradi. \"Javob:\" degan ortiqcha so'z tufayli chiqish mos kelmaydi va Wrong Answer bo'ladi." },
-      { "id": "q3", "type": "multiple_choice", "prompt": "\"Compilation Error\" odatda nima sababdan chiqadi?", "options": ["Javob noto'g'ri", "Kodda sintaksis xatosi bor (masalan, C++ da ; unutilgan)", "Dastur juda sekin", "Internet uzildi"], "correctIndex": 1, "explanation": "Kompilyator kodni tushunmasa — masalan, `;` yoki qavs unutilgan bo'lsa — dastur umuman ishga tushmaydi." },
+      { "id": "q3", "type": "multiple_choice", "prompt": "\"Compilation Error\" odatda nima sababdan chiqadi?", "options": ["Javob noto'g'ri", "Kodda sintaksis xatosi bor (masalan, qavs yopilmagan)", "Dastur juda sekin", "Internet uzildi"], "correctIndex": 1, "explanation": "Tizim kodni tushuna olmasa — masalan, qavs yoki qo'shtirnoq yopilmagan bo'lsa — dastur umuman ishga tushmaydi." },
       { "id": "q4", "type": "true_false", "prompt": "Misoldagi testdan o'tgan yechim har doim Accepted oladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Tizimda yashirin testlar ko'p. Misoldan o'tish yaxshi belgi, lekin kafolat emas." },
       { "id": "q5", "type": "short_answer", "prompt": "Vaqt chegarasidan oshib ketgan yechimga beriladigan natijaning qisqartmasini yozing (3 harf).", "acceptedAnswers": ["TLE", "Time Limit Exceeded"], "explanation": "TLE — Time Limit Exceeded: dastur belgilangan vaqtdan (masalan, 1 soniyadan) uzoq ishladi." }
     ]
@@ -67,25 +67,9 @@ Ko'p platformalarda yana ikki cheklov yoziladi: **vaqt chegarasi** (masalan, 1 s
 3. **Chiqarish:** natijani chiqaramiz.
 4. **Tekshirish:** misoldagi `3 4` ni kiritib, `7` chiqishini ko'ramiz.
 
-### Python
-
 ```python
 a, b = map(int, input().split())
 print(a + b)
-```
-
-### C++
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int a, b;
-    cin >> a >> b;
-    cout << a + b << endl;
-    return 0;
-}
 ```
 
 Hammasi shu! Birinchi olimpiada masalangiz yechildi.
@@ -106,7 +90,7 @@ Codeforces, AtCoder, Timus kabi saytlarda yechimingizni odam emas, **avtomatik t
 | --- | --- | --- | --- |
 | Accepted | AC | Barcha testlar to'g'ri | Tabriklaymiz! |
 | Wrong Answer | WA | Qaysidir testda javob noto'g'ri | Mantiqni va chiqish formatini tekshiring |
-| Compilation Error | CE | Kod kompilyatsiya bo'lmadi | Sintaksisni, tanlangan tilni tekshiring |
+| Compilation Error | CE | Kodda sintaksis xatosi bor | Qavslar va qo'shtirnoqlarni, tanlangan tilni tekshiring |
 | Runtime Error | RE | Dastur ishlash paytida "yiqildi" | Masalan, 0 ga bo'lish yoki noto'g'ri o'qish |
 | Time Limit Exceeded | TLE | Dastur juda sekin ishladi | Tezroq usul kerak (keyingi mavzularda) |
 
@@ -127,7 +111,7 @@ Bir xil masala kirish ma'lumotini har xil berishi mumkin:
 - `3 4` — bitta qatorda;
 - `3` va `4` — ikki alohida qatorda.
 
-C++ dagi `cin >> a >> b;` ikkala holatni ham to'g'ri o'qiydi. Python'da esa farq bor:
+Har bir `input()` bitta qatorni o'qigani uchun bu farq muhim:
 
 ```python
 # Bitta qatorda bo'lsa:
@@ -145,6 +129,8 @@ Shuning uchun masaladagi **"Kirish ma'lumotlari"** qismini doim diqqat bilan o'q
 1. **Timus 1000 "A+B Problem"** — bitta qatorda ikki son, javob — yig'indi. Havolasi pastda, "Manbalar" bo'limida. Kodni yuborish uchun saytdan ro'yxatdan o'tish kerak bo'ladi.
 2. **AtCoder "Welcome to AtCoder"** — biroz murakkabroq: uch son va bitta so'z o'qib, sonlar yig'indisi va so'zni chiqarish kerak. Kirish formatini diqqat bilan o'qing!
 
+**Yuborishda tilni to'g'ri tanlang.** Submit oynasida til ro'yxatidan **Python 3** ni tanlang. Codeforces'da **PyPy 3** varianti ham bor: u odatda tezroq ishlaydi.
+
 Agar WA olsangiz, xafa bo'lmang: eng tajribali dasturchilar ham har kuni WA oladi. Xatoni topish ham o'rganishning bir qismi.
 
 ## Xulosa
@@ -155,7 +141,7 @@ Agar WA olsangiz, xafa bo'lmang: eng tajribali dasturchilar ham har kuni WA olad
 - Faqat talab qilingan javobni chiqaring, ortiqcha so'z yozmang.
 
 <!-- exercises -->
-1. A + B masalasini Python va C++ da yozing, `3 4`, `100 250` va `1 1` kirishlarida sinang.
+1. A + B masalasini Python'da yozing, `3 4`, `100 250` va `1 1` kirishlarida sinang.
 2. **A − B:** ikki son berilgan, ularning ayirmasini chiqaring. Kirish: `10 3` → Chiqish: `7`.
 3. **A · B va A + B:** ikki son berilgan. Bitta qatorda bo'sh joy bilan avval yig'indini, keyin ko'paytmani chiqaring. Kirish: `2 5` → Chiqish: `7 10`.
 4. Timus 1000 masalasiga yechim yuboring va natijani (verdiktni) yozib qo'ying.

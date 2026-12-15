@@ -180,11 +180,11 @@ export const COURSES: SeedCourse[] = [
     id: "programming-fundamentals",
     academyId: "competitive-programming",
     title: "Programming Fundamentals",
-    description: "Dasturlashga noldan kirish: Python va C++ da o'zgaruvchilar, shartlar, sikllar, funksiyalar, massiv va satrlar.",
+    description: "Dasturlashga noldan kirish: Python'da o'zgaruvchilar, shartlar, sikllar, funksiyalar, massiv va satrlar.",
     difficulty: "beginner",
-    objectives: ["Python va C++ da oddiy dastur yozish", "Shart va sikllardan foydalanish", "Funksiyalar bilan ishlash"],
+    objectives: ["Python'da oddiy dastur yozish", "Shart va sikllardan foydalanish", "Funksiyalar bilan ishlash"],
     modules: [
-      m("pf-intro", "Dasturlashga kirish", ["What is Programming?", "Programming Languages", "Python", "C++"]),
+      m("pf-intro", "Dasturlashga kirish", ["What is Programming?", "Programming Languages", "Python"]),
       m("pf-basics", "Asosiy tushunchalar", ["Variables", "Data Types", "Input and Output", "Conditions", "Loops"]),
       m("pf-structures", "Funksiyalar, massivlar va satrlar", ["Functions", "Arrays", "Strings"]),
     ],
@@ -211,7 +211,7 @@ export const COURSES: SeedCourse[] = [
     id: "data-structures",
     academyId: "competitive-programming",
     title: "Data Structures",
-    description: "Massivdan grafgacha: har bir tuzilmaning ishlash prinsipi, amallari, murakkabligi, Python va C++ misollari.",
+    description: "Massivdan grafgacha: har bir tuzilmaning ishlash prinsipi, amallari, murakkabligi, Python misollari.",
     difficulty: "intermediate",
     objectives: ["Mos ma'lumotlar tuzilmasini tanlash", "Asosiy amallar murakkabligini bilish"],
     modules: [

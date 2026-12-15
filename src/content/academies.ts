@@ -29,7 +29,7 @@ export const ACADEMIES = [
     icon: "Code2",
     color: "#7C5CE0",
     order: 3,
-    description: "Dasturlash asoslari, algoritmlar, ma'lumotlar tuzilmalari va olimpiada masalalarini yechish san'ati. Python va C++.",
+    description: "Dasturlash asoslari, algoritmlar, ma'lumotlar tuzilmalari va olimpiada masalalarini yechish san'ati. Python tilida.",
     purpose: "Algoritmik fikrlash, dasturlash, masala yechish va sport dasturlashni noldan o'rgatish.",
   },
   {

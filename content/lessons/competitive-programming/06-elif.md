@@ -3,14 +3,14 @@
   "id": "cp-elif",
   "module": "pf-basics",
   "title": "Bir nechta shart: elif (else if)",
-  "summary": "Ikki emas, uch va undan ko'p yo'ldan birini tanlash kerak bo'lsa nima qilamiz? Python'dagi elif va C++ dagi else if bilan tanishasiz, shartlar tartibi nima uchun muhimligini tushunasiz va baho chiqarish, musbat-manfiy-nol kabi masalalarni yechasiz.",
+  "summary": "Ikki emas, uch va undan ko'p yo'ldan birini tanlash kerak bo'lsa nima qilamiz? Python'dagi elif bilan tanishasiz, shartlar tartibi nima uchun muhimligini tushunasiz va baho chiqarish, musbat-manfiy-nol kabi masalalarni yechasiz.",
   "objectives": [
     "elif / else if yordamida bir nechta holatni tekshirish",
     "Shartlar yuqoridan pastga tekshirilishini va faqat bittasi bajarilishini tushunish",
     "Shartlarni to'g'ri tartibda yozish",
     "Ichma-ich (nested) if dan foydalanish"
   ],
-  "tags": ["boshlang'ich", "elif", "else if", "shart", "python", "c++"],
+  "tags": ["boshlang'ich", "elif", "else if", "shart", "python"],
   "difficulty": "beginner",
   "minutes": 20,
   "order": 5,
@@ -19,13 +19,12 @@
     { "title": "OnlineGDB — onlayn muharrir", "url": "https://www.onlinegdb.com/" }
   ],
   "references": [
-    { "title": "Python Tutorial — if / elif / else", "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements" },
-    { "title": "cppreference — if statement", "url": "https://en.cppreference.com/w/cpp/language/if" }
+    { "title": "Python Tutorial — if / elif / else", "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements" }
   ],
   "quiz": {
     "passingScore": 60,
     "questions": [
-      { "id": "q1", "type": "multiple_choice", "prompt": "C++ da Python'dagi `elif` o'rniga nima yoziladi?", "options": ["elif", "elseif", "else if", "then"], "correctIndex": 2, "explanation": "C++ da `else if (shart) { ... }` deb yoziladi." },
+      { "id": "q1", "type": "multiple_choice", "prompt": "Python'da `elif` qatori qanday belgi bilan tugaydi?", "options": [";", ":", ".", "Hech qanday belgi kerak emas"], "correctIndex": 1, "explanation": "`if`, `elif` va `else` qatorlari ikki nuqta `:` bilan tugaydi, ichidagi buyruqlar esa 4 ta bo'sh joy bilan suriladi." },
       { "id": "q2", "type": "multiple_choice", "prompt": "`n = 0` bo'lsa, quyidagi kod nima chiqaradi?\n\nif n > 0:\n    print(\"Musbat\")\nelif n < 0:\n    print(\"Manfiy\")\nelse:\n    print(\"Nol\")", "options": ["Musbat", "Manfiy", "Nol", "Hech narsa"], "correctIndex": 2, "explanation": "0 > 0 ham, 0 < 0 ham yolg'on. Hech bir shart bajarilmagani uchun else ishlaydi: Nol." },
       { "id": "q3", "type": "true_false", "prompt": "if–elif–else zanjirida bir nechta shart rost bo'lsa, ularning hammasi bajariladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Shartlar yuqoridan pastga tekshiriladi va birinchi rost chiqqani bajariladi, qolganlari o'tkazib yuboriladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`ball = 95` bo'lsa, bu kod nima chiqaradi?\n\nif ball >= 60:\n    print(3)\nelif ball >= 90:\n    print(5)\nelse:\n    print(2)", "options": ["5", "3", "2", "3 va 5"], "correctIndex": 1, "explanation": "Birinchi shart 95 >= 60 — rost, shuning uchun 3 chiqadi va qolganlari tekshirilmaydi. Shartlar tartibi noto'g'ri: kattasidan boshlash kerak edi." },
@@ -42,7 +41,7 @@ Oldingi darsda `if` va `else` bilan ikki yo'ldan birini tanladik. Lekin ko'pinch
 - baho **5**, **4**, **3** yoki **2**;
 - svetofor **qizil**, **sariq** yoki **yashil**.
 
-Buning uchun `elif` (Python) yoki `else if` (C++) ishlatiladi. Ma'nosi: "aks holda, agar...".
+Buning uchun `elif` ishlatiladi. U "else if" so'zlarining qisqartmasi, ma'nosi: "aks holda, agar...".
 
 ## Tuzilishi
 
@@ -55,18 +54,6 @@ elif shart3:
     # oldingilar yolg'on, shart3 rost bo'lsa
 else:
     # hech biri rost bo'lmasa
-```
-
-```cpp
-if (shart1) {
-    // ...
-} else if (shart2) {
-    // ...
-} else if (shart3) {
-    // ...
-} else {
-    // ...
-}
 ```
 
 Qoidalar:
@@ -85,24 +72,6 @@ elif n < 0:
     print("Manfiy")
 else:
     print("Nol")
-```
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    if (n > 0) {
-        cout << "Musbat" << endl;
-    } else if (n < 0) {
-        cout << "Manfiy" << endl;
-    } else {
-        cout << "Nol" << endl;
-    }
-    return 0;
-}
 ```
 
 Kompyuter qanday ishlaydi (`n = -4` uchun):
@@ -190,7 +159,7 @@ Python'da ichki `if` ning bloklari yana 4 ta bo'sh joy bilan, jami 8 ta bilan su
 ## Keng tarqalgan xatolar
 
 1. **Shartlar tartibi noto'g'ri** — yuqoridagi baho misolini eslang.
-2. **C++ da `elif` deb yozish** — C++ da faqat `else if`.
+2. **`elif` o'rniga `else if` yozish** — Python'da to'g'ri yozuv faqat `elif`.
 3. **`else` dan keyin shart yozish:** `else n < 0:` — xato. `else` shartsiz bo'ladi, shart kerak bo'lsa — `elif`.
 4. **Chegaralarni o'tkazib yuborish:** "70–89" uchun 70 ham, 89 ham kirishi kerak. Har doim chegaradagi qiymatlarni (69, 70, 89, 90) sinab ko'ring.
 
@@ -199,7 +168,6 @@ Python'da ichki `if` ning bloklari yana 4 ta bo'sh joy bilan, jami 8 ta bilan su
 - `if → elif → ... → else` — ko'p yo'ldan birini tanlaydi.
 - Shartlar yuqoridan pastga tekshiriladi, **birinchi rost** chiqqani bajariladi.
 - Chegaralarda shartlar tartibi hal qiluvchi.
-- C++ da: `if (...) {} else if (...) {} else {}`.
 
 <!-- exercises -->
 1. Son berilgan. Musbat bo'lsa `Musbat`, manfiy bo'lsa `Manfiy`, nol bo'lsa `Nol` deb chiqaring.
