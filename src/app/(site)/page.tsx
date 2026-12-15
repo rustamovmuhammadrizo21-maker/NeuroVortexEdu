@@ -19,8 +19,15 @@ import { LatestLessons } from "@/components/LatestLessons";
 import { CountUp, Reveal, Wave } from "@/components/Motion";
 import { Founders } from "@/components/Founders";
 import { ParticlesBackground } from "@/components/ParticlesBackground";
+import { GlowCard, IconGlint, MagnetWrap, ShinyLabel, ShinyLabelOnDark, StarLink } from "@/components/Fx";
 
-const PUBLISHED_LESSONS = LESSONS.filter((l) => (l.status ?? "published") === "published").length;
+const PUBLISHED = LESSONS.filter((l) => (l.status ?? "published") === "published");
+const PUBLISHED_LESSONS = PUBLISHED.length;
+/** Faqat ochiq darsi bor kurslar sanaladi (qoralama kurslar o'quvchiga ko'rinmaydi) */
+const LIVE_MODULES = new Set(PUBLISHED.map((l) => l.module));
+const liveCourseCount = (academyId: string) =>
+  COURSES.filter((c) => c.academyId === academyId && c.modules.some((m) => LIVE_MODULES.has(m.id))).length;
+const LIVE_COURSES = COURSES.filter((c) => c.modules.some((m) => LIVE_MODULES.has(m.id))).length;
 
 /** Har bir akademiya kartochkasining "rasm" qismi uchun bezak matni */
 const ACADEMY_ART: Record<string, string[]> = {
@@ -58,7 +65,9 @@ function SectionHead({ eyebrow, title, href, linkLabel = "Barchasi" }: { eyebrow
   return (
     <div className="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p className="text-sm font-bold tracking-[0.2em] text-emerald uppercase">{eyebrow}</p>
+        <p className="text-sm font-bold tracking-[0.2em] uppercase">
+          <ShinyLabel>{eyebrow}</ShinyLabel>
+        </p>
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">{title}</h2>
       </div>
       {href && (
@@ -76,7 +85,7 @@ function SectionHead({ eyebrow, title, href, linkLabel = "Barchasi" }: { eyebrow
 export default function HomePage() {
   const stats = [
     { n: ACADEMIES.length, s: "", label: "Akademiya", tone: "accent" },
-    { n: COURSES.length, s: "+", label: "Kurs", tone: "plain" },
+    { n: LIVE_COURSES, s: "", label: "Kurs", tone: "plain" },
     { n: PUBLISHED_LESSONS, s: "+", label: "Dars va test", tone: "plain" },
     { n: 100, s: "%", label: "Bepul", tone: "dark" },
   ] as const;
@@ -118,7 +127,7 @@ export default function HomePage() {
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {ACADEMIES.map((a, k) => {
-              const n = COURSES.filter((c) => c.academyId === a.id).length;
+              const n = liveCourseCount(a.id);
               return (
                 <Reveal key={a.id} delay={k * 100}>
                   <Link
@@ -138,8 +147,15 @@ export default function HomePage() {
                           {t}
                         </span>
                       ))}
-                      <div className="absolute bottom-5 left-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-black/40 text-[#34d399] backdrop-blur transition duration-500 group-hover:scale-110">
-                        <AcademyIcon name={a.icon} className="h-7 w-7" />
+                      <div className="absolute bottom-5 left-5 transition duration-500 group-hover:scale-110">
+                        <IconGlint
+                          interval={5 + k * 1.3}
+                          background="rgba(0,0,0,0.4)"
+                          borderColor="rgba(255,255,255,0.15)"
+                          className="text-[#34d399] backdrop-blur"
+                        >
+                          <AcademyIcon name={a.icon} className="h-7 w-7" />
+                        </IconGlint>
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
@@ -177,13 +193,13 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, k) => (
               <Reveal key={f.title} delay={(k % 3) * 100}>
-                <div className="group nv-soft-shadow h-full rounded-3xl bg-white p-8 transition hover:-translate-y-1 dark:bg-surface">
+                <GlowCard className="group">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-emerald transition group-hover:bg-emerald group-hover:text-[var(--on-accent)]">
                     <f.icon className="h-7 w-7" />
                   </div>
                   <h3 className="mt-6 text-xl font-extrabold">{f.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
@@ -199,11 +215,13 @@ export default function HomePage() {
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, k) => (
               <Reveal key={s.title} delay={k * 120}>
-                <li className="nv-soft-shadow relative h-full rounded-3xl bg-white p-8 dark:bg-black">
-                  <span className="text-6xl font-extrabold text-emerald/20">0{k + 1}</span>
-                  <s.icon className="absolute top-8 right-8 h-7 w-7 text-emerald" />
-                  <h3 className="mt-3 text-xl font-extrabold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.text}</p>
+                <li className="h-full">
+                  <GlowCard surface="raised">
+                    <span className="text-6xl font-extrabold text-emerald/20">0{k + 1}</span>
+                    <s.icon className="absolute top-8 right-8 h-7 w-7 text-emerald" />
+                    <h3 className="mt-3 text-xl font-extrabold">{s.title}</h3>
+                    <p className="mt-2 text-sm text-muted">{s.text}</p>
+                  </GlowCard>
                 </li>
               </Reveal>
             ))}
@@ -248,14 +266,18 @@ export default function HomePage() {
               <ParticlesBackground tone="dark" fade={false} />
               <div className="absolute -bottom-40 left-1/2 h-[380px] w-[760px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(16,185,129,0.45),transparent)]" />
               <div className="relative mx-auto max-w-3xl">
-                <p className="text-sm font-bold tracking-[0.2em] text-[#34d399] uppercase">Missiyamiz</p>
+                <p className="text-sm font-bold tracking-[0.2em] uppercase">
+                  <ShinyLabelOnDark>Missiyamiz</ShinyLabelOnDark>
+                </p>
                 <p className="mt-4 text-3xl leading-tight font-extrabold sm:text-5xl">
                   Sifatli ta&apos;limni har kimga — moddiy imkoniyatidan qat&apos;i nazar — ochiq qilish.
                 </p>
                 <div className="mt-10 flex flex-wrap justify-center gap-3">
-                  <Link href="/register" className="btn !rounded-2xl bg-[#10b981] !px-7 !py-4 text-base text-black hover:bg-[#34d399]">
-                    Hoziroq qo&apos;shiling <ArrowRight className="h-5 w-5" />
-                  </Link>
+                  <MagnetWrap>
+                    <StarLink href="/register" className="!px-7 !py-4 text-base font-bold">
+                      Hoziroq qo&apos;shiling <ArrowRight className="h-5 w-5" />
+                    </StarLink>
+                  </MagnetWrap>
                   <Link href="/academies" className="btn !rounded-2xl border border-white/20 !px-7 !py-4 text-base text-white hover:bg-white/10">
                     Kurslarni ko&apos;rish
                   </Link>

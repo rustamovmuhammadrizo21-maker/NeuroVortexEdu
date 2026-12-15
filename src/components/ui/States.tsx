@@ -1,6 +1,7 @@
 import { AlertTriangle, Inbox, Loader2, Settings } from "lucide-react";
 import Link from "next/link";
 import { ParticlesBackground } from "@/components/ParticlesBackground";
+import { ShinyLabel } from "@/components/Fx";
 
 export function Loading({ label = "Yuklanmoqda..." }: { label?: string }) {
   return (
@@ -70,8 +71,8 @@ export function PageHeader({
       <ParticlesBackground />
       <div className="container-page relative pt-14 pb-24 sm:pt-20 sm:pb-28">
         {eyebrow && (
-          <span className="inline-block rounded-full border border-emerald/30 bg-emerald/5 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-emerald uppercase">
-            {eyebrow}
+          <span className="inline-block rounded-full border border-emerald/30 bg-emerald/5 px-4 py-1.5 text-xs font-bold tracking-[0.18em] uppercase">
+            <ShinyLabel>{eyebrow}</ShinyLabel>
           </span>
         )}
         <h1 className="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>

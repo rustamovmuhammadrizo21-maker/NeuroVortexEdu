@@ -1,6 +1,7 @@
 import { ArrowUpRight, Globe } from "lucide-react";
 import { FOUNDERS, type Founder } from "@/content/founders";
 import { Reveal } from "./Motion";
+import { ShinyLabel } from "./Fx";
 
 /** "Asoschilar" bo'limi — bosh sahifa oxirida va "Biz haqimizda" sahifasida */
 export function Founders({ compact = false }: { compact?: boolean }) {
@@ -9,7 +10,9 @@ export function Founders({ compact = false }: { compact?: boolean }) {
       <div className={compact ? "" : "container-page"}>
         <Reveal>
           <div className="text-center">
-            <p className="text-sm font-bold tracking-[0.2em] text-emerald uppercase">Jamoa</p>
+            <p className="text-sm font-bold tracking-[0.2em] uppercase">
+              <ShinyLabel>Jamoa</ShinyLabel>
+            </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Asoschilar</h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted">
               NeuroVortex Edu&apos;ni sifatli ta&apos;limni hamma uchun ochiq qilish maqsadida asos solgan jamoa.
