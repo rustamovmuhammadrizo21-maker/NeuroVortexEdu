@@ -51,18 +51,9 @@ export function ShinyLabelOnDark({ children, className = "" }: { children: strin
  * Kursor ortidan yumshoq emerald yorug'lik yuradigan kartochka.
  * Fon va soya saytdagi boshqa kartochkalar bilan bir xil.
  */
-export function GlowCard({
-  children,
-  className = "",
-  surface,
-}: {
-  children: ReactNode;
-  className?: string;
-  /** kartochka foni: "white" (oq/qora) yoki "light" (oq/qora-2) */
-  surface?: "plain" | "raised";
-}) {
+export function GlowCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   const dark = useIsDark();
-  const bg = dark ? (surface === "raised" ? "#000000" : "#0b0b0b") : "#ffffff";
+  const bg = dark ? "#141414" : "#ffffff";
   return (
     <SpotlightCard
       theme={dark ? "dark" : "light"}
@@ -75,9 +66,9 @@ export function GlowCard({
       style={
         {
           "--spotlight-card-surface": bg,
-          "--spotlight-card-border": dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
+          "--spotlight-card-border": dark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.06)",
           "--spotlight-card-shadow": dark
-            ? "none"
+            ? "inset 0 1px 0 rgba(255,255,255,0.05), 0 16px 40px -20px rgba(0,0,0,0.9)"
             : "0 10px 30px -12px rgba(0,0,0,0.12), 0 2px 6px -2px rgba(0,0,0,0.05)",
         } as CSSProperties
       }

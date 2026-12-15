@@ -216,7 +216,7 @@ export default function HomePage() {
             {STEPS.map((s, k) => (
               <Reveal key={s.title} delay={k * 120}>
                 <li className="h-full">
-                  <GlowCard surface="raised">
+                  <GlowCard>
                     <span className="text-6xl font-extrabold text-emerald/20">0{k + 1}</span>
                     <s.icon className="absolute top-8 right-8 h-7 w-7 text-emerald" />
                     <h3 className="mt-3 text-xl font-extrabold">{s.title}</h3>

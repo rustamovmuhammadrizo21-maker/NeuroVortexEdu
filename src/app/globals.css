@@ -48,6 +48,8 @@
   --muted: #6b7280;
 }
 .dark {
+  --card-dark: #141414; /* kartochka foni: qora (#000) va #0b0b0b bo'limlardan aniq ajraladi */
+  --card-dark-hover: #181a19;
   color-scheme: dark;
   --accent: #10b981; /* emerald-500 qora fonda */
   --accent-strong: #34d399;
@@ -73,7 +75,7 @@ h4 {
 }
 
 @utility card {
-  @apply rounded-3xl border border-neutral-200/70 bg-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.12)] dark:border-white/10 dark:bg-surface dark:shadow-none;
+  @apply rounded-3xl border border-neutral-200/70 bg-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.12)] dark:border-white/12 dark:bg-surface-2 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)];
 }
 @utility glass {
   @apply border border-neutral-200/70 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-black/70;
@@ -215,7 +217,29 @@ h4 {
   .nv-reveal { opacity: 1; transform: none; transition: none; }
 }
 .nv-soft-shadow { box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.05); }
-.dark .nv-soft-shadow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.dark .nv-soft-shadow {
+  /* Tungi rejim: kartochkalar qora fon bilan qo'shilib ketmasligi uchun alohida, ko'tarilgan rang va aniq chegara */
+  background-color: var(--card-dark);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 40px -20px rgba(0, 0, 0, 0.9);
+}
+/* Bosiladigan kartochkalar (havola, FAQ) ustiga kelganda emerald chegara */
+.dark :is(a, details, button).nv-soft-shadow {
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.3s ease;
+}
+.dark :is(a, details, button).nv-soft-shadow:hover,
+.dark details.nv-soft-shadow[open] {
+  background-color: var(--card-dark-hover);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent-bright) 45%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 40px -20px rgba(0, 0, 0, 0.9);
+}
 .nv-hero-bg {
   background:
     radial-gradient(60% 70% at 85% 20%, color-mix(in oklab, var(--accent-bright) 22%, transparent), transparent 70%),
