@@ -36,7 +36,7 @@ export function Footer() {
   return (
     <footer className="relative mt-0 bg-black text-white">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute -top-10 left-0 block h-10 w-full translate-y-[2px] text-black sm:-top-16 sm:h-16" aria-hidden="true">
-        <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v40Z" fill="currentColor" />
+        <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v60Z" fill="currentColor" />
       </svg>
       <div className="container-page relative grid gap-12 pt-16 pb-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
@@ -47,7 +47,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Sifatli ta&apos;lim — hamma uchun va bepul. Think Deeper. Learn Smarter. Go Further.
+            Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari — o&apos;zbek tilida, noldan va bepul.
           </p>
           <Link href="/register" className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#10b981] px-5 py-3 text-sm font-bold text-black transition hover:bg-[#34d399]">
             Bepul boshlash <ArrowRight className="h-4 w-4" />
@@ -72,7 +72,6 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row">
           <span>© {new Date().getFullYear()} NeuroVortex Edu. Barcha huquqlar himoyalangan.</span>
-          <span>Learn Without Limits</span>
         </div>
       </div>
     </footer>

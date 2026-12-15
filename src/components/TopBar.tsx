@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BookOpen, Megaphone, Sparkles } from "lucide-react";
-import ShinyText from "./reactbits/ShinyText";
 
 /** Sarlavha ustidagi ingichka ma'lumot qatori */
 export function TopBar() {
@@ -9,7 +8,7 @@ export function TopBar() {
       <div className="container-page flex h-10 items-center justify-between text-[13px]">
         <span className="inline-flex items-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-[#34d399]" />
-          <ShinyText text="Learn Without Limits — barcha kurslar 100% bepul" color="rgba(255,255,255,0.75)" shineColor="#6ee7b7" speed={3} delay={4} shineWidth={35} />
+          <span className="text-white/75">Barcha kurslar va darslar bepul</span>
         </span>
         <div className="flex items-center gap-5">
           <Link href="/knowledge" className="inline-flex items-center gap-1.5 hover:text-[#34d399]">

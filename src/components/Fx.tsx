@@ -2,16 +2,14 @@
 
 /**
  * React Bits komponentlarining sayt dizayniga moslangan o'ramlari (emerald + qora/oq, kunduzgi va tungi rejim).
+ * Ataylab kam: kartochkadagi kursor yorug'ligi va bitta asosiy tugma. Ortiqcha effekt saytni shablonga o'xshatadi.
  * Har biri "harakatni kamaytirish" sozlamasini hisobga oladi.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import ShinyText from "./reactbits/ShinyText";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import StarBorder from "./reactbits/StarBorder";
-import GlareHover from "./reactbits/GlareHover";
-import Magnet from "./reactbits/Magnet";
 
 /** Server va mijozda bir xil boshlanishi uchun: birinchi chizishda tungi rejim deb olinmaydi */
 function useIsDark() {
@@ -19,32 +17,6 @@ function useIsDark() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return mounted && resolvedTheme === "dark";
-}
-
-/**
- * Bo'lim ustidagi kichik sarlavha ("AKADEMIYALAR", "JAMOA"...) — emerald matn ustidan yumshoq nur o'tadi.
- */
-export function ShinyLabel({ children, className = "" }: { children: string; className?: string }) {
-  const dark = useIsDark();
-  return (
-    <ShinyText
-      text={children}
-      className={className}
-      color={dark ? "#10b981" : "#047857"}
-      shineColor={dark ? "#d1fae5" : "#34d399"}
-      speed={2.6}
-      delay={1.6}
-      shineWidth={45}
-      softness={0.85}
-    />
-  );
-}
-
-/** Doim qora fondagi yozuvlar uchun (masalan, "Missiyamiz" bloki, yuqori qora panel) */
-export function ShinyLabelOnDark({ children, className = "" }: { children: string; className?: string }) {
-  return (
-    <ShinyText text={children} className={className} color="#34d399" shineColor="#ecfdf5" speed={2.6} delay={1.6} shineWidth={45} softness={0.85} />
-  );
 }
 
 /**
@@ -104,54 +76,3 @@ export function StarLink({ href, children, className = "" }: { href: string; chi
   );
 }
 
-/** Kursorga yengil tortiladigan o'ram (tugmalar uchun) */
-export function MagnetWrap({ children }: { children: ReactNode }) {
-  return (
-    <Magnet padding={60} magnetStrength={4} maxOffset={10} wrapperClassName="inline-block" innerClassName="inline-block">
-      {children}
-    </Magnet>
-  );
-}
-
-/**
- * Belgi (ikonka) plitkasi ustidan vaqti-vaqti bilan yaltiroq nur o'tadi.
- * `delay` bilan bir nechta belgi bir vaqtda emas, navbat bilan yaltiraydi.
- */
-export function IconGlint({
-  children,
-  className = "",
-  radius = "1rem",
-  size = "3.5rem",
-  background = "transparent",
-  borderColor = "transparent",
-  interval = 5,
-}: {
-  children: ReactNode;
-  className?: string;
-  radius?: string;
-  /** GlareHover o'lchamni inline uslub bilan beradi, shuning uchun bu yerda beriladi */
-  size?: string;
-  background?: string;
-  borderColor?: string;
-  interval?: number;
-}) {
-  return (
-    <GlareHover
-      width={size}
-      height={size}
-      background={background}
-      borderColor={borderColor}
-      mode="loop"
-      interval={interval}
-      variant="sheen"
-      glareColor="#ecfdf5"
-      glareOpacity={0.55}
-      glareSize={60}
-      borderRadius={radius}
-      rimGlint
-      className={className}
-    >
-      {children}
-    </GlareHover>
-  );
-}

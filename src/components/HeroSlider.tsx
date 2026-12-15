@@ -9,15 +9,15 @@ const DURATION = 7000; // har bir slayd (ms)
 const SLIDES = [
   {
     img: "/hero/hero-1",
-    eyebrow: "NeuroVortex Edu · Bepul ta'lim platformasi",
-    title: "Think Deeper. Learn Smarter.",
-    text: "Ingliz tili, xorijda ta'lim, dasturlash va kompyuter fanlari — o'zbek tilida, tizimli va mutlaqo bepul.",
+    eyebrow: "Bepul ta'lim platformasi",
+    title: "Dasturlash, ingliz tili va xorijda o'qish — noldan, o'zbek tilida",
+    text: "Har bir dars sodda tushuntirish, misollar va qisqa test bilan. Ro'yxatdan o'tish va barcha darslar bepul.",
     primary: { href: "/register", label: "Bepul boshlash" },
     secondary: { href: "/academies", label: "Akademiyalar" },
   },
   {
     img: "/hero/hero-2",
-    eyebrow: "Competitive Programming Academy",
+    eyebrow: "Dasturlash",
     title: "Dasturlashni noldan boshlang",
     text: "Birinchi dastur, kiritish va chiqarish, A + B masalasi va shartlar — Python tilida, qadam-baqadam.",
     primary: { href: "/academies/competitive-programming", label: "Dasturlashni boshlash" },
@@ -25,7 +25,7 @@ const SLIDES = [
   },
   {
     img: "/hero/hero-3",
-    eyebrow: "Computer Science Academy",
+    eyebrow: "Kompyuter fanlari",
     title: "Kompyuter qanday ishlashini tushuning",
     text: "Protsessor, xotira, operatsion tizim, bit va bayt hamda internet — oddiy o'xshatishlar bilan tushuntiriladi.",
     primary: { href: "/academies/computer-science", label: "Computer Science" },
@@ -33,7 +33,7 @@ const SLIDES = [
   },
   {
     img: "/hero/hero-4",
-    eyebrow: "Olimpiada va musobaqalar",
+    eyebrow: "Olimpiada masalalari",
     title: "Birinchi masalangizni yeching",
     text: "Olimpiada masalasi qanday o'qiladi, tekshiruvchi tizim qanday ishlaydi va A + B ni qanday yuborish kerak.",
     primary: { href: "/lessons/cp-a-plus-b", label: "A + B darsi" },
@@ -41,41 +41,26 @@ const SLIDES = [
   },
   {
     img: "/hero/hero-5",
-    eyebrow: "English · Global Academy",
-    title: "Go Further — dunyo sizni kutmoqda",
+    eyebrow: "Ingliz tili va xorijda o'qish",
+    title: "Ingliz tilini alifbodan boshlang",
     text: "Ingliz tilini alifbodan boshlang va xorijda o'qishning asosiy tushunchalarini o'rganing — rasmiy manbalarga tayangan holda.",
     primary: { href: "/academies/global", label: "Global Academy" },
     secondary: { href: "/academies/english", label: "English Academy" },
   },
 ];
 
-/** Bosh sahifa hero: fon rasmlari almashadi, matn animatsiya bilan yoziladi */
+/** Bosh sahifa hero: fon rasmlari silliq almashadi, matn yumshoq paydo bo'ladi */
 export function HeroSlider() {
   const [i, setI] = useState(0);
-  const [typed, setTyped] = useState("");
   const [paused, setPaused] = useState(false);
-  const [reduce, setReduce] = useState(false);
   const slide = SLIDES[i];
-
-  useEffect(() => setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
 
   const go = useCallback((k: number) => setI((k + SLIDES.length) % SLIDES.length), []);
 
-  // Sarlavhani harfma-harf yozish
+  // "Harakatni kamaytirish" yoqilgan bo'lsa, slaydlar o'zi almashmaydi
   useEffect(() => {
-    if (reduce) {
-      setTyped(slide.title);
-      return;
-    }
-    setTyped("");
-    let k = 0;
-    const id = setInterval(() => {
-      k++;
-      setTyped(slide.title.slice(0, k));
-      if (k >= slide.title.length) clearInterval(id);
-    }, 42);
-    return () => clearInterval(id);
-  }, [slide.title, reduce]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
 
   // Avtomatik almashish
   useEffect(() => {
@@ -90,14 +75,14 @@ export function HeroSlider() {
       aria-roledescription="karusel"
       aria-label="Asosiy slaydlar"
     >
-      {/* Fon rasmlari — silliq almashinadi, sekin yaqinlashadi (Ken Burns) */}
+      {/* Fon rasmlari — silliq almashinadi */}
       {SLIDES.map((s, k) => (
         <picture key={s.img} className={`absolute inset-0 -z-20 transition-opacity duration-[1400ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`}>
           <source media="(max-width: 767px)" srcSet={`${s.img}-sm.webp`} />
           <img
             src={`${s.img}.webp`}
             alt=""
-            className={`h-full w-full object-cover ${k === i && !reduce ? "nv-kenburns" : ""}`}
+            className="h-full w-full object-cover"
             fetchPriority={k === 0 ? "high" : "low"}
             decoding="async"
           />
@@ -108,32 +93,25 @@ export function HeroSlider() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_0%_100%,rgba(16,185,129,0.28),transparent_70%)]" />
 
-      <div className="container-page relative flex min-h-[680px] flex-col justify-center pt-16 pb-44 sm:pt-20 sm:pb-36 sm:min-h-[720px] lg:min-h-[calc(100vh-120px)]">
+      <div className="container-page relative flex min-h-[540px] flex-col justify-center pt-12 pb-32 sm:min-h-[640px] sm:pt-20 sm:pb-36 lg:min-h-[min(calc(100vh-120px),760px)]">
         <div key={i} className="max-w-3xl">
-          <span className="nv-anim-in inline-block rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[0.18em] text-white uppercase backdrop-blur-md sm:text-xs">
-            {slide.eyebrow}
-          </span>
+          <p className="nv-anim-in text-sm font-semibold text-[#34d399]">{slide.eyebrow}</p>
           <h1
-            className="mt-6 min-h-[2.3em] text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] sm:text-6xl lg:text-7xl"
-            aria-live="polite"
-            aria-label={slide.title}
+            className="nv-anim-in mt-3 text-[2rem] leading-[1.1] font-extrabold tracking-tight text-balance drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)] sm:mt-4 sm:text-5xl lg:text-6xl"
           >
-            <span aria-hidden="true">
-              {typed}
-              <span className="nv-caret ml-1 inline-block h-[0.85em] w-[5px] translate-y-[0.08em] rounded-sm bg-[#10b981]" />
-            </span>
+            {slide.title}
           </h1>
-          <p className="nv-anim-in mt-5 max-w-2xl text-lg text-white/80 [animation-delay:250ms] sm:text-xl">{slide.text}</p>
-          <div className="nv-anim-in mt-9 flex flex-wrap gap-3 [animation-delay:450ms]">
+          <p className="nv-anim-in mt-4 max-w-2xl text-base text-white/80 [animation-delay:150ms] sm:mt-5 sm:text-xl">{slide.text}</p>
+          <div className="nv-anim-in mt-7 flex flex-wrap gap-2.5 [animation-delay:300ms] sm:mt-9 sm:gap-3">
             <Link
               href={slide.primary.href}
-              className="btn !rounded-2xl bg-[#10b981] !px-7 !py-4 text-base text-black shadow-lg shadow-[#10b981]/30 hover:bg-[#34d399]"
+              className="btn !rounded-2xl bg-[#10b981] !px-5 !py-3.5 text-[15px] text-black shadow-lg shadow-[#10b981]/30 hover:bg-[#34d399] sm:!px-7 sm:!py-4 sm:text-base"
             >
               {slide.primary.label} <ArrowRight className="h-5 w-5" />
             </Link>
             <Link
               href={slide.secondary.href}
-              className="btn !rounded-2xl border border-white/30 bg-white/5 !px-7 !py-4 text-base text-white backdrop-blur-md hover:bg-white/15"
+              className="btn !rounded-2xl border border-white/30 bg-white/5 !px-5 !py-3.5 text-[15px] text-white backdrop-blur-md hover:bg-white/15 sm:!px-7 sm:!py-4 sm:text-base"
             >
               {slide.secondary.label}
             </Link>
@@ -141,7 +119,7 @@ export function HeroSlider() {
         </div>
 
         {/* Boshqaruv: progress nuqtalar + oldingi/keyingi */}
-        <div className="absolute inset-x-4 bottom-24 flex items-center justify-between sm:inset-x-6 lg:inset-x-8">
+        <div className="absolute inset-x-4 bottom-14 flex items-center justify-between gap-3 sm:inset-x-6 sm:bottom-24 lg:inset-x-8">
           <div className="flex items-center gap-2" role="tablist" aria-label="Slaydlar">
             {SLIDES.map((s, k) => (
               <button
@@ -164,7 +142,7 @@ export function HeroSlider() {
                 )}
               </button>
             ))}
-            <span className="ml-3 font-mono text-sm text-white/60">
+            <span className="ml-3 hidden font-mono text-sm whitespace-nowrap text-white/60 sm:inline">
               {String(i + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
             </span>
           </div>
@@ -172,26 +150,26 @@ export function HeroSlider() {
             <button
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Slaydlarni davom ettirish" : "Slaydlarni to'xtatish"}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399] sm:h-12 sm:w-12"
             >
               {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>
             <button
               onClick={() => go(i - 1)}
               aria-label="Oldingi slayd"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399] sm:h-12 sm:w-12"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               onClick={() => go(i + 1)}
               aria-label="Keyingi slayd"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 backdrop-blur-md transition hover:border-[#10b981] hover:text-[#34d399] sm:h-12 sm:w-12"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
             <a
-              href="#stats"
+              href="#academies"
               aria-label="Pastga"
               className="ml-2 hidden h-12 w-12 items-center justify-center rounded-full border border-white/25 transition hover:border-[#10b981] hover:text-[#34d399] sm:flex"
             >

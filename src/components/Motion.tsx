@@ -129,7 +129,7 @@ export function Wave({ className = "", flip = false }: { className?: string; fli
       className={`block h-10 w-full translate-y-[2px] sm:h-16 ${flip ? "rotate-180" : ""} ${className}`}
       aria-hidden="true"
     >
-      <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v40Z" fill="currentColor" />
+      <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v60Z" fill="currentColor" />
     </svg>
   );
 }

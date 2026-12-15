@@ -19,7 +19,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="NeuroVortex Edu" title="Learn Without Limits" text="Think Deeper. Learn Smarter. Go Further." />
+      <PageHeader eyebrow="Biz haqimizda" title="Bilim hamma uchun ochiq bo'lishi kerak" text="NeuroVortex Edu — o'zbek tilidagi bepul ta'lim platformasi. Darslarni noldan, sodda tilda va tekshiriladigan manbalar asosida tayyorlaymiz." />
       <div className="container-page grid gap-8 py-14 lg:grid-cols-2">
         <section className="card p-8">
           <h2 className="text-2xl font-bold">Missiya</h2>
