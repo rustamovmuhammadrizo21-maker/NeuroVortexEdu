@@ -10,7 +10,13 @@ export const FOUNDERS: Founder[] = [
     name: "Muhammadrizo Rustamov",
     role: "Asoschi · Co-founder",
     initials: "MR",
+    photo: "/founders/muhammadrizo-rustamov.jpg",
     url: "https://mukhammadrizos-portfolio.web.app",
   },
-  { name: "Abdulloh Narmaxamadov", role: "Asoschi · Co-founder", initials: "AN" },
+  {
+    name: "Abdulloh Narmaxamadov",
+    role: "Asoschi · Co-founder",
+    initials: "AN",
+    photo: "/founders/abdulloh-narmaxamadov.jpg",
+  },
 ];
