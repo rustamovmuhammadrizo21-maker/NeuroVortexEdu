@@ -3,19 +3,21 @@ import { FOUNDERS, type Founder } from "@/content/founders";
 import { Reveal } from "./Motion";
 
 /** "Asoschilar" bo'limi — bosh sahifa oxirida va "Biz haqimizda" sahifasida */
-export function Founders({ compact = false }: { compact?: boolean }) {
+export function Founders({ compact = false, headless = false }: { compact?: boolean; headless?: boolean }) {
   return (
     <section className={compact ? "" : "bg-light py-24 dark:bg-surface"}>
       <div className={compact ? "" : "container-page"}>
-        <Reveal>
-          <div className="text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Asoschilar</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted">
-              NeuroVortex Edu&apos;ni sifatli ta&apos;limni hamma uchun ochiq qilish maqsadida asos solgan jamoa.
-            </p>
-          </div>
-        </Reveal>
-        <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
+        {!headless && (
+          <Reveal>
+            <div className="text-center">
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Asoschilar</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-muted">
+                NeuroVortex Edu&apos;ni sifatli ta&apos;limni hamma uchun ochiq qilish maqsadida asos solgan jamoa.
+              </p>
+            </div>
+          </Reveal>
+        )}
+        <div className={`mx-auto grid max-w-3xl gap-6 sm:grid-cols-2 ${headless ? "" : "mt-12"}`}>
           {FOUNDERS.map((f, k) => (
             <Reveal key={f.name} delay={k * 120} className="h-full">
               <div className="group nv-soft-shadow relative flex h-full flex-col items-center overflow-hidden rounded-3xl bg-white p-8 text-center transition hover:-translate-y-1 dark:bg-black">

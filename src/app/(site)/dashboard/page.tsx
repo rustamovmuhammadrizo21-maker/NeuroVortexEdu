@@ -60,7 +60,7 @@ function Dashboard() {
   return (
     <div className="container-page space-y-10 py-10">
       <div>
-        <h1 className="text-3xl font-extrabold">Salom, {profile?.displayName ?? user?.displayName ?? "o'quvchi"}! 👋</h1>
+        <h1 className="text-3xl font-extrabold">Salom, {profile?.displayName ?? user?.displayName ?? "o'quvchi"}</h1>
         <p className="mt-1 text-muted">Bugun nimani o&apos;rganamiz?</p>
       </div>
 

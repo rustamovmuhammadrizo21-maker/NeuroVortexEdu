@@ -195,7 +195,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
           <div className="card p-5">
             {user ? (
               <button onClick={toggleComplete} disabled={saving || progress.loading} className={completed ? "btn-emerald w-full" : "btn-primary w-full"}>
-                <CheckCircle2 className="h-5 w-5" /> {completed ? "Tugatilgan ✓" : "Tugatildi deb belgilash"}
+                <CheckCircle2 className="h-5 w-5" /> {completed ? "Tugatilgan" : "Tugatildi deb belgilash"}
               </button>
             ) : (
               <p className="text-sm text-muted">
