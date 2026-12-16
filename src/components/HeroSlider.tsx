@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ParticlesBackground } from "./ParticlesBackground";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
@@ -8,7 +9,6 @@ const DURATION = 7000; // har bir slayd (ms)
 
 const SLIDES = [
   {
-    img: "/hero/hero-1",
     eyebrow: "Bepul ta'lim platformasi",
     title: "Dasturlash, ingliz tili va xorijda o'qish — noldan, o'zbek tilida",
     text: "Har bir dars sodda tushuntirish, misollar va qisqa test bilan. Ro'yxatdan o'tish va barcha darslar bepul.",
@@ -16,7 +16,6 @@ const SLIDES = [
     secondary: { href: "/academies", label: "Akademiyalar" },
   },
   {
-    img: "/hero/hero-2",
     eyebrow: "Dasturlash",
     title: "Dasturlashni noldan boshlang",
     text: "Birinchi dastur, kiritish va chiqarish, A + B masalasi va shartlar — Python tilida, qadam-baqadam.",
@@ -24,7 +23,6 @@ const SLIDES = [
     secondary: { href: "/lessons/cp-what-is-programming", label: "Birinchi dars" },
   },
   {
-    img: "/hero/hero-3",
     eyebrow: "Kompyuter fanlari",
     title: "Kompyuter qanday ishlashini tushuning",
     text: "Protsessor, xotira, operatsion tizim, bit va bayt hamda internet — oddiy o'xshatishlar bilan tushuntiriladi.",
@@ -32,7 +30,6 @@ const SLIDES = [
     secondary: { href: "/lessons/cs-what-is-computer", label: "Birinchi dars" },
   },
   {
-    img: "/hero/hero-4",
     eyebrow: "Olimpiada masalalari",
     title: "Birinchi masalangizni yeching",
     text: "Olimpiada masalasi qanday o'qiladi, tekshiruvchi tizim qanday ishlaydi va A + B ni qanday yuborish kerak.",
@@ -40,7 +37,6 @@ const SLIDES = [
     secondary: { href: "/knowledge", label: "Bilimlar bazasi" },
   },
   {
-    img: "/hero/hero-5",
     eyebrow: "Ingliz tili va xorijda o'qish",
     title: "Ingliz tilini alifbodan boshlang",
     text: "Ingliz tilini alifbodan boshlang va xorijda o'qishning asosiy tushunchalarini o'rganing — rasmiy manbalarga tayangan holda.",
@@ -75,23 +71,9 @@ export function HeroSlider() {
       aria-roledescription="karusel"
       aria-label="Asosiy slaydlar"
     >
-      {/* Fon rasmlari — silliq almashinadi */}
-      {SLIDES.map((s, k) => (
-        <picture key={s.img} className={`absolute inset-0 -z-20 transition-opacity duration-[1400ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`}>
-          <source media="(max-width: 767px)" srcSet={`${s.img}-sm.webp`} />
-          <img
-            src={`${s.img}.webp`}
-            alt=""
-            className="h-full w-full object-cover"
-            fetchPriority={k === 0 ? "high" : "low"}
-            decoding="async"
-          />
-        </picture>
-      ))}
-      {/* Matn o'qilishi uchun qorong'i qatlam + emerald nur */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_0%_100%,rgba(16,185,129,0.28),transparent_70%)]" />
+      {/* Fon: qora + emerald nur + saytdagi particle tarmoq (rasmlarsiz) */}
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(60%_70%_at_100%_0%,rgba(16,185,129,0.30),transparent_70%),radial-gradient(50%_60%_at_0%_100%,rgba(16,185,129,0.22),transparent_70%)]" />
+      <ParticlesBackground tone="dark" fade={false} className="-z-10" />
 
       <div className="container-page relative flex min-h-[540px] flex-col justify-center pt-12 pb-32 sm:min-h-[640px] sm:pt-20 sm:pb-36 lg:min-h-[min(calc(100vh-120px),760px)]">
         <div key={i} className="max-w-3xl">
