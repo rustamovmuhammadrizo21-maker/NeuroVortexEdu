@@ -15,6 +15,7 @@
   "minutes": 20,
   "order": 5,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=eqY0qNA_k4Q",
   "resources": [
     { "title": "British Council LearnEnglish — boshlovchilar uchun bepul materiallar", "url": "https://learnenglish.britishcouncil.org/" }
   ],

@@ -4801,6 +4801,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 3,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=tSqAPPoxeoA",
   "resources": [
    {
     "title": "British Council LearnEnglish — boshlovchilar uchun bepul materiallar",
@@ -4897,6 +4898,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 4,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=nY8Kpstshjs",
   "resources": [
    {
     "title": "British Council LearnEnglish — boshlovchilar uchun bepul materiallar",
@@ -5002,6 +5004,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 5,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=eqY0qNA_k4Q",
   "resources": [
    {
     "title": "British Council LearnEnglish — boshlovchilar uchun bepul materiallar",
@@ -5105,6 +5108,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 25,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=LaooWGqmJzg",
   "resources": [
    {
     "title": "British Council LearnEnglish — boshlovchilar uchun bepul materiallar",
