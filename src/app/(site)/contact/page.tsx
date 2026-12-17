@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Mail, ShieldCheck } from "lucide-react";
+import { Mail, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
+import { CONTACT } from "@/content/contact";
 import { PageHeader } from "@/components/ui/States";
 
 export const metadata: Metadata = { title: "Aloqa va ma'lumot" };
-
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export default function ContactPage() {
   return (
@@ -12,18 +11,45 @@ export default function ContactPage() {
       <PageHeader eyebrow="Aloqa" title="Aloqa va ma'lumot" text="Savol, taklif yoki xatolik topdingizmi? Biz bilan bog'laning." />
       <div className="container-page grid gap-6 py-14 lg:grid-cols-2">
         <section className="card p-8">
-          <Mail className="h-8 w-8 text-electric" />
+          <MessageCircle className="h-8 w-8 text-emerald" />
           <h2 className="mt-3 text-xl font-bold">Biz bilan bog&apos;lanish</h2>
-          {CONTACT_EMAIL ? (
-            <p className="mt-2 text-muted">
-              Email:{" "}
-              <a className="font-semibold text-electric" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
+          <ul className="mt-5 space-y-3">
+            <li>
+              <a href={CONTACT.telegram.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+                  <Send className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-xs text-muted">Telegram</span>
+                  <span className="font-semibold group-hover:text-emerald">{CONTACT.telegram.handle}</span>
+                </span>
               </a>
-            </p>
-          ) : (
-            <p className="mt-2 text-muted">Aloqa manzili tez orada e&apos;lon qilinadi. Hozircha yangiliklarni E&apos;lonlar bo&apos;limida kuzating.</p>
-          )}
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT.email}`} className="group flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+                  <Mail className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-muted">Email</span>
+                  <span className="block break-all font-semibold group-hover:text-emerald">{CONTACT.email}</span>
+                </span>
+              </a>
+            </li>
+            {CONTACT.phones.map((p) => (
+              <li key={p.tel}>
+                <a href={`tel:${p.tel}`} className="group flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-muted">Telefon</span>
+                    <span className="font-semibold group-hover:text-emerald">{p.label}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="mt-4 text-sm text-muted">
             Darsda xato topsangiz, dars nomi va xatoni yozib yuboring — kontentni tekshirib, tuzatamiz.
           </p>

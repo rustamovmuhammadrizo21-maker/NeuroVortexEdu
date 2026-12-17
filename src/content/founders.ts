@@ -18,5 +18,6 @@ export const FOUNDERS: Founder[] = [
     role: "Asoschi · Co-founder",
     initials: "AN",
     photo: "/founders/abdulloh-narmaxamadov.jpg",
+    url: "https://abdullohnarmakhamadov.github.io/my-portfolio/",
   },
 ];

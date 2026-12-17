@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, Phone, Send } from "lucide-react";
+import { CONTACT } from "@/content/contact";
 import { LogoMark } from "./Logo";
 
 const COLS = [
@@ -49,6 +50,25 @@ export function Footer() {
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari — o&apos;zbek tilida, noldan va bepul.
           </p>
+          <ul className="mt-5 space-y-2 text-sm text-white/70">
+            <li>
+              <a href={CONTACT.telegram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#34d399]">
+                <Send className="h-4 w-4 text-[#34d399]" aria-hidden="true" /> {CONTACT.telegram.handle}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 break-all hover:text-[#34d399]">
+                <Mail className="h-4 w-4 shrink-0 text-[#34d399]" aria-hidden="true" /> {CONTACT.email}
+              </a>
+            </li>
+            {CONTACT.phones.map((p) => (
+              <li key={p.tel}>
+                <a href={`tel:${p.tel}`} className="inline-flex items-center gap-2 hover:text-[#34d399]">
+                  <Phone className="h-4 w-4 text-[#34d399]" aria-hidden="true" /> {p.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <Link href="/register" className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#10b981] px-5 py-3 text-sm font-bold text-black transition hover:bg-[#34d399]">
             Bepul boshlash <ArrowRight className="h-4 w-4" />
           </Link>
