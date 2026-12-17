@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuro-vortex-edu.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.neurovortexedu.com";
 const DESCRIPTION =
   "Dasturlash (Python), ingliz tili, kompyuter fanlari va xorijda o'qish — o'zbek tilida, noldan va bepul. Sodda darslar, misollar va testlar.";
 

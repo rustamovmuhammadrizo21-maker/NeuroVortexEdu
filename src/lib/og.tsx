@@ -53,7 +53,7 @@ export function ogImage({ eyebrow, title, subtitle }: { eyebrow: string; title: 
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "rgba(255,255,255,0.6)" }}>
           <span>O&apos;zbek tilida · noldan · bepul</span>
-          <span>neuro-vortex-edu.vercel.app</span>
+          <span>neurovortexedu.com</span>
         </div>
       </div>
     ),

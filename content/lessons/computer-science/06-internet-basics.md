@@ -69,7 +69,7 @@ Ma'lumot internetda kichik bo'laklarga — **paketlar**ga bo'lib yuboriladi. Har
 
 ## Domen va DNS — internetning "telefon kitobi"
 
-Sonlarni eslab qolish qiyin. Shuning uchun saytlarga **domen** deb ataladigan qulay nomlar beriladi: `google.com`, `wikipedia.org`, `neuro-vortex-edu.vercel.app`.
+Sonlarni eslab qolish qiyin. Shuning uchun saytlarga **domen** deb ataladigan qulay nomlar beriladi: `google.com`, `wikipedia.org`, `neurovortexedu.com`.
 
 Lekin kompyuterlar o'zaro IP manzillar orqali gaplashadi. Nomni IP manzilga aylantirish uchun **DNS** (Domain Name System) ishlatiladi. U telefon kitobi kabi ishlaydi: siz ismni bilasiz, kitob raqamni topib beradi.
 
