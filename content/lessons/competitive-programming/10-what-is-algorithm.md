@@ -16,6 +16,7 @@
   "minutes": 20,
   "order": 1,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=2Nu_PHeaMt8",
   "resources": [
     { "title": "OnlineGDB — onlayn muharrir", "url": "https://www.onlinegdb.com/" },
     { "title": "CS50 — Algorithms ma'ruzasi", "url": "https://cs50.harvard.edu/x/" }

@@ -17,6 +17,7 @@
   "minutes": 30,
   "order": 7,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=pR_CfLuglSY",
   "resources": [
     { "title": "OnlineGDB — onlayn muharrir", "url": "https://www.onlinegdb.com/" },
     { "title": "Codeforces 1A — Theatre Square (formula yoki sikl bilan o'ylab ko'ring)", "url": "https://codeforces.com/problemset/problem/1/A" }

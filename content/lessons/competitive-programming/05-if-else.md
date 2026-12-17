@@ -15,6 +15,7 @@
   "minutes": 20,
   "order": 4,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=QbtLnFYLa2g",
   "resources": [
     { "title": "Codeforces 4A — Watermelon (shart operatori uchun klassik masala)", "url": "https://codeforces.com/problemset/problem/4/A" }
   ],

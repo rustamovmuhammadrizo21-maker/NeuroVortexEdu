@@ -15,6 +15,7 @@
   "minutes": 20,
   "order": 3,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=2RIlgFkub-E",
   "resources": [
     { "title": "Timus Online Judge — 1000. A+B Problem", "url": "https://acm.timus.ru/problem.aspx?space=1&num=1000" },
     { "title": "AtCoder — Practice contest (Welcome to AtCoder)", "url": "https://atcoder.jp/contests/practice/tasks/practice_1" }

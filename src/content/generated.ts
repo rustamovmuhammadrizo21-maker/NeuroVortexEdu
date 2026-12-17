@@ -3059,6 +3059,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 1,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=EfhEdVMCapo",
   "resources": [
    {
     "title": "OnlineGDB — onlayn muharrir",
@@ -3252,6 +3253,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 3,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=2RIlgFkub-E",
   "resources": [
    {
     "title": "Timus Online Judge — 1000. A+B Problem",
@@ -3354,6 +3356,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 4,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=QbtLnFYLa2g",
   "resources": [
    {
     "title": "Codeforces 4A — Watermelon (shart operatori uchun klassik masala)",
@@ -3451,6 +3454,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 5,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=QbtLnFYLa2g",
   "resources": [
    {
     "title": "OnlineGDB — onlayn muharrir",
@@ -3773,6 +3777,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 30,
   "order": 7,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=pR_CfLuglSY",
   "resources": [
    {
     "title": "OnlineGDB — onlayn muharrir",
@@ -3896,6 +3901,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 1,
   "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=2Nu_PHeaMt8",
   "resources": [
    {
     "title": "OnlineGDB — onlayn muharrir",

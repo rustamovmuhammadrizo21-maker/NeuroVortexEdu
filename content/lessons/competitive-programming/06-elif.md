@@ -15,6 +15,7 @@
   "minutes": 20,
   "order": 5,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=QbtLnFYLa2g",
   "resources": [
     { "title": "OnlineGDB — onlayn muharrir", "url": "https://www.onlinegdb.com/" }
   ],
