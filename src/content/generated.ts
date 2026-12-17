@@ -3747,6 +3747,252 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. `n` va `n` ta son berilgan. Ularning yig'indisini va o'rta arifmetigini chiqaring.\n2. `n` ta son berilgan. Eng katta va eng kichik son orasidagi farqni chiqaring.\n3. `n` ta son berilgan. Ularni teskari tartibda (oxiridan boshiga) chiqaring.\n4. `n` ta son berilgan. Nechta son manfiy ekanini sanang.\n5. `n` ta son berilgan. Ularni kichikdan kattaga tartiblab, bo'sh joy bilan chiqaring."
  },
  {
+  "id": "cp-loops",
+  "module": "pf-basics",
+  "title": "Sikllar: for va while",
+  "summary": "Bir xil amalni yuz marta yozish shart emas. for va while sikllari bilan amallarni takrorlashni, range() ning uch xil ko'rinishini, sikl ichida yig'indi hisoblashni, n ta sonni o'qishni, break va continue'ni hamda cheksiz sikl xavfini o'rganasiz.",
+  "objectives": [
+   "for va range() yordamida amalni ma'lum marta takrorlash",
+   "range(start, stop, step) ning uch ko'rinishini to'g'ri ishlatish",
+   "Satr va ro'yxat elementlari bo'ylab for bilan yurish",
+   "while siklini shart bilan ishlatish va cheksiz sikldan saqlanish",
+   "break va continue yordamida siklni boshqarish",
+   "Masalada for yoki while dan qaysi biri mosligini tanlash"
+  ],
+  "tags": [
+   "boshlang'ich",
+   "sikl",
+   "for",
+   "while",
+   "range",
+   "break",
+   "continue",
+   "python"
+  ],
+  "difficulty": "beginner",
+  "minutes": 30,
+  "order": 7,
+  "lastReviewedAt": "2026-12-17",
+  "resources": [
+   {
+    "title": "OnlineGDB — onlayn muharrir",
+    "url": "https://www.onlinegdb.com/"
+   },
+   {
+    "title": "Codeforces 1A — Theatre Square (formula yoki sikl bilan o'ylab ko'ring)",
+    "url": "https://codeforces.com/problemset/problem/1/A"
+   }
+  ],
+  "references": [
+   {
+    "title": "Python Tutorial — for Statements",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html#for-statements"
+   },
+   {
+    "title": "Python Tutorial — The range() Function",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html#the-range-function"
+   },
+   {
+    "title": "Python Tutorial — break and continue",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements"
+   }
+  ],
+  "quiz": {
+   "passingScore": 60,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "`range(5)` qaysi sonlarni beradi?",
+     "options": [
+      "1, 2, 3, 4, 5",
+      "0, 1, 2, 3, 4",
+      "0, 1, 2, 3, 4, 5",
+      "5, 4, 3, 2, 1"
+     ],
+     "correctIndex": 1,
+     "explanation": "range(5) 0 dan boshlanadi va 5 ning o'zi kirmaydi: 0, 1, 2, 3, 4."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "`range(0, 10, 2)` nechta son beradi?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "10"
+     ],
+     "correctIndex": 1,
+     "explanation": "0, 2, 4, 6, 8 — jami 5 ta. 10 kirmaydi."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+     "options": [
+      "10",
+      "15",
+      "4",
+      "6"
+     ],
+     "correctIndex": 0,
+     "explanation": "i = 1, 2, 3, 4 (5 kirmaydi). 1 + 2 + 3 + 4 = 10."
+    },
+    {
+     "id": "q4",
+     "type": "true_false",
+     "prompt": "while sikli ichida shartni o'zgartiradigan amal bo'lmasa, sikl cheksiz davom etishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "To'g'ri. Shart doim rost qolsa, sikl hech qachon tugamaydi va dastur vaqt chegarasidan oshib ketadi."
+    },
+    {
+     "id": "q5",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nfor i in range(1, 8):\n    if i == 5:\n        break\n    if i % 2 == 0:\n        continue\n    print(i)",
+     "options": [
+      "1 3",
+      "1 3 5 7",
+      "1 2 3 4",
+      "1 3 5"
+     ],
+     "correctIndex": 0,
+     "explanation": "Juft sonlar continue bilan o'tkazib yuboriladi, 5 da break siklni to'xtatadi. Chiqadi: 1 va 3."
+    },
+    {
+     "id": "q6",
+     "type": "short_answer",
+     "prompt": "Siklni darhol to'xtatadigan kalit so'z qaysi?",
+     "acceptedAnswers": [
+      "break"
+     ],
+     "explanation": "`break` siklni shu zahoti tugatadi; `continue` esa faqat joriy qadamni o'tkazib yuboradi."
+    }
+   ]
+  },
+  "content": "## Nega sikl kerak?\n\nEkranga 1 dan 100 gacha sonlarni chiqarish kerak, deylik. 100 ta `print` yozish mumkin, lekin bu noqulay va xatoga moyil. **Sikl** — bir xil amallarni ko'p marta takrorlash usuli:\n\n```python\nfor i in range(1, 101):\n    print(i)\n```\n\nIkki qator — va 100 ta son ekranda. Siklning har bir takrorlanishi **iteratsiya** deyiladi.\n\nPython'da ikki asosiy sikl bor:\n\n| Sikl | Qachon ishlatiladi |\n| --- | --- |\n| `for` | takrorlanishlar soni **oldindan ma'lum** bo'lsa |\n| `while` | biror **shart** bajarilguncha takrorlash kerak bo'lsa |\n\n## for va range()\n\n```python\nfor i in range(5):\n    print(i)\n```\n\nNatija: `0 1 2 3 4` (har biri alohida qatorda). E'tibor bering:\n\n- `range(5)` **0 dan** boshlanadi;\n- **5 ning o'zi kirmaydi** — bu eng ko'p uchraydigan chalkashlik;\n- har bir qadamda `i` navbatdagi qiymatni oladi va sikl ichidagi kod bajariladi;\n- qator oxirida **ikki nuqta** `:`, sikl ichidagi kod **4 ta bo'sh joy** bilan suriladi.\n\n### range() ning uch ko'rinishi\n\n| Yozuv | Ma'nosi | Natija |\n| --- | --- | --- |\n| `range(5)` | 0 dan 5 gacha (5 kirmaydi) | 0, 1, 2, 3, 4 |\n| `range(1, 6)` | 1 dan 6 gacha | 1, 2, 3, 4, 5 |\n| `range(0, 10, 2)` | qadam 2 | 0, 2, 4, 6, 8 |\n| `range(5, 0, -1)` | teskari sanash | 5, 4, 3, 2, 1 |\n\n**Eslab qoling:** 1 dan n gacha yurish uchun `range(1, n + 1)` yoziladi.\n\n## Satr va ro'yxat bo'ylab for\n\n`for` faqat sonlar bilan emas, har qanday ketma-ketlik bilan ishlaydi:\n\n```python\nfor harf in \"salom\":\n    print(harf)\n```\n\nHar bir qadamda bitta harf olinadi: `s`, `a`, `l`, `o`, `m`.\n\n```python\nsonlar = [3, 8, 2]\nfor x in sonlar:\n    print(x * 10)\n```\n\nNatija: `30`, `80`, `20`.\n\n## Misol: 1 dan n gacha yig'indi\n\n```python\nn = int(input())\ns = 0\nfor i in range(1, n + 1):\n    s += i\nprint(s)\n```\n\n`n = 5` uchun `s` ning o'zgarishi:\n\n| i | s |\n| --- | --- |\n| 1 | 1 |\n| 2 | 3 |\n| 3 | 6 |\n| 4 | 10 |\n| 5 | 15 |\n\nJavob: **15**.\n\n## Masalalarda n ta sonni o'qish\n\nKo'p masalalarda avval `n`, keyin har biri alohida qatorda `n` ta son beriladi:\n\n```python\nn = int(input())\nfor _ in range(n):\n    x = int(input())\n    # x bilan kerakli ishni bajaramiz\n```\n\nBu yerdagi pastki chiziq `_` — \"bu o'zgaruvchi bizga kerak emas\" degan kelishuv: biz faqat `n` marta takrorlashni xohlaymiz.\n\n> Agar sonlar **bitta qatorda** bo'sh joy bilan berilsa, ularni bir martada o'qish qulayroq: `a = list(map(int, input().split()))`.\n\n## Ichma-ich sikllar\n\nSikl ichida yana sikl yozish mumkin. Masalan, 3×3 karra jadvali:\n\n```python\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()\n```\n\nNatija:\n\n```\n1 2 3\n2 4 6\n3 6 9\n```\n\nTashqi siklning **har bir** qadamida ichki sikl **to'liq** bajariladi. Shuning uchun ichki amal 3 × 3 = **9 marta** ishlaydi. Ichma-ich sikllar ishni tez ko'paytiradi: n = 100 000 bo'lsa, n × n = 10 milliard amal — bu vaqt chegarasiga sig'maydi.\n\n## while sikli\n\n`while` — \"toki ... ekan\". Sikl shart **rost** bo'lgan paytgacha ishlaydi:\n\n```python\nx = 1\nwhile x < 100:\n    x *= 2\nprint(x)\n```\n\n`x` ning qiymatlari: 1, 2, 4, 8, 16, 32, 64, **128**. 128 < 100 yolg'on bo'lgani uchun sikl to'xtaydi va `128` chiqadi.\n\n`if` shartni **bir marta**, `while` esa **qayta-qayta** tekshiradi.\n\n### Cheksiz sikl xavfi\n\n```python\nx = 1\nwhile x < 100:\n    print(x)      # ❌ x hech qachon o'zgarmaydi!\n```\n\n`x` o'zgarmagani uchun shart doim rost — sikl **hech qachon tugamaydi**. Masalada bunday dastur vaqt chegarasidan oshib ketadi (TLE). Har bir `while` ichida shartni oxir-oqibat yolg'on qiladigan amal bo'lishi **shart**.\n\n## Klassik misol: raqamlar yig'indisi\n\n```python\nn = int(input())\ns = 0\nwhile n > 0:\n    s += n % 10     # oxirgi raqamni qo'shamiz\n    n //= 10        # oxirgi raqamni olib tashlaymiz\nprint(s)\n```\n\n`n = 472` uchun:\n\n| Qadam | n % 10 | s | n // 10 |\n| --- | --- | --- | --- |\n| 1 | 2 | 2 | 47 |\n| 2 | 7 | 9 | 4 |\n| 3 | 4 | 13 | 0 |\n\nJavob: **13**. Bu yerda `while` qulay, chunki sonda nechta raqam borligini oldindan bilmaymiz.\n\n## break va continue\n\n- `break` — siklni **darhol to'xtatadi**;\n- `continue` — **joriy qadamni** o'tkazib, keyingisiga o'tadi.\n\n```python\nfor i in range(1, 11):\n    if i == 8:\n        break\n    if i % 3 == 0:\n        continue\n    print(i)\n```\n\nNatija: `1 2 4 5 7`. 3 va 6 uchga bo'linadi — `continue` ularni o'tkazib yuboradi. 8 ga yetganda `break` siklni tugatadi, 9 va 10 umuman tekshirilmaydi.\n\n## for yoki while?\n\n| Vaziyat | Tanlov |\n| --- | --- |\n| n marta takrorlash, 1 dan n gacha yurish | `for` |\n| ro'yxat yoki satr elementlari bo'ylab yurish | `for` |\n| son 0 bo'lguncha, shart buzilguncha | `while` |\n| takrorlanishlar soni noma'lum | `while` |\n\nAslida ikkalasi bilan ham bir xil ishni qilish mumkin, lekin to'g'ri tanlov kodni sodda va tushunarli qiladi.\n\n## Keng tarqalgan xatolar\n\n1. **`range(1, n)` yozib, n ni tushirib qoldirish** — 1 dan n gacha uchun `range(1, n + 1)`.\n2. **Ikki nuqta `:` yoki chekinishni unutish** — sikl tanasi 4 ta bo'sh joy bilan surilishi shart.\n3. **while ichida shartni o'zgartirmaslik** — cheksiz sikl.\n4. **Yig'indi o'zgaruvchisini sikl ichida nolga tenglash** — `s = 0` sikldan **oldin** yoziladi, aks holda har qadamda qaytadan nol bo'ladi.\n5. **Keraksiz ichma-ich sikl** — avval amallar sonini hisoblab ko'ring (n × n).\n\n## Xulosa\n\n- `for` — sanab takrorlaydi, `range(start, stop, step)` bilan juda qulay; `stop` kirmaydi.\n- `while` — shart rost bo'lguncha takrorlaydi; shartni o'zgartirishni unutmang.\n- `break` siklni to'xtatadi, `continue` qadamni o'tkazib yuboradi.\n",
+  "exercises": "1. n berilgan. 1 dan n gacha bo'lgan barcha sonlarni bitta qatorda bo'sh joy bilan chiqaring.\n2. n berilgan. n dan 1 gacha teskari tartibda sanab chiqaring (`range` ning manfiy qadamidan foydalaning).\n3. n berilgan. 1 dan n gacha bo'lgan **juft** sonlar yig'indisini toping. Sinov: n = 10 → 30.\n4. Avval n, keyin n ta son (har biri alohida qatorda) berilgan. Ular orasidagi eng katta sonni chiqaring.\n5. Butun son berilgan. Uning nechta raqamdan iborat ekanini `while` yordamida toping. Sinov: 472 → 3. (0 uchun javob 1 bo'lishi kerak — buni alohida tekshiring.)\n6. n berilgan. n×n o'lchamdagi karra jadvalini chiqaring.\n7. Sonlar ketma-ket kiritiladi. 0 kiritilganda to'xtang va shu paytgacha kiritilgan sonlar yig'indisini chiqaring (`while` va `break`)."
+ },
+ {
+  "id": "at-what-is-algorithm",
+  "module": "at-basics",
+  "title": "Algoritm nima?",
+  "summary": "Har kuni choy damlaganda ham algoritm bajarasiz. Algoritm nima ekanini, bu so'z al-Xorazmiy nomidan qanday kelib chiqqanini, yaxshi algoritmning to'rt xossasini, eng katta sonni topish algoritmini va competitive programmingda tez algoritm nega muhimligini o'rganasiz.",
+  "objectives": [
+   "Algoritmni ta'riflash va kundalik hayotdan misol keltirish",
+   "Algoritmning kirish va chiqishini ajrata olish",
+   "Yaxshi algoritmning to'rt xossasini sanash",
+   "Eng katta sonni topish algoritmini qadamma-qadam bajarish va Python'da yozish",
+   "Bir masalani turli algoritmlar bilan yechish va ularning tezligini taqqoslash"
+  ],
+  "tags": [
+   "boshlang'ich",
+   "algoritm",
+   "al-Xorazmiy",
+   "psevdokod",
+   "tezlik"
+  ],
+  "difficulty": "beginner",
+  "minutes": 20,
+  "order": 1,
+  "lastReviewedAt": "2026-12-17",
+  "resources": [
+   {
+    "title": "OnlineGDB — onlayn muharrir",
+    "url": "https://www.onlinegdb.com/"
+   },
+   {
+    "title": "CS50 — Algorithms ma'ruzasi",
+    "url": "https://cs50.harvard.edu/x/"
+   }
+  ],
+  "references": [
+   {
+    "title": "Britannica — al-Khwārizmī",
+    "url": "https://www.britannica.com/biography/al-Khwarizmi"
+   },
+   {
+    "title": "Britannica — Algorithm",
+    "url": "https://www.britannica.com/science/algorithm"
+   }
+  ],
+  "quiz": {
+   "passingScore": 60,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "Algoritm nima?",
+     "options": [
+      "Kompyuterning bir qismi",
+      "Masalani yechish uchun aniq va ketma-ket bajariladigan qadamlar",
+      "Faqat Python'dagi buyruq",
+      "Dasturlash tili"
+     ],
+     "correctIndex": 1,
+     "explanation": "Algoritm — natijaga olib boradigan aniq, tartiblangan qadamlar to'plami. U dasturlash tiliga bog'liq emas."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "\"Algoritm\" so'zi kimning nomidan kelib chiqqan?",
+     "options": [
+      "Abu Ali ibn Sino",
+      "Mirzo Ulug'bek",
+      "Muhammad al-Xorazmiy",
+      "Abu Rayhon Beruniy"
+     ],
+     "correctIndex": 2,
+     "explanation": "IX asrda yashagan olim Muhammad al-Xorazmiyning ismi lotinchada \"Algoritmi\" deb yozilgan va shundan \"algoritm\" so'zi tarqalgan."
+    },
+    {
+     "id": "q3",
+     "type": "true_false",
+     "prompt": "Algoritm qadamlarining tartibini o'zgartirsak ham natija doim bir xil bo'ladi.",
+     "correctIndex": 1,
+     "explanation": "Noto'g'ri. Choyni piyolaga quyishni suvni qaynatishdan oldin bajarsak, natija chiqmaydi. Qadamlar tartibi muhim."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Algoritm albatta tugashi kerak. Bu qaysi xossa?",
+     "options": [
+      "Aniqlik",
+      "Ketma-ketlik",
+      "Cheklilik",
+      "Natijaviylik"
+     ],
+     "correctIndex": 2,
+     "explanation": "Cheklilik — algoritm cheksiz davom etmasligi, chekli qadamdan keyin to'xtashi kerak."
+    },
+    {
+     "id": "q5",
+     "type": "multiple_choice",
+     "prompt": "3, 8, 2, 9, 5 sonlari uchun eng katta sonni topish algoritmida \"eng katta\" qiymat necha marta yangilanadi (birinchi sonni eslab qolishni hisoblamaganda)?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "correctIndex": 1,
+     "explanation": "3 ni eslab qolamiz. 8 > 3 — yangilaymiz (1). 2 kichik. 9 > 8 — yangilaymiz (2). 5 kichik. Jami 2 marta."
+    },
+    {
+     "id": "q6",
+     "type": "short_answer",
+     "prompt": "1 dan 100 gacha sonlar yig'indisi n·(n+1)/2 formulasi bo'yicha nechaga teng?",
+     "acceptedAnswers": [
+      "5050"
+     ],
+     "explanation": "100 · 101 / 2 = 5050."
+    }
+   ]
+  },
+  "content": "## Har kuni bajaradigan algoritmingiz\n\nErtalab choy damlaysizmi? Demak, siz algoritm bajarasiz:\n\n1. Suvni qaynatamiz.\n2. Choynakka choy solamiz.\n3. Ustiga qaynoq suv quyamiz.\n4. Besh daqiqa kutamiz.\n5. Piyolaga quyamiz.\n\n**Algoritm** — biror masalani yechish uchun **aniq** va **ketma-ket** bajariladigan qadamlar to'plami.\n\n## So'zning tarixi\n\n\"Algoritm\" so'zi yurtdoshimiz — IX asrda yashagan buyuk olim **Muhammad ibn Muso al-Xorazmiy** nomidan kelib chiqqan. Uning hisob-kitob haqidagi asari lotin tiliga tarjima qilinganda muallif ismi **\"Algoritmi\"** deb yozilgan. Vaqt o'tib bu so'z aniq qoidalar asosida hisoblash usulini anglatadigan bo'ldi va bugun butun dunyoda **algorithm / algoritm** deb ishlatiladi.\n\n## Tartib nega muhim?\n\nChoy misolida 5-qadamni birinchi bajarsak-chi? Choynak hali bo'sh — piyolaga hech narsa quyilmaydi. Demak, algoritmda nafaqat **qadamlar**, balki ularning **tartibi** ham muhim.\n\n## Kirish va chiqish\n\nHar qanday algoritm quyidagicha ishlaydi:\n\n```\nKirish  →  Algoritm  →  Chiqish\n```\n\n- **Kirish** — boshlang'ich ma'lumot (masalan, sonlar ro'yxati);\n- **Chiqish** — natija (masalan, eng katta son).\n\nMasala shartini o'qiganda birinchi navbatda shuni aniqlang: menga **nima beriladi** va **nima topishim** kerak?\n\n## Yaxshi algoritmning 4 xossasi\n\n| Xossa | Ma'nosi |\n| --- | --- |\n| **Aniqlik** | har bir qadam tushunarli, ikki xil talqin qilinmaydi |\n| **Ketma-ketlik** | qadamlar belgilangan tartibda bajariladi |\n| **Cheklilik** | algoritm chekli qadamdan keyin albatta tugaydi |\n| **Natijaviylik** | oxirida aniq javob olinadi |\n\n\"Biroz tuz qo'shing\" — aniq emas. \"1 choy qoshiq tuz qo'shing\" — aniq.\n\n## Kompyuter misoli: eng katta sonni topish\n\nSonlar berilgan: **3, 8, 2, 9, 5**. Eng kattasini qanday topamiz?\n\n**Algoritm (psevdokod):**\n\n1. Birinchi sonni \"eng katta\" deb eslab qolamiz.\n2. Qolgan har bir son uchun: agar u eslab qolganimizdan katta bo'lsa — yangisini eslab qolamiz.\n3. Oxirida eslab qolingan son — javob.\n\nQadamma-qadam:\n\n| Son | Taqqoslash | Eng katta |\n| --- | --- | --- |\n| 3 | birinchi son | 3 |\n| 8 | 8 > 3 — yangilaymiz | 8 |\n| 2 | 2 < 8 — o'tkazamiz | 8 |\n| 9 | 9 > 8 — yangilaymiz | 9 |\n| 5 | 5 < 9 — o'tkazamiz | 9 |\n\nJavob: **9**.\n\n### Python'da\n\n```python\na = [3, 8, 2, 9, 5]\nmx = a[0]\nfor x in a:\n    if x > mx:\n        mx = x\nprint(mx)\n```\n\nPsevdokoddagi har bir qadam kodda bitta-ikkita qatorga aylandi. Avval algoritmni so'z bilan aniq tuzib olsangiz, kod yozish ancha osonlashadi.\n\n## Tezlik nega muhim?\n\nBitta masalani bir necha xil algoritm bilan yechish mumkin — lekin ularning tezligi har xil.\n\n**Masala:** 1 dan n gacha sonlar yig'indisini toping.\n\n**1-usul — bitta-bittalab qo'shish:**\n\n```python\ns = 0\nfor i in range(1, n + 1):\n    s += i\n```\n\nBu n ta qo'shish amali. n = 1 000 000 000 bo'lsa, milliard amal — Python'da bu bir necha daqiqa davom etadi.\n\n**2-usul — formula:**\n\n```python\ns = n * (n + 1) // 2\n```\n\nBitta ifoda — natija **bir zumda**. n = 100 uchun: 100 · 101 / 2 = **5050**.\n\nCompetitive programmingda har bir masalaning **vaqt chegarasi** bor (ko'pincha 1 soniya). Shuning uchun to'g'ri javob beradigan algoritmning o'zi yetmaydi — u **yetarlicha tez** ham bo'lishi kerak. Javobni bermay vaqt tugasa, natija **TLE** (Time Limit Exceeded) bo'ladi.\n\n## Xulosa\n\n- Algoritm — natijaga olib boradigan aniq qadamlar ketma-ketligi.\n- So'z al-Xorazmiy nomidan kelib chiqqan.\n- Qadamlar tartibi muhim; yaxshi algoritm aniq, ketma-ket, chekli va natijali bo'ladi.\n- Kod yozishdan oldin algoritmni so'z bilan (psevdokodda) tuzib oling.\n- Bir masalaning turli yechimlari bor — tezrog'ini izlang.\n",
+  "exercises": "1. Kundalik hayotingizdan bitta jarayonni (masalan, maktabga borish, tuxum qovurish) 5–7 qadamli algoritm qilib yozing. Har bir qadam aniqmi?\n2. Sonlar ro'yxatining **eng kichigini** topish algoritmini psevdokodda yozing, so'ng Python'da amalga oshiring.\n3. n ta son berilgan. Ularning nechtasi musbat ekanini topadigan algoritmni avval so'z bilan, keyin kodda yozing.\n4. 1 dan n gacha sonlar yig'indisini ikkala usulda hisoblang va n = 10, 100, 1000 uchun natijalar bir xil chiqishini tekshiring.\n5. O'ylab ko'ring: 1 dan n gacha **juft** sonlar yig'indisini sikl ishlatmasdan, formula bilan qanday topish mumkin?"
+ },
+ {
   "id": "cs-what-is-computer",
   "module": "csf-hardware",
   "title": "Kompyuter nima va u qanday ishlaydi?",
