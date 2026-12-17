@@ -14,7 +14,7 @@
   "difficulty": "beginner",
   "minutes": 20,
   "order": 4,
-  "lastReviewedAt": "2026-12-12",
+  "lastReviewedAt": "2026-12-17",
   "resources": [
     { "title": "Codeforces 4A — Watermelon (shart operatori uchun klassik masala)", "url": "https://codeforces.com/problemset/problem/4/A" }
   ],
@@ -122,6 +122,22 @@ else:
 ```
 
 Bu yerda `>=` (katta **yoki teng**) muhim: aynan 60 bal olgan o'quvchi ham o'tadi.
+
+## Uchta holat bo'lsa-chi?
+
+Son musbat, manfiy yoki nol bo'lishi mumkin, ya'ni holat ikkita emas, uchta. Bunday paytda `if` va `else` orasiga `elif` ("aks holda, agar") qo'shiladi:
+
+```python
+n = int(input())
+if n > 0:
+    print("Musbat")
+elif n < 0:
+    print("Manfiy")
+else:
+    print("Nol")
+```
+
+Python shartlarni **yuqoridan pastga** tekshiradi va birinchi rost chiqqan blokni bajaradi: `5` → `Musbat`, `-3` → `Manfiy`, `0` → `Nol`. `elif` haqida keyingi darsda batafsil gaplashamiz.
 
 ## Keng tarqalgan xatolar
 

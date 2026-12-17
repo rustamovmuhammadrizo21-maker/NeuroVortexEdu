@@ -14,7 +14,7 @@
   "difficulty": "beginner",
   "minutes": 20,
   "order": 1,
-  "lastReviewedAt": "2026-12-12",
+  "lastReviewedAt": "2026-12-17",
   "resources": [
     { "title": "OnlineGDB — onlayn muharrir", "url": "https://www.onlinegdb.com/" }
   ],
@@ -62,6 +62,29 @@ print(ball)      # 30
 
 **Muhim:** `ball = ball + 5` matematik tenglama emas. U "ball ning hozirgi qiymatiga 5 ni qo'sh va natijani yana ball ga yoz" degani. Kompyuter avval **o'ng tomonni** hisoblaydi, keyin natijani **chap tomondagi** o'zgaruvchiga yozadi.
 
+### Qisqa yozuv: +=, -= va boshqalar
+
+O'zgaruvchining o'zini o'zgartirish uchun qisqa yozuv bor:
+
+```python
+ball = 10
+ball += 5    # ball = ball + 5  → 15
+ball -= 3    # ball = ball - 3  → 12
+ball *= 2    # ball = ball * 2  → 24
+ball //= 5   # ball = ball // 5 → 4
+ball %= 3    # ball = ball % 3  → 1
+```
+
+### Bir qatorda bir nechta qiymat
+
+Python'da bir qatorda bir nechta o'zgaruvchiga qiymat berish mumkin:
+
+```python
+a, b = 3, 7
+a, b = b, a      # qiymatlarni almashtirish
+print(a, b)      # 7 3
+```
+
 ## Ikki xil son
 
 | Turi | Misol | Python'dagi nomi |
@@ -73,6 +96,24 @@ Python qiymatga qarab turini o'zi aniqlaydi: `x = 5` — butun son, `x = 2.5` �
 
 Kasr sonlarda **nuqta** ishlatiladi: `3.14` (vergul emas!).
 
+## Matn va mantiqiy qiymat
+
+Sonlardan tashqari yana ikki muhim tur bor:
+
+| Turi | Misol | Python'dagi nomi |
+| --- | --- | --- |
+| Matn (satr) | `"salom"`, `"5"` | `str` |
+| Mantiqiy qiymat | `True`, `False` | `bool` |
+
+Matn doim qo'shtirnoq ichida yoziladi. Qiymatning turini `type()` funksiyasi aytadi:
+
+```python
+print(type(42))       # <class 'int'>
+print(type(3.14))     # <class 'float'>
+print(type("salom"))  # <class 'str'>
+print(type(True))     # <class 'bool'>
+```
+
 ## Arifmetik amallar
 
 | Amal | Belgi | Misol | Natija |
@@ -83,6 +124,7 @@ Kasr sonlarda **nuqta** ishlatiladi: `3.14` (vergul emas!).
 | Bo'lish | `/` | `7 / 2` | 3.5 |
 | Butun bo'lish | `//` | `7 // 2` | 3 |
 | Qoldiq | `%` | `7 % 2` | 1 |
+| Darajaga ko'tarish | `**` | `2 ** 10` | 1024 |
 
 ### Bo'lishga alohida e'tibor
 
@@ -104,7 +146,12 @@ Qoldiq juda foydali amal. Masalan:
 
 ## Amallar tartibi
 
-Xuddi matematikadagidek: avval `*`, `/`, `%`, keyin `+` va `-`. Qavslar hammasidan oldin bajariladi.
+Xuddi matematikadagidek, amallar shu tartibda bajariladi:
+
+1. Qavs ichidagisi `( )`.
+2. Darajaga ko'tarish `**`.
+3. Ko'paytirish va bo'lishning hamma turlari: `*`, `/`, `//`, `%`.
+4. Qo'shish va ayirish: `+`, `-`.
 
 ```python
 print(2 + 3 * 4)     # 14
@@ -125,9 +172,42 @@ print(perimetr)   # 16
 ## O'zgaruvchiga nom berish qoidalari
 
 - Nom harf yoki `_` bilan boshlanadi: `yosh`, `son1`, `_x` — to'g'ri; `1son` — xato.
-- Bo'sh joy bo'lmaydi: `mening yoshim` — xato, `mening_yoshim` — to'g'ri.
+- Bo'sh joy va chiziqcha bo'lmaydi: `mening yoshim` va `mening-yoshim` — xato, `mening_yoshim` — to'g'ri.
+- `if`, `for`, `while` kabi kalit so'zlarni nom qilib bo'lmaydi.
 - Katta-kichik harf farqlanadi: `Yosh` va `yosh` — ikki xil o'zgaruvchi.
 - Ma'noli nom tanlang: `x` dan ko'ra `narx` tushunarliroq.
+
+## input() har doim matn qaytaradi
+
+Foydalanuvchi `5` ni kiritsa, `input()` bizga son emas, `"5"` degan **matn** beradi. Matnlarni `+` bilan qo'shsak, ular shunchaki yopishadi:
+
+```python
+print("5" + "3")              # 53
+print(int("5") + int("3"))    # 8
+```
+
+Turni almashtiruvchi funksiyalar:
+
+- `int()` — butun songa aylantiradi: `int("5")` → `5`;
+- `float()` — kasr songa: `float("2.5")` → `2.5`;
+- `str()` — matnga: `str(42)` → `"42"`.
+
+### To'liq misol: do'kondagi xarid
+
+> Bitta daftarning narxi va olinadigan daftarlar soni berilgan. Jami narxni chiqaring.
+
+```python
+narx = int(input())   # 1200
+soni = int(input())   # 3
+jami = narx * soni
+print(jami)           # 3600
+```
+
+## Olimpiada uchun uchta maslahat
+
+1. **Python'da butun sonlar chegarasiz.** `print(2 ** 100)` to'liq javobni chiqaradi: `1267650600228229401496703205376`. Boshqa tillardagidek "to'lib ketish" bo'lmaydi.
+2. **Butun javob kerak bo'lsa, `//` yozing.** `6 / 2` → `3.0`, tekshiruvchi tizim esa `3` ni kutishi mumkin.
+3. **Manfiy sonda `//` pastga yaxlitlaydi:** `-7 // 2` → `-4` (`-3` emas).
 
 ## Keng tarqalgan xatolar
 
@@ -142,6 +222,7 @@ print(perimetr)   # 16
 - `=` — "qiymat yoz" degani, matematik tenglik emas.
 - Asosiy amallar: `+ - * /`, butun bo'lish `//` va qoldiq `%`.
 - `% 2` juft-toqni, `% 10` oxirgi raqamni topishga yordam beradi.
+- `input()` matn qaytaradi: songa `int()` yoki `float()` bilan aylantiring.
 
 <!-- exercises -->
 1. `a = 20` va `b = 6` uchun yig'indi, ayirma, ko'paytma, bo'linma, butun bo'linma va qoldiqni ekranga chiqaring.

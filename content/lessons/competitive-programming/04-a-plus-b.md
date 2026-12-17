@@ -14,7 +14,7 @@
   "difficulty": "beginner",
   "minutes": 20,
   "order": 3,
-  "lastReviewedAt": "2026-12-12",
+  "lastReviewedAt": "2026-12-17",
   "resources": [
     { "title": "Timus Online Judge — 1000. A+B Problem", "url": "https://acm.timus.ru/problem.aspx?space=1&num=1000" },
     { "title": "AtCoder — Practice contest (Welcome to AtCoder)", "url": "https://atcoder.jp/contests/practice/tasks/practice_1" }
@@ -73,6 +73,17 @@ print(a + b)
 ```
 
 Hammasi shu! Birinchi olimpiada masalangiz yechildi.
+
+### Nega `int(input())` emas?
+
+Ikkala son **bitta qatorda** berilgan, shuning uchun `int(input())` ishlamaydi: `input()` butun qatorni, ya'ni `"3 4"` degan matnni o'qiydi va uni bitta songa aylantirib bo'lmaydi. Shuning uchun qatorni bo'laklaymiz:
+
+1. `input()` → `"3 4"` (bitta matn);
+2. `.split()` → `["3", "4"]` (ikki matn, hali son emas);
+3. `map(int, ...)` → har biriga `int` qo'llanadi: `3` va `4`;
+4. `a, b = ...` → `a = 3`, `b = 4`.
+
+Python'da butun sonlar chegarasiz, shuning uchun cheklov `10⁹` yoki undan katta bo'lsa ham `a + b` to'g'ri hisoblanadi.
 
 ## Tekshiruvchi tizim (Online Judge) qanday ishlaydi?
 

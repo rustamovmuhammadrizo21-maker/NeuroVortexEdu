@@ -14,7 +14,8 @@
   "difficulty": "beginner",
   "minutes": 20,
   "order": 2,
-  "lastReviewedAt": "2026-12-12",
+  "lastReviewedAt": "2026-12-17",
+  "video": "https://www.youtube.com/watch?v=KhqWLa-m-hY",
   "resources": [
     { "title": "OnlineGDB — onlayn muharrir (pastdagi oynaga kirish ma'lumotini yozish mumkin)", "url": "https://www.onlinegdb.com/" }
   ],
@@ -120,6 +121,24 @@ print(b)             # har biri alohida qatorda
 
 Agar sonlar orasiga bo'sh joy kerak bo'lmasa, `sep` parametridan foydalanish mumkin: `print(3, 4, sep="")` → `34`. Lekin olimpiada masalalarida odatda sonlar bo'sh joy bilan chiqariladi.
 
+## Ikki to'liq misol
+
+> Bitta qatorda ikki son berilgan. Ularning ko'paytmasini chiqaring.
+
+```python
+a, b = map(int, input().split())   # kirish: 6 7
+print(a * b)                       # 42
+```
+
+> Bitta son `n` berilgan. Bitta qatorda `n`, uning ikki baravari va kvadratini chiqaring.
+
+```python
+n = int(input())          # kirish: 5
+print(n, 2 * n, n * n)    # 5 10 25
+```
+
+Har bir masala uch qadam: **o'qi → hisobla → chiqar**.
+
 ## OnlineGDB'da qanday sinash kerak?
 
 Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'lumotini yozib, Enter bosing.
@@ -127,7 +146,7 @@ Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'
 ## Keng tarqalgan xatolar
 
 1. **Python'da `int()` ni unutish** — sonlar matn bo'lib qoladi.
-2. **Bir qatordagi sonlarni alohida `input()` bilan o'qish.** `a = int(input())` butun qatorni (`"3 4"`) o'qiydi va xato beradi. `split()` dan foydalaning.
+2. **Bir qatordagi sonlarni alohida `input()` bilan o'qish.** `a = int(input())` butun qatorni (`"3 4"`) o'qiydi va `ValueError` xatosini beradi, chunki `int()` bo'sh joyli matnni songa aylantira olmaydi. `split()` dan foydalaning.
 3. **Kirish formatiga qaramaslik:** sonlar alohida qatorlarda bo'lsa `split()` kerak emas, bitta qatorda bo'lsa — kerak.
 4. **Ortiqcha matn chiqarish.** Olimpiadada `print("Javob:", s)` deb yozmang, faqat `print(s)`. Tekshiruvchi tizim ortiqcha so'zni xato deb hisoblaydi. Bu haqda keyingi darsda batafsil gaplashamiz.
 
@@ -139,6 +158,6 @@ Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'
 
 <!-- exercises -->
 1. Foydalanuvchining ismini o'qib, `Salom, <ism>!` deb chiqaring.
-2. Bitta qatorda ikki son berilgan. Ularning ko'paytmasini chiqaring. Kirish: `6 7` → Chiqish: `42`.
+2. Bitta qatorda ikki son berilgan. Bitta qatorda avval ularning yig'indisini, keyin ayirmasini chiqaring. Kirish: `9 4` → Chiqish: `13 5`.
 3. Bitta qatorda uchta son berilgan. Ularning yig'indisini chiqaring. Kirish: `1 2 3` → Chiqish: `6`.
-4. Bitta son `n` berilgan. Bitta qatorda bo'sh joy bilan `n`, uning ikki baravari va kvadratini chiqaring. Kirish: `5` → Chiqish: `5 10 25`.
+4. Bitta son `n` berilgan. Bitta qatorda bo'sh joy bilan `n`, `n + 1` va `n` ning kubini chiqaring. Kirish: `3` → Chiqish: `3 4 27`.
