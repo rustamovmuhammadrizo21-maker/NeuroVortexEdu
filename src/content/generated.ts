@@ -5211,6 +5211,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=Fw6dJDaKpjo",
   "resources": [
    {
     "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat tarmog'i",
@@ -5319,6 +5320,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 2,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=tXy3vwKqrz4",
   "resources": [
    {
     "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat tarmog'i",
@@ -5424,6 +5426,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=wUBzQ-vnpr4",
   "resources": [
    {
     "title": "IELTS rasmiy sayti",
@@ -5641,6 +5644,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 2,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=RqTPwrM4j90",
   "resources": [
    {
     "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat",
@@ -5750,6 +5754,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 3,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=FcORMa_mUJA",
   "resources": [
    {
     "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat",

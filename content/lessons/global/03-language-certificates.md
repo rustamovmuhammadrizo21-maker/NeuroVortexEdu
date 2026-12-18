@@ -15,6 +15,7 @@
   "minutes": 15,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=wUBzQ-vnpr4",
   "resources": [
     { "title": "IELTS rasmiy sayti", "url": "https://ielts.org/" },
     { "title": "TOEFL (ETS) rasmiy sayti", "url": "https://www.ets.org/toefl.html" },

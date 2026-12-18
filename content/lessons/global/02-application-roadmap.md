@@ -15,6 +15,7 @@
   "minutes": 20,
   "order": 2,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=tXy3vwKqrz4",
   "resources": [
     { "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat tarmog'i", "url": "https://educationusa.state.gov/" },
     { "title": "Study UK (British Council)", "url": "https://study-uk.britishcouncil.org/" },

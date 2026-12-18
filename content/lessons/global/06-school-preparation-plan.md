@@ -15,6 +15,7 @@
   "minutes": 15,
   "order": 3,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=FcORMa_mUJA",
   "resources": [
     { "title": "EducationUSA — AQShda o'qish bo'yicha rasmiy maslahat", "url": "https://educationusa.state.gov/" },
     { "title": "British Council LearnEnglish — ingliz tili uchun bepul materiallar", "url": "https://learnenglish.britishcouncil.org/" }
