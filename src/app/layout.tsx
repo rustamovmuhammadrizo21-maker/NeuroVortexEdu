@@ -6,11 +6,35 @@ import { SITE_URL } from "@/lib/site";
 const DESCRIPTION =
   "Dasturlash (Python), ingliz tili, kompyuter fanlari va xorijda o'qish — o'zbek tilida, noldan va bepul. Sodda darslar, misollar va testlar.";
 
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "NeuroVortex Edu",
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon-512.png`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "NeuroVortex Edu",
+    alternateName: "NeuroVortexEdu",
+    url: SITE_URL,
+  },
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "NeuroVortex Edu — o'zbek tilidagi bepul ta'lim platformasi", template: "%s · NeuroVortex Edu" },
   description: DESCRIPTION,
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-icon.png",
+  },
   openGraph: { type: "website", siteName: "NeuroVortex Edu", locale: "uz_UZ", description: DESCRIPTION },
   twitter: { card: "summary_large_image" },
 };
@@ -26,6 +50,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uz" suppressHydrationWarning>
       <body className="min-h-screen">
+        <script
+          type="application/ld+json"
+          // Google uchun: sayt nomi va logotipi (qidiruv natijalarida ko'rsatiladi)
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>
