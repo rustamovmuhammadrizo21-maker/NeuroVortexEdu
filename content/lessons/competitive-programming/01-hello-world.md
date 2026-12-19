@@ -15,6 +15,7 @@
   "minutes": 15,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=2zTa270x4b8",
   "resources": [
     { "title": "OnlineGDB — brauzerda Python kodini ishga tushirish", "url": "https://www.onlinegdb.com/" },
     { "title": "Python rasmiy qo'llanmasi", "url": "https://docs.python.org/3/tutorial/" }

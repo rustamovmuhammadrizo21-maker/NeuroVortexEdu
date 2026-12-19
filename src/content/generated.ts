@@ -2959,6 +2959,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 15,
   "order": 1,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=2zTa270x4b8",
   "resources": [
    {
     "title": "OnlineGDB — brauzerda Python kodini ishga tushirish",
