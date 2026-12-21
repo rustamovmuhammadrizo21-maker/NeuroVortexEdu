@@ -88,7 +88,7 @@ export function LessonCatalog({ academies }: { academies: CatalogAcademy[] }) {
                       <Link href={`/lessons/${l.id}`} className="group flex items-center gap-4 px-4 py-3.5 transition hover:bg-emerald/5 sm:px-5">
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                            isDone ? "bg-emerald text-[var(--on-accent)]" : "bg-black/5 text-muted dark:bg-white/8"
+                            isDone ? "bg-emerald text-[var(--on-accent)]" : "bg-black/5 text-black/70 dark:bg-white/8 dark:text-white/70"
                           }`}
                         >
                           {isDone ? <CheckCircle2 className="h-4 w-4" aria-label="tugatilgan" /> : n}

@@ -4,7 +4,7 @@ import { BookOpen, Megaphone, Sparkles } from "lucide-react";
 /** Sarlavha ustidagi ingichka ma'lumot qatori */
 export function TopBar() {
   return (
-    <div className="hidden bg-black text-white/75 sm:block">
+    <aside aria-label="Qo'shimcha havolalar" className="hidden bg-black text-white/75 sm:block">
       <div className="container-page flex h-10 items-center justify-between text-[13px]">
         <span className="inline-flex items-center gap-2">
           <Sparkles className="h-3.5 w-3.5 text-[#34d399]" />
@@ -22,6 +22,6 @@ export function TopBar() {
           </Link>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -6,7 +6,7 @@ export { LogoMark };
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="NeuroVortex Edu bosh sahifa">
+    <Link href="/" className="flex items-center gap-2.5" aria-label={compact ? "NeuroVortex EDU, bosh sahifa" : undefined}>
       <LogoMark />
       {!compact && (
         <span className="font-display text-[19px] leading-none font-bold tracking-tight">
