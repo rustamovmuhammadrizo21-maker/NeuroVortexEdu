@@ -25,7 +25,7 @@ export default function AcademiesPage() {
     <>
       <PageHeader
         eyebrow="Akademiyalar"
-        title="To'rtta akademiya — bitta maqsad"
+        title="To'rtta yo'nalish, bitta maqsad"
         text="O'zingizga kerakli yo'nalishni tanlang. Barcha kurslar bepul."
       />
       <div className="container-page py-12">

@@ -2,8 +2,8 @@
 export const ACADEMIES = [
   {
     id: "english",
-    title: "English Academy",
-    shortTitle: "English",
+    title: "Ingliz tili akademiyasi",
+    shortTitle: "Ingliz tili",
     icon: "Languages",
     color: "#3989E8",
     order: 1,
@@ -13,19 +13,19 @@ export const ACADEMIES = [
   },
   {
     id: "global",
-    title: "Global Academy",
-    shortTitle: "Global",
+    title: "Xorijda o'qish akademiyasi",
+    shortTitle: "Xorijda o'qish",
     icon: "Globe2",
     color: "#26A67A",
     order: 2,
     description: "Xorijda o'qish, universitetlarga hujjat topshirish, grantlar, SAT va Duolingo English Test haqida ishonchli ma'lumot.",
     purpose:
-      "Xalqaro ta'lim tizimlari, universitetlarga qabul, stipendiyalar va standart testlarni tushunishga yordam berish — ayniqsa O'zbekistonlik o'quvchilar uchun.",
+      "Xalqaro ta'lim tizimlari, universitetlarga qabul, stipendiyalar va standart testlarni tushunishga yordam berish, ayniqsa O'zbekistonlik o'quvchilar uchun.",
   },
   {
     id: "competitive-programming",
-    title: "Competitive Programming Academy",
-    shortTitle: "Competitive Programming",
+    title: "Dasturlash akademiyasi",
+    shortTitle: "Dasturlash",
     icon: "Code2",
     color: "#7C5CE0",
     order: 3,
@@ -34,8 +34,8 @@ export const ACADEMIES = [
   },
   {
     id: "computer-science",
-    title: "Computer Science Academy",
-    shortTitle: "Computer Science",
+    title: "Kompyuter fanlari akademiyasi",
+    shortTitle: "Kompyuter fanlari",
     icon: "Cpu",
     color: "#E08A2B",
     order: 4,

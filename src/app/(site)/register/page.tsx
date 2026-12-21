@@ -50,7 +50,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthCard title="Ro'yxatdan o'tish" subtitle="Bepul hisob yarating — barcha kurslar ochiq.">
+    <AuthCard title="Ro'yxatdan o'tish" subtitle="Bepul hisob yarating. Barcha kurslar ochiq.">
       <form onSubmit={submit} className="space-y-4">
         {error && <FormMessage type="error">{error}</FormMessage>}
         <GoogleButton next={null} onError={setError} />

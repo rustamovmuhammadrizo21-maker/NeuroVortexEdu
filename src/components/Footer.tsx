@@ -7,10 +7,10 @@ const COLS = [
   {
     title: "Akademiyalar",
     links: [
-      ["/academies/english", "English Academy"],
-      ["/academies/global", "Global Academy"],
-      ["/academies/competitive-programming", "Competitive Programming"],
-      ["/academies/computer-science", "Computer Science"],
+      ["/academies/english", "Ingliz tili"],
+      ["/academies/global", "Xorijda o'qish"],
+      ["/academies/competitive-programming", "Dasturlash"],
+      ["/academies/computer-science", "Kompyuter fanlari"],
     ],
   },
   {
@@ -35,10 +35,7 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-0 bg-black text-white">
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute -top-10 left-0 block h-10 w-full translate-y-[2px] text-black sm:-top-16 sm:h-16" aria-hidden="true">
-        <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v60Z" fill="currentColor" />
-      </svg>
+    <footer className="relative mt-0 border-t border-white/10 bg-black text-white">
       <div className="container-page relative grid gap-12 pt-16 pb-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-3">
@@ -48,7 +45,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari — o&apos;zbek tilida, noldan va bepul.
+            Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari. O&apos;zbek tilida, noldan va bepul.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-white/70">
             <li>
@@ -75,12 +72,11 @@ export function Footer() {
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
-            <h3 className="text-sm font-extrabold tracking-[0.18em] text-white uppercase">{c.title}</h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h3 className="text-sm font-bold text-white">{c.title}</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="group inline-flex items-center gap-2 text-white/60 transition hover:text-[#34d399]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]/60 transition group-hover:bg-[#34d399]" />
+                  <Link href={href} className="text-white/60 transition hover:text-[#34d399]">
                     {label}
                   </Link>
                 </li>

@@ -76,9 +76,6 @@ export function PageHeader({
         {text && <p className="mt-4 max-w-2xl text-lg text-muted">{text}</p>}
         {children}
       </div>
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="absolute -bottom-px left-0 block h-10 w-full text-white sm:h-14 dark:text-black" aria-hidden="true">
-        <path d="M0 80V40C240 0 480 0 720 20s480 40 720 0v60Z" fill="currentColor" />
-      </svg>
     </section>
   );
 }

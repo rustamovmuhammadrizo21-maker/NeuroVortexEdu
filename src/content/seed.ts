@@ -110,7 +110,7 @@ export function buildSeed() {
         pinned: true,
         order: 0,
         body:
-          "Assalomu alaykum! **NeuroVortex Edu** — bepul ta'lim platformasiga xush kelibsiz.\n\n" +
+          "Assalomu alaykum! **NeuroVortex Edu** bepul ta'lim platformasiga xush kelibsiz.\n\n" +
           "Hozir to'rtta akademiyada birinchi darslar va testlar mavjud. Yangi kurslar, video darslar va materiallar muntazam qo'shib boriladi.\n\n" +
           "- Ro'yxatdan o'ting va kurslarga yoziling\n- Darslarni tugatib, progressingizni kuzating\n- Testlar orqali bilimingizni tekshiring\n\n" +
           "**Learn Without Limits.**",

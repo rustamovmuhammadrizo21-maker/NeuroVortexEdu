@@ -27,7 +27,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "general-english",
     academyId: "english",
-    title: "General English",
+    title: "Umumiy ingliz tili",
     description: "Ingliz tili grammatikasining asosiy qoidalari: talaffuzdan murakkab gap tuzilishigacha.",
     difficulty: "beginner",
     objectives: ["Asosiy zamonlarni to'g'ri qo'llash", "Artikl va determinerlarni to'g'ri ishlatish", "Murakkab gaplar tuzish"],
@@ -40,7 +40,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "vocabulary-development",
     academyId: "english",
-    title: "Vocabulary Development",
+    title: "So'z boyligini oshirish",
     description: "So'z boyligini tizimli kengaytirish: sinonimlar, kollokatsiyalar, phrasal verb va idiomalar.",
     difficulty: "intermediate",
     objectives: ["So'zlarni kontekstda o'rganish", "Kollokatsiya va phrasal verblarni qo'llash", "Akademik so'z boyligini oshirish"],
@@ -52,8 +52,8 @@ export const COURSES: SeedCourse[] = [
   {
     id: "ielts-preparation",
     academyId: "english",
-    title: "IELTS Preparation",
-    description: "IELTS Academic va General Training: imtihon tuzilishi, baholash mezonlari va strategiyalar. Natija kafolatlanmaydi — muntazam mashq hal qiladi.",
+    title: "IELTS'ga tayyorgarlik",
+    description: "IELTS Academic va General Training: imtihon tuzilishi, baholash mezonlari va strategiyalar. Natija kafolatlanmaydi, muntazam mashq hal qiladi.",
     difficulty: "intermediate",
     objectives: ["IELTS tuzilishini tushunish", "Har bir bo'lim qanday baholanishini bilish", "Samarali tayyorgarlik rejasini tuzish"],
     modules: [
@@ -67,7 +67,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "cefr-preparation",
     academyId: "english",
-    title: "CEFR Preparation",
+    title: "CEFR'ga tayyorgarlik",
     description: "A1 dan C2 gacha bo'lgan Umumevropa til darajalari, ularni baholash mezonlari va o'rganish strategiyalari.",
     difficulty: "beginner",
     objectives: ["CEFR darajalarini farqlash", "O'z darajangizni aniqlash", "Keyingi darajaga reja tuzish"],
@@ -79,7 +79,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "academic-english",
     academyId: "english",
-    title: "Academic English",
+    title: "Akademik ingliz tili",
     description: "Universitet uchun ingliz tili: akademik yozuv, tanqidiy o'qish, parafraz va tadqiqot ko'nikmalari.",
     difficulty: "advanced",
     objectives: ["Rasmiy va norasmiy uslubni farqlash", "To'g'ri parafraz qilish", "Akademik matn yozish"],
@@ -90,7 +90,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "sat-preparation",
     academyId: "global",
-    title: "SAT Preparation",
+    title: "SAT'ga tayyorgarlik",
     description: "Digital SAT: tuzilishi, Reading and Writing, Math bo'limlari, ballar tizimi va amaliy savollar.",
     difficulty: "intermediate",
     objectives: ["Digital SAT tuzilishini tushunish", "Adaptiv modullar qanday ishlashini bilish", "Tayyorgarlik rejasini tuzish"],
@@ -113,7 +113,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "studying-abroad",
     academyId: "global",
-    title: "Studying Abroad",
+    title: "Xorijda o'qish",
     description: "Xorijda o'qish: davlat va universitet tanlash, reytinglar, xarajatlar, talablar va muddatlar.",
     difficulty: "beginner",
     objectives: ["Davlat va universitetni asosli tanlash", "Xarajatlarni rejalashtirish", "Talab va muddatlarni kuzatish"],
@@ -126,7 +126,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "international-education-systems",
     academyId: "global",
-    title: "International Education Systems",
+    title: "Xorijiy ta'lim tizimlari",
     description: "11 va 12 yillik ta'lim tizimlari, ekvivalentlik, Foundation yili va O'zbekistonlik abituriyentlar uchun yo'llar.",
     difficulty: "beginner",
     objectives: ["11 va 12 yillik tizimlar farqini tushunish", "Foundation yo'llarini bilish", "Rasmiy talablarni tekshirishni o'rganish"],
@@ -139,7 +139,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "university-applications",
     academyId: "global",
-    title: "University Applications",
+    title: "Universitetga hujjat topshirish",
     description: "Common App, personal statement, esselar, tavsiyanomalar, ekstrakurikulyar faoliyat va ariza jadvali.",
     difficulty: "intermediate",
     objectives: ["Ariza paketini tayyorlash", "Kuchli personal statement yozish", "Muddatlarni boshqarish"],
@@ -152,8 +152,8 @@ export const COURSES: SeedCourse[] = [
   {
     id: "scholarships-financial-aid",
     academyId: "global",
-    title: "Scholarships and Financial Aid",
-    description: "Grant turlari, moliyaviy yordam paketlari va eng muhimi — o'qish to'lovi bilan umumiy xarajat farqi.",
+    title: "Grantlar va moliyaviy yordam",
+    description: "Grant turlari, moliyaviy yordam paketlari va eng muhimi: o'qish to'lovi bilan umumiy xarajat farqi.",
     difficulty: "beginner",
     objectives: ["Grant turlarini farqlash", "Tuition va Cost of Attendance farqini tushunish", "Moliyaviy yordam paketini tahlil qilish"],
     modules: [
@@ -164,7 +164,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "el-yurt-umidi",
     academyId: "global",
-    title: "El-yurt Umidi Scholarship Foundation",
+    title: "El-yurt umidi jamg'armasi",
     description: "El-yurt umidi jamg'armasi: maqsadi, stipendiya tanlovlari va tayyorgarlik. Joriy talablar har doim eyuf.uz da tekshiriladi.",
     difficulty: "beginner",
     objectives: ["Jamg'arma faoliyatini tushunish", "Rasmiy e'lonlarni to'g'ri o'qish", "Tanlovga tayyorgarlik rejasini tuzish"],
@@ -179,7 +179,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "programming-fundamentals",
     academyId: "competitive-programming",
-    title: "Programming Fundamentals",
+    title: "Dasturlash asoslari",
     description: "Dasturlashga noldan kirish: Python'da o'zgaruvchilar, shartlar, sikllar, funksiyalar, massiv va satrlar.",
     difficulty: "beginner",
     objectives: ["Python'da oddiy dastur yozish", "Shart va sikllardan foydalanish", "Funksiyalar bilan ishlash"],
@@ -192,7 +192,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "algorithmic-thinking",
     academyId: "competitive-programming",
-    title: "Algorithmic Thinking",
+    title: "Algoritmik fikrlash",
     description: "Algoritm nima, masalani tahlil qilish, psevdokod, brute force va optimallashtirish.",
     difficulty: "beginner",
     objectives: ["Masalani bosqichlarga ajratish", "Psevdokod yozish", "Brute force yechimni optimallashtirish"],
@@ -201,7 +201,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "complexity-analysis",
     academyId: "competitive-programming",
-    title: "Complexity Analysis",
+    title: "Murakkablik tahlili",
     description: "Vaqt va xotira murakkabligi, Big O notatsiyasi va algoritmlarni solishtirish.",
     difficulty: "beginner",
     objectives: ["Big O ni aniqlash", "Algoritmlarni samaradorlik bo'yicha solishtirish"],
@@ -210,7 +210,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "data-structures",
     academyId: "competitive-programming",
-    title: "Data Structures",
+    title: "Ma'lumotlar tuzilmalari",
     description: "Massivdan grafgacha: har bir tuzilmaning ishlash prinsipi, amallari, murakkabligi, Python misollari.",
     difficulty: "intermediate",
     objectives: ["Mos ma'lumotlar tuzilmasini tanlash", "Asosiy amallar murakkabligini bilish"],
@@ -223,7 +223,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "searching-sorting",
     academyId: "competitive-programming",
-    title: "Searching and Sorting",
+    title: "Qidirish va saralash",
     description: "Chiziqli va ikkilik qidiruv, asosiy saralash algoritmlari va ularning murakkabligi.",
     difficulty: "beginner",
     objectives: ["Binary search ni to'g'ri yozish", "Saralash algoritmlarini solishtirish"],
@@ -232,7 +232,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "problem-solving-techniques",
     academyId: "competitive-programming",
-    title: "Problem-Solving Techniques",
+    title: "Masala yechish usullari",
     description: "Two pointers, sliding window, prefix sum, rekursiya, greedy, divide and conquer va dinamik dasturlash.",
     difficulty: "intermediate",
     objectives: ["Mos texnikani tanish", "Dinamik dasturlash holat va o'tishlarini aniqlash"],
@@ -245,7 +245,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "graph-algorithms",
     academyId: "competitive-programming",
-    title: "Graph Algorithms",
+    title: "Graf algoritmlari",
     description: "Graflar nazariyasi, tasvirlash usullari, BFS, DFS, Dijkstra va minimal qamrovchi daraxt.",
     difficulty: "advanced",
     objectives: ["Grafni xotirada tasvirlash", "BFS/DFS ni qo'llash", "Eng qisqa yo'lni topish"],
@@ -254,7 +254,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "number-theory",
     academyId: "competitive-programming",
-    title: "Number Theory",
+    title: "Sonlar nazariyasi",
     description: "Bo'linish, tub sonlar, Eratosfen elagi, EKUB/EKUK, modulli arifmetika va kombinatorika.",
     difficulty: "intermediate",
     objectives: ["Tub sonlarni samarali topish", "Modulli arifmetikani qo'llash"],
@@ -263,7 +263,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "cp-ecosystem",
     academyId: "competitive-programming",
-    title: "Competitive Programming Ecosystem",
+    title: "Olimpiada dasturlash olami",
     description: "Codeforces, AtCoder, LeetCode, ICPC va IOI: platformalar, musobaqa formatlari, reytinglar va o'rganish yo'l xaritasi.",
     difficulty: "beginner",
     objectives: ["Platformalarni tanlash", "Reyting tizimlarini tushunish", "Shaxsiy yo'l xaritasini tuzish"],
@@ -274,7 +274,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "cs-fundamentals",
     academyId: "computer-science",
-    title: "Computer Science Fundamentals",
+    title: "Kompyuter fanlari asoslari",
     description: "Kompyuter qanday ishlaydi: apparat, dasturiy ta'minot, CPU, RAM, xotira, operatsion tizim va ikkilik sanoq.",
     difficulty: "beginner",
     objectives: ["Kompyuter qismlarini tushunish", "Ikkilik sanoq sistemasida hisoblash"],
@@ -283,7 +283,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "math-for-cs",
     academyId: "computer-science",
-    title: "Mathematics for Computer Science",
+    title: "Kompyuter fanlari uchun matematika",
     description: "Diskret matematika, mantiq, to'plamlar, kombinatorika, ehtimollik, statistika va chiziqli algebra.",
     difficulty: "intermediate",
     objectives: ["Mantiqiy fikrlash", "Kombinatorika va ehtimollik masalalarini yechish"],
@@ -292,7 +292,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "database-systems",
     academyId: "computer-science",
-    title: "Database Systems",
+    title: "Ma'lumotlar bazalari",
     description: "Relyatsion ma'lumotlar bazalari, SQL, kalitlar, bog'lanishlar va normalizatsiya.",
     difficulty: "beginner",
     objectives: ["SQL so'rovlarini yozish", "Jadvallar orasidagi bog'lanishni loyihalash"],
@@ -301,7 +301,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "computer-networks",
     academyId: "computer-science",
-    title: "Computer Networks",
+    title: "Kompyuter tarmoqlari",
     description: "Internet qanday ishlaydi: IP manzillar, DNS, HTTP/HTTPS, TCP/UDP va mijoz-server arxitekturasi.",
     difficulty: "beginner",
     objectives: ["Brauzerda sayt ochilish jarayonini tushuntirish", "Protokollarni farqlash"],
@@ -310,7 +310,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "artificial-intelligence",
     academyId: "computer-science",
-    title: "Artificial Intelligence",
+    title: "Sun'iy intellekt",
     description: "Sun'iy intellekt, mashinali o'qitish turlari, neyron tarmoqlar, NLP va katta til modellari.",
     difficulty: "intermediate",
     objectives: ["SI turlarini farqlash", "Neyron tarmoq g'oyasini tushunish"],
@@ -319,7 +319,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "cybersecurity-fundamentals",
     academyId: "computer-science",
-    title: "Cybersecurity Fundamentals",
+    title: "Kiberxavfsizlik asoslari",
     description: "Himoyaviy va qonuniy kiberxavfsizlik: CIA triadasi, autentifikatsiya, shifrlash, xeshlash va ijtimoiy muhandislik.",
     difficulty: "beginner",
     objectives: ["Asosiy xavfsizlik tamoyillarini tushunish", "Shifrlash va xeshlashni farqlash", "O'zingizni ijtimoiy muhandislikdan himoya qilish"],
@@ -328,7 +328,7 @@ export const COURSES: SeedCourse[] = [
   {
     id: "machine-learning",
     academyId: "computer-science",
-    title: "Machine Learning",
+    title: "Mashinali o'qitish",
     description: "Dataset, belgilar va yorliqlar, o'qitish/validatsiya/test, modellar, overfitting va underfitting.",
     difficulty: "intermediate",
     objectives: ["ML ish jarayonini tushunish", "Overfitting ni aniqlash va oldini olish"],

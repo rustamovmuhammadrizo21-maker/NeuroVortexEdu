@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Code2, ListChecks, PlayCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ACADEMIES } from "@/content/academies";
 import { COURSES } from "@/content/structure";
 import { LESSONS } from "@/content/generated";
-import { HeroSlider } from "@/components/HeroSlider";
+import { HomeHero, type StartLesson } from "@/components/HomeHero";
 import { LessonCatalog, type CatalogAcademy } from "@/components/LessonCatalog";
 import { LessonPreview, type PreviewQuestion } from "@/components/LessonPreview";
-import { Reveal, Wave } from "@/components/Motion";
+import { Reveal } from "@/components/Motion";
 import { Founders } from "@/components/Founders";
 import { ParticlesBackground } from "@/components/ParticlesBackground";
 import { StarLink } from "@/components/Fx";
@@ -15,11 +15,6 @@ const PUBLISHED = LESSONS.filter((l) => (l.status ?? "published") === "published
 /** Faqat ochiq darsi bor kurslar sanaladi (qoralama kurslar o'quvchiga ko'rinmaydi) */
 const LIVE_MODULES = new Set(PUBLISHED.map((l) => l.module));
 const LIVE_COURSES = COURSES.filter((c) => c.modules.some((m) => LIVE_MODULES.has(m.id))).length;
-
-/**
- * Akademiya kartochkasidagi bezak yozuvlar — hozir ochiq turgan darslardagi haqiqiy mavzular
- * (natija yoki ball va'dasiga o'xshash yozuvlar ataylab ishlatilmaydi).
- */
 
 /** Tablar tartibi va qisqa nomlari (o'quvchiga tushunarli) */
 const TAB_ORDER: Record<string, string> = {
@@ -65,21 +60,27 @@ function lessonSample() {
   };
 }
 
-const LESSON_PARTS = [
-  { icon: BookOpenCheck, title: "Sodda tushuntirish", text: "Har bir mavzu hayotiy o'xshatishdan boshlanadi, keyin qoida." },
-  { icon: Code2, title: "Ishlaydigan misollar", text: "Kodni nusxalab, brauzerda darhol ishga tushirish mumkin." },
-  { icon: ListChecks, title: "Mashqlar va test", text: "Dars oxirida mashqlar va 5 savollik test — javob izohi bilan." },
-  { icon: PlayCircle, title: "Video (bor joyida)", text: "Video dars sahifaning o'zida ochiladi, saytdan chiqmaysiz." },
+/** Bosh blok uchun: har bir yo'nalishning birinchi darsi */
+const STARTS: StartLesson[] = CATALOG.flatMap((a) => {
+  const first = a.courses[0]?.lessons[0];
+  return first ? [{ area: a.short, ...first }] : [];
+});
+
+const LESSON_STEPS = [
+  "Mavzu avval kundalik hayotdagi o'xshatish bilan tushuntiriladi, qoida keyin keladi.",
+  "Kod misollarini nusxalab, o'zingiz ishga tushirib ko'rasiz.",
+  "Oxirida 5 ta savollik test bor. Xato qilsangiz, nega xato ekani yozilgan.",
+  "Ba'zi darslarda video ham bor, u shu sahifaning o'zida ochiladi.",
 ];
 
 
 const FAQ = [
-  ["Platforma haqiqatan ham bepulmi?", "Ha. NeuroVortex Edu o'quvchilar uchun to'liq bepul — barcha kurslar, darslar va testlar. Majburiy obuna yoki yashirin to'lov yo'q."],
+  ["Platforma haqiqatan ham bepulmi?", "Ha. NeuroVortex Edu o'quvchilar uchun to'liq bepul: barcha kurslar, darslar va testlar. Majburiy obuna yoki yashirin to'lov yo'q."],
   ["Qanday ro'yxatdan o'taman?", "\"Ro'yxatdan o'tish\" tugmasini bosing va email yoki Google hisobingiz bilan hisob yarating. Email bilan ro'yxatdan o'tsangiz, pochtangizga kelgan havola orqali uni tasdiqlang."],
-  ["Darslar qaysi tilda?", "Asosiy til — o'zbek tili. Texnik atamalar kerak bo'lganda inglizcha qoldirilib, o'zbekcha tushuntiriladi."],
+  ["Darslar qaysi tilda?", "Asosiy til o'zbek tili. Texnik atamalar kerak bo'lganda inglizcha qoldirilib, o'zbekcha tushuntiriladi."],
   ["Hech narsa bilmasam ham boshlay olamanmi?", "Ha. Hozirgi barcha darslar boshlang'ich darajada va noldan tushuntiriladi. Qiyinroq mavzular bosqichma-bosqich qo'shib boriladi."],
   ["Sertifikat beriladimi?", "Hozircha sertifikat berilmaydi. Platforma bilim olishga yo'naltirilgan: progress va test natijalaringiz shaxsiy kabinetingizda saqlanadi."],
-  ["Imtihon va grant talablari qanchalik ishonchli?", "Darslarda aniq ball, muddat yoki talab yozilmaydi — ular har bir universitetda farq qiladi va o'zgarib turadi. Biz rasmiy saytdan qanday tekshirishni o'rgatamiz."],
+  ["Imtihon va grant talablari qanchalik ishonchli?", "Darslarda aniq ball, muddat yoki talab yozilmaydi, chunki ular har bir universitetda farq qiladi va o'zgarib turadi. Biz rasmiy saytdan qanday tekshirishni o'rgatamiz."],
 ];
 
 export default function HomePage() {
@@ -87,17 +88,16 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSlider />
+      <HomeHero starts={STARTS} lessonCount={PUBLISHED.length} />
 
       {/* ============ DARSLAR KATALOGI ============ */}
-      <section id="academies" className="relative bg-light pt-10 pb-24 dark:bg-surface">
-        <Wave className="absolute -top-10 left-0 text-light sm:-top-16 dark:text-surface" />
+      <section id="academies" className="relative scroll-mt-20 bg-light py-20 dark:bg-surface">
         <div className="container-page relative">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Darslar</h2>
               <p className="mt-2 text-muted">
-                {LIVE_COURSES} ta kurs, {PUBLISHED.length} ta dars — tartib bilan, boshlang&apos;ich darajadan.
+                {LIVE_COURSES} ta kurs, {PUBLISHED.length} ta dars. Hammasi boshlang&apos;ich daraja, tartib bilan o&apos;qiladi.
               </p>
             </div>
             <Link href="/knowledge" className="inline-flex items-center gap-1.5 font-bold text-emerald hover:underline">
@@ -117,19 +117,15 @@ export default function HomePage() {
             <Reveal>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Dars qanday tuzilgan?</h2>
               <p className="mt-4 max-w-xl text-muted">
-                O&apos;ngdagi namuna — haqiqiy darsdan olingan kod va test savoli. Javobni tanlab ko&apos;ring.
+                O&apos;ngdagi kod va savol &quot;A + B&quot; darsidan olingan. Javobni tanlab ko&apos;ring.
               </p>
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-                {LESSON_PARTS.map((p) => (
-                  <li key={p.title} className="flex gap-3">
-                    <p.icon className="mt-0.5 h-5 w-5 shrink-0 text-emerald" aria-hidden="true" />
-                    <span>
-                      <span className="block font-bold">{p.title}</span>
-                      <span className="mt-1 block text-sm text-muted">{p.text}</span>
-                    </span>
+              <ol className="mt-8 max-w-xl list-decimal space-y-3 pl-5 marker:font-bold marker:text-emerald">
+                {LESSON_STEPS.map((t) => (
+                  <li key={t} className="pl-1">
+                    {t}
                   </li>
                 ))}
-              </ul>
+              </ol>
             </Reveal>
             <Reveal delay={120}>
               <LessonPreview {...sample} />
@@ -147,7 +143,7 @@ export default function HomePage() {
               <div className="relative">
                 <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Biz kimmiz</h2>
                 <p className="mt-4 text-lg text-white/80">
-                  Biz — ikki o&apos;quvchi. Sifatli ta&apos;lim moddiy imkoniyatga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz va
+                  Biz ikki o&apos;quvchimiz. Sifatli ta&apos;lim moddiy imkoniyatga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz va
                   o&apos;zimiz o&apos;rganayotgan narsalarni o&apos;zbek tilida, sodda qilib yozib boryapmiz.
                 </p>
                 <p className="mt-3 text-white/60">Platforma bepul, reklamasiz va ochiq.</p>

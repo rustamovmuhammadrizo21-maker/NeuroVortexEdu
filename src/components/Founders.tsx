@@ -43,7 +43,7 @@ export function Founders({ compact = false, headless = false }: { compact?: bool
                     href={f.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${f.name} — portfolio (yangi oynada ochiladi)`}
+                    aria-label={`${f.name}: portfolio (yangi oynada ochiladi)`}
                     className="relative mt-5 inline-flex items-center gap-1.5 rounded-full border border-emerald/30 bg-emerald/10 px-4 py-2 text-sm font-semibold text-emerald transition hover:bg-emerald hover:text-white"
                   >
                     <Globe className="h-4 w-4" /> Portfolio <ArrowUpRight className="h-4 w-4" />

@@ -19,7 +19,7 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="Biz haqimizda" title="Bilim hamma uchun ochiq bo'lishi kerak" text="NeuroVortex Edu — o'zbek tilidagi bepul ta'lim platformasi. Darslarni noldan, sodda tilda va tekshiriladigan manbalar asosida tayyorlaymiz." />
+      <PageHeader eyebrow="Biz haqimizda" title="Bilim hamma uchun ochiq bo'lishi kerak" text="NeuroVortex Edu o'zbek tilidagi bepul ta'lim platformasi. Darslarni noldan, sodda tilda va tekshiriladigan manbalar asosida tayyorlaymiz." />
       <div className="container-page grid gap-8 py-14 lg:grid-cols-2">
         <section className="card p-8">
           <h2 className="text-2xl font-bold">Missiya</h2>
@@ -57,7 +57,7 @@ export default function AboutPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             Shaffoflik uchun: platforma Firebase va Vercel xizmatlarining bepul tariflarida ishlaydi. Foydalanuvchilar soni
-            juda ko&apos;payganda bu xizmatlar uchun to&apos;lov talab qilinishi mumkin — bu xarajat o&apos;quvchilarga
+            juda ko&apos;payganda bu xizmatlar uchun to&apos;lov talab qilinishi mumkin. Bu xarajat o&apos;quvchilarga
             yuklanmaydi.
           </p>
           <Link href="/academies" className="btn-primary mt-6">

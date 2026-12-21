@@ -51,7 +51,7 @@ export default function ContactPage() {
             ))}
           </ul>
           <p className="mt-4 text-sm text-muted">
-            Darsda xato topsangiz, dars nomi va xatoni yozib yuboring — kontentni tekshirib, tuzatamiz.
+            Darsda xato topsangiz, dars nomi va xatoni yozib yuboring, tekshirib tuzatamiz.
           </p>
         </section>
         <section id="privacy" className="card scroll-mt-24 p-8">
@@ -59,7 +59,7 @@ export default function ContactPage() {
           <h2 className="mt-3 text-xl font-bold">Maxfiylik va yosh o&apos;quvchilar</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted">
             <li>Biz faqat ism, email va o&apos;quv progressingizni saqlaymiz. Telefon, manzil yoki tug&apos;ilgan sana so&apos;ralmaydi.</li>
-            <li>Profilingiz ommaga ko&apos;rinmaydi — uni faqat siz va platforma administratorlari ko&apos;radi.</li>
+            <li>Profilingiz ommaga ko&apos;rinmaydi. Uni faqat siz va platforma administratorlari ko&apos;radi.</li>
             <li>Videolar youtube-nocookie.com orqali ko&apos;rsatiladi, bu kuzatuv cookie-larini kamaytiradi.</li>
             <li>Reklama yo&apos;q va ma&apos;lumotlaringiz uchinchi tomonlarga sotilmaydi.</li>
             <li>13 yoshdan kichik o&apos;quvchilar ota-ona yoki vasiy ruxsati bilan ro&apos;yxatdan o&apos;tishi kerak.</li>

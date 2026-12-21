@@ -20,7 +20,7 @@ export default function VideosPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Video darslar" title="Video darslar" text="Video, matn va testlar bir joyda — to'g'ridan-to'g'ri platformada tomosha qiling." />
+      <PageHeader eyebrow="Video darslar" title="Video darslar" text="Video, matn va testlar bir joyda. Videoni saytning o'zida ko'rasiz." />
       <div className="container-page py-10">
         {loading && <Loading />}
         {error && <ErrorBox message={error} onRetry={reload} />}

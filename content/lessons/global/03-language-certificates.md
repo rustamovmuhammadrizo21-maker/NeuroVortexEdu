@@ -2,7 +2,7 @@
 {
   "id": "gl-language-certificates",
   "module": "sa-requirements",
-  "title": "Til sertifikatlari: IELTS, TOEFL, Duolingo — ular nima va nega kerak?",
+  "title": "Til sertifikatlari: IELTS, TOEFL va Duolingo nima, ular nega kerak?",
   "summary": "Xorijiy universitetlar ko'pincha ingliz tilini bilishingizni rasmiy sertifikat bilan isbotlashni so'raydi. Eng mashhur testlar bilan umumiy tanishasiz, ular nimani tekshirishini bilib olasiz va qaysi biri kerakligini qanday aniqlashni o'rganasiz.",
   "objectives": [
     "Til sertifikati nima uchun kerakligini tushunish",

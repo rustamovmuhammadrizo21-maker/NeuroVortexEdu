@@ -2942,7 +2942,7 @@ export const LESSONS: RawLesson[] = [
  {
   "id": "cp-what-is-programming",
   "module": "pf-intro",
-  "title": "Dasturlash nima? Birinchi dasturimiz — \"Hello, World!\"",
+  "title": "Dasturlash nima? Birinchi dasturimiz: \"Hello, World!\"",
   "summary": "Hech qachon kod yozmagan bo'lsangiz ham, shu yerdan boshlang. Dastur nima ekanini, kompyuter buyruqlarni qanday bajarishini tushunasiz va Python tilida birinchi dasturingizni ishga tushirasiz.",
   "objectives": [
    "Dastur va dasturlash tili nima ekanini oddiy so'zlar bilan tushuntirish",
@@ -5408,7 +5408,7 @@ export const LESSONS: RawLesson[] = [
  {
   "id": "gl-language-certificates",
   "module": "sa-requirements",
-  "title": "Til sertifikatlari: IELTS, TOEFL, Duolingo — ular nima va nega kerak?",
+  "title": "Til sertifikatlari: IELTS, TOEFL va Duolingo nima, ular nega kerak?",
   "summary": "Xorijiy universitetlar ko'pincha ingliz tilini bilishingizni rasmiy sertifikat bilan isbotlashni so'raydi. Eng mashhur testlar bilan umumiy tanishasiz, ular nimani tekshirishini bilib olasiz va qaysi biri kerakligini qanday aniqlashni o'rganasiz.",
   "objectives": [
    "Til sertifikati nima uchun kerakligini tushunish",

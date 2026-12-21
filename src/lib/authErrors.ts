@@ -5,7 +5,7 @@ const MAP: Record<string, string> = {
   "auth/wrong-password": "Email yoki parol noto'g'ri.",
   "auth/invalid-credential": "Email yoki parol noto'g'ri.",
   "auth/email-already-in-use": "Bu email bilan hisob allaqachon mavjud.",
-  "auth/weak-password": "Parol juda oddiy — kamida 8 belgi kiriting.",
+  "auth/weak-password": "Parol juda oddiy. Kamida 8 belgi kiriting.",
   "auth/too-many-requests": "Juda ko'p urinish. Birozdan keyin qayta urining.",
   "auth/network-request-failed": "Internet aloqasi bilan muammo.",
   "auth/missing-password": "Parolni kiriting.",

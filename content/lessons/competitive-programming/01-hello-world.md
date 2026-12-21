@@ -2,7 +2,7 @@
 {
   "id": "cp-what-is-programming",
   "module": "pf-intro",
-  "title": "Dasturlash nima? Birinchi dasturimiz — \"Hello, World!\"",
+  "title": "Dasturlash nima? Birinchi dasturimiz: \"Hello, World!\"",
   "summary": "Hech qachon kod yozmagan bo'lsangiz ham, shu yerdan boshlang. Dastur nima ekanini, kompyuter buyruqlarni qanday bajarishini tushunasiz va Python tilida birinchi dasturingizni ishga tushirasiz.",
   "objectives": [
     "Dastur va dasturlash tili nima ekanini oddiy so'zlar bilan tushuntirish",

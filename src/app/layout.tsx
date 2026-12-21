@@ -4,7 +4,7 @@ import { Providers } from "./providers";
 
 import { SITE_URL } from "@/lib/site";
 const DESCRIPTION =
-  "Dasturlash (Python), ingliz tili, kompyuter fanlari va xorijda o'qish — o'zbek tilida, noldan va bepul. Sodda darslar, misollar va testlar.";
+  "Dasturlash (Python), ingliz tili, kompyuter fanlari va xorijda o'qish. O'zbek tilida, noldan va bepul. Sodda darslar, misollar va testlar.";
 
 const JSON_LD = [
   {
@@ -25,7 +25,7 @@ const JSON_LD = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "NeuroVortex Edu — o'zbek tilidagi bepul ta'lim platformasi", template: "%s · NeuroVortex Edu" },
+  title: { default: "NeuroVortex Edu · O'zbek tilidagi bepul ta'lim platformasi", template: "%s · NeuroVortex Edu" },
   description: DESCRIPTION,
   icons: {
     icon: [

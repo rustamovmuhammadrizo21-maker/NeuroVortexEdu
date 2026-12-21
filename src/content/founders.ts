@@ -8,14 +8,14 @@ export type Founder = { name: string; role: string; initials: string; photo?: st
 export const FOUNDERS: Founder[] = [
   {
     name: "Muhammadrizo Rustamov",
-    role: "Asoschi · Co-founder",
+    role: "Asoschi",
     initials: "MR",
     photo: "/founders/muhammadrizo-rustamov.jpg",
     url: "https://mukhammadrizos-portfolio.web.app",
   },
   {
     name: "Abdulloh Narmaxamadov",
-    role: "Asoschi · Co-founder",
+    role: "Asoschi",
     initials: "AN",
     photo: "/founders/abdulloh-narmaxamadov.jpg",
     url: "https://abdullohnarmakhamadov.github.io/my-portfolio/",
