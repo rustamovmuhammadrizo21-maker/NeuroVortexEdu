@@ -3554,6 +3554,7 @@ export const LESSONS: RawLesson[] = [
   "minutes": 20,
   "order": 6,
   "lastReviewedAt": "2026-12-12",
+  "video": "https://www.youtube.com/watch?v=60Ea8H-_hDI",
   "resources": [
    {
     "title": "Codeforces 4A — Watermelon (endi and bilan yechib ko'ring)",
