@@ -27,7 +27,7 @@ export default function CoursePage({ params }: { params: Promise<{ id: string }>
       api.quizzesForCourse(id),
     ]);
     return { course, academy, modules, lessons, quizzes };
-  }, [id]);
+  }, [id, user?.uid]);
 
   const mine = useAsync(async () => {
     if (!user || !firebaseConfigured) return { enrolled: false, done: new Set<string>() };

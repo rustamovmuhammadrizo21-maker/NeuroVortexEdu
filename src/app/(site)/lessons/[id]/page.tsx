@@ -14,6 +14,7 @@ import { Breadcrumbs, DifficultyBadge } from "@/components/ContentBits";
 import { ErrorBox, Loading, NotConfigured } from "@/components/ui/States";
 import type { LinkItem } from "@/lib/types";
 import { ParticlesBackground } from "@/components/ParticlesBackground";
+import { LoginRequired } from "@/components/LoginRequired";
 
 function LinkList({ items }: { items: LinkItem[] }) {
   return (
@@ -31,6 +32,51 @@ function LinkList({ items }: { items: LinkItem[] }) {
 
 export default function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const { user, loading } = useAuth();
+  if (!firebaseConfigured) return <NotConfigured />;
+  if (loading) return <Loading />;
+  return user ? <LessonContent id={id} /> : <LessonGate id={id} />;
+}
+
+/** Mehmon uchun: sarlavha, tavsif va maqsadlar ko'rinadi, dars matni esa yopiq */
+function LessonGate({ id }: { id: string }) {
+  const { data, error, loading, reload } = useAsync(() => api.lessonPreview(id), [id]);
+  if (loading) return <Loading />;
+  if (error) return <div className="container-page py-10"><ErrorBox message={error} onRetry={reload} /></div>;
+  if (!data) notFound();
+  return (
+    <article>
+      <header className="nv-hero-bg relative overflow-hidden bg-light dark:bg-surface">
+        <ParticlesBackground />
+        <div className="container-page relative pt-10 pb-16">
+          <h1 className="max-w-4xl text-3xl font-extrabold tracking-tight sm:text-5xl">{data.title}</h1>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted">
+            <DifficultyBadge d={data.difficulty} />
+            <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> {data.estimatedMinutes} daqiqa</span>
+          </div>
+        </div>
+      </header>
+      <div className="container-page max-w-3xl space-y-6 py-10">
+        {data.summary && (
+          <section className="card p-6">
+            <h2 className="text-sm font-bold text-electric">Bu darsda</h2>
+            <p className="mt-2 text-[15.5px] leading-7">{data.summary}</p>
+            {data.objectives?.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {data.objectives.map((o, i) => (
+                  <li key={i} className="flex gap-2 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /> {o}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        <LoginRequired next={`/lessons/${id}`} title="Darsni o'qish uchun ro'yxatdan o'ting" />
+      </div>
+    </article>
+  );
+}
+
+function LessonContent({ id }: { id: string }) {
   const { user } = useAuth();
   const [saving, setSaving] = useState(false);
 
@@ -65,7 +111,6 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
     return { prev: i > 0 ? ordered[i - 1] : null, next: i >= 0 && i < ordered.length - 1 ? ordered[i + 1] : null, related };
   }, [data, id]);
 
-  if (!firebaseConfigured) return <NotConfigured />;
   if (loading) return <Loading />;
   if (error) return <div className="container-page py-10"><ErrorBox message={error} onRetry={reload} /></div>;
   if (!data?.lesson) notFound();

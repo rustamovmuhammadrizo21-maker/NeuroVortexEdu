@@ -7,9 +7,24 @@ import { firebaseConfigured } from "@/lib/firebase/client";
 import { QuizPlayer } from "@/components/QuizPlayer";
 import { Breadcrumbs } from "@/components/ContentBits";
 import { ErrorBox, Loading, NotConfigured, PageHeader } from "@/components/ui/States";
+import { useAuth } from "@/components/AuthProvider";
+import { LoginRequired } from "@/components/LoginRequired";
 
 export default function QuizPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const { user, loading } = useAuth();
+  if (!firebaseConfigured) return <NotConfigured />;
+  if (loading) return <Loading />;
+  if (!user)
+    return (
+      <div className="container-page max-w-2xl py-16">
+        <LoginRequired next={`/quizzes/${id}`} title="Testni ishlash uchun ro'yxatdan o'ting" />
+      </div>
+    );
+  return <QuizContent id={id} />;
+}
+
+function QuizContent({ id }: { id: string }) {
   const { data, error, loading, reload } = useAsync(async () => {
     if (!firebaseConfigured) return null;
     const quiz = await api.quiz(id);
@@ -17,7 +32,6 @@ export default function QuizPage({ params }: { params: Promise<{ id: string }> }
     return { quiz, course };
   }, [id]);
 
-  if (!firebaseConfigured) return <NotConfigured />;
   if (loading) return <Loading />;
   if (error) return <div className="container-page py-10"><ErrorBox message={error} onRetry={reload} /></div>;
   if (!data?.quiz) notFound();

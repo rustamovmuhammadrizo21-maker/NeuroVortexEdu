@@ -65,7 +65,7 @@ function LoginForm() {
         </button>
         <p className="text-center text-sm text-muted">
           Hisobingiz yo&apos;qmi?{" "}
-          <Link href="/register" className="font-semibold text-electric">
+          <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="font-semibold text-electric">
             Ro&apos;yxatdan o&apos;ting
           </Link>
         </p>

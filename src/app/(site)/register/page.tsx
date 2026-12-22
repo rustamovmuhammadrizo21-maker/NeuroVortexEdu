@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from "firebase/auth";
 import { auth } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
@@ -12,7 +12,16 @@ import { authErrorMessage } from "@/lib/authErrors";
 import { NotConfigured } from "@/components/ui/States";
 
 export default function RegisterPage() {
+  return (
+    <Suspense>
+      <RegisterForm />
+    </Suspense>
+  );
+}
+
+function RegisterForm() {
   const router = useRouter();
+  const next = useSearchParams().get("next");
   const { bootstrap, configured } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -53,7 +62,7 @@ export default function RegisterPage() {
     <AuthCard title="Ro'yxatdan o'tish" subtitle="Bepul hisob yarating. Barcha kurslar ochiq.">
       <form onSubmit={submit} className="space-y-4">
         {error && <FormMessage type="error">{error}</FormMessage>}
-        <GoogleButton next={null} onError={setError} />
+        <GoogleButton next={next} onError={setError} />
         <div>
           <label className="label" htmlFor="name">Ism</label>
           <input id="name" className="input" autoComplete="name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
@@ -86,7 +95,7 @@ export default function RegisterPage() {
         </button>
         <p className="text-center text-sm text-muted">
           Hisobingiz bormi?{" "}
-          <Link href="/login" className="font-semibold text-electric">
+          <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-semibold text-electric">
             Kirish
           </Link>
         </p>

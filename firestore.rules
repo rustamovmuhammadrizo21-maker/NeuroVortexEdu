@@ -24,10 +24,11 @@ service cloud.firestore {
     match /modules/{id}       { allow read: if published() || isAdmin(); allow write: if false; }
     match /resources/{id}     { allow read: if published() || isAdmin(); allow write: if false; }
     match /announcements/{id} { allow read: if published() || isAdmin(); allow write: if false; }
-    match /quizzes/{id}       { allow read: if published() || isAdmin(); allow write: if false; }
+    // Darslar va testlar faqat tizimga kirganlarga ochiq (mehmonlar uchun ro'yxat /api/lesson-index orqali)
+    match /quizzes/{id}       { allow read: if (signedIn() && published()) || isAdmin(); allow write: if false; }
 
     match /lessons/{id} {
-      allow read: if published()
+      allow read: if (signedIn() && published())
         || isAdmin()
         || (isContributor() && resource.data.authorId == request.auth.uid);
       allow write: if false;

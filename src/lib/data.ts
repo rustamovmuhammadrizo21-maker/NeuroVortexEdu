@@ -12,7 +12,7 @@ import {
   type QueryConstraint,
 } from "firebase/firestore";
 import { useCallback, useEffect, useState } from "react";
-import { db } from "@/lib/firebase/client";
+import { auth, db } from "@/lib/firebase/client";
 import type {
   Academy,
   Announcement,
@@ -46,6 +46,18 @@ export async function listPublished<T extends WithId & { order?: number }>(
   return (await list<T>(col, ...c)).sort(byOrder);
 }
 
+/** Darslar ro'yxati: tizimga kirgan bo'lsa to'liq, mehmon uchun matnsiz qisqa ro'yxat */
+async function lessonList(filters: Record<string, string> = {}): Promise<Lesson[]> {
+  if (auth().currentUser) return listPublished<Lesson>("lessons", filters);
+  return lessonIndex(filters);
+}
+
+async function lessonIndex(filters: Record<string, string>): Promise<Lesson[]> {
+  const res = await fetch(`/api/lesson-index?${new URLSearchParams(filters)}`);
+  if (!res.ok) throw new Error("Darslar ro'yxatini yuklab bo'lmadi");
+  return ((await res.json()) as { lessons: Lesson[] }).lessons;
+}
+
 /** Admin uchun: barcha holatlardagi kontent */
 export async function listAll<T extends WithId & { order?: number }>(
   col: string,
@@ -73,12 +85,16 @@ export const api = {
   course: (id: string) => getById<Course>("courses", id),
   modules: (courseId: string) => listPublished<Module>("modules", { courseId }),
   module: (id: string) => getById<Module>("modules", id),
-  lessonsByCourse: (courseId: string) => listPublished<Lesson>("lessons", { courseId }),
-  lessonsByModule: (moduleId: string) => listPublished<Lesson>("lessons", { moduleId }),
-  allLessons: () => listPublished<Lesson>("lessons"),
+  lessonsByCourse: (courseId: string) => lessonList({ courseId }),
+  lessonsByModule: (moduleId: string) => lessonList({ moduleId }),
+  allLessons: () => lessonList(),
+  /** Mehmon ham ko'ra oladigan qisqa ma'lumot (sarlavha, tavsif), dars matnisiz */
+  lessonPreview: async (id: string) => (await lessonIndex({ id }))[0] ?? null,
   lesson: (id: string) => getById<Lesson>("lessons", id),
   quizzesForLesson: (lessonId: string) => listPublished<Quiz & { order?: number }>("quizzes", { lessonId }),
-  quizzesForCourse: (courseId: string) => listPublished<Quiz & { order?: number }>("quizzes", { courseId }),
+  /** Testlar faqat tizimga kirganlarga ochiq */
+  quizzesForCourse: async (courseId: string) =>
+    auth().currentUser ? listPublished<Quiz & { order?: number }>("quizzes", { courseId }) : [],
   quiz: (id: string) => getById<Quiz>("quizzes", id),
   resources: () => listPublished<Resource>("resources"),
   announcements: async () =>
