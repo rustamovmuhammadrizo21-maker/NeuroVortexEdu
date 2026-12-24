@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Akademiyalar",
+  title: { default: "Akademiyalar", template: "%s · NeuroVortex Edu" },
   description: "Ingliz tili, xorijda o'qish, dasturlash va kompyuter fanlari akademiyalari. Boshlang'ich darajadan, o'zbek tilida.",
 };
 

@@ -56,7 +56,7 @@ function Profile() {
       <div className="card mt-6 p-6">
         <dl className="grid grid-cols-[120px_1fr] gap-y-2 text-sm">
           <dt className="text-muted">Email</dt>
-          <dd className="font-medium">{user?.email} {user?.emailVerified ? "✓" : "(tasdiqlanmagan)"}</dd>
+          <dd className="font-medium">{user?.email} {user?.emailVerified ? "(tasdiqlangan)" : "(tasdiqlanmagan)"}</dd>
           <dt className="text-muted">Rol</dt>
           <dd className="font-medium">{role ? ROLE_LABEL[role] : "—"}{profile?.isFounder ? " · Asoschi" : ""}</dd>
           {profile?.createdAt && (

@@ -13,9 +13,9 @@ interface SeedItem {
 const RESOURCES = [
   { title: "IELTS rasmiy sayti", url: "https://ielts.org/", academyId: "english", type: "website", description: "Imtihon formati, ro'yxatdan o'tish va rasmiy tayyorgarlik materiallari." },
   { title: "British Council LearnEnglish", url: "https://learnenglish.britishcouncil.org/", academyId: "english", type: "website", description: "Grammatika, so'z boyligi va ko'nikmalar bo'yicha bepul mashqlar." },
-  { title: "Council of Europe — CEFR", url: "https://www.coe.int/en/web/common-european-framework-reference-languages", academyId: "english", type: "website", description: "CEFR darajalarining rasmiy tavsifi." },
-  { title: "College Board — SAT Suite", url: "https://satsuite.collegeboard.org/sat", academyId: "global", type: "website", description: "Digital SAT haqida rasmiy ma'lumot." },
-  { title: "Khan Academy — Official Digital SAT Prep", url: "https://www.khanacademy.org/digital-sat", academyId: "global", type: "tool", description: "College Board bilan hamkorlikdagi bepul tayyorgarlik." },
+  { title: "Council of Europe: CEFR", url: "https://www.coe.int/en/web/common-european-framework-reference-languages", academyId: "english", type: "website", description: "CEFR darajalarining rasmiy tavsifi." },
+  { title: "College Board: SAT Suite", url: "https://satsuite.collegeboard.org/sat", academyId: "global", type: "website", description: "Digital SAT haqida rasmiy ma'lumot." },
+  { title: "Khan Academy: Official Digital SAT Prep", url: "https://www.khanacademy.org/digital-sat", academyId: "global", type: "tool", description: "College Board bilan hamkorlikdagi bepul tayyorgarlik." },
   { title: "El-yurt umidi jamg'armasi", url: "https://eyuf.uz/", academyId: "global", type: "website", description: "Stipendiya tanlovlari bo'yicha rasmiy e'lonlar va nizomlar." },
   { title: "EducationUSA", url: "https://educationusa.state.gov/", academyId: "global", type: "website", description: "AQShda o'qish bo'yicha rasmiy maslahat tarmog'i." },
   { title: "Duolingo English Test", url: "https://englishtest.duolingo.com/", academyId: "global", type: "website", description: "DET rasmiy sayti: format, narx va qabul qiluvchi muassasalar." },
@@ -23,7 +23,7 @@ const RESOURCES = [
   { title: "AtCoder", url: "https://atcoder.jp/", academyId: "competitive-programming", type: "website", description: "Sifatli masalalarga ega Yaponiya platformasi; boshlovchilar uchun ABC musobaqalari." },
   { title: "LeetCode", url: "https://leetcode.com/", academyId: "competitive-programming", type: "website", description: "Algoritm masalalari, texnik intervyularga tayyorgarlik." },
   { title: "CSES Problem Set", url: "https://cses.fi/problemset/", academyId: "competitive-programming", type: "website", description: "Mavzular bo'yicha saralangan klassik masalalar to'plami." },
-  { title: "Competitive Programmer's Handbook (bepul PDF)", url: "https://cses.fi/book/book.pdf", academyId: "competitive-programming", type: "book", description: "Antti Laaksonen — sport dasturlash bo'yicha mashhur bepul kitob." },
+  { title: "Competitive Programmer's Handbook (bepul PDF)", url: "https://cses.fi/book/book.pdf", academyId: "competitive-programming", type: "book", description: "Antti Laaksonen yozgan, olimpiada dasturlash bo'yicha mashhur bepul kitob (inglizcha)." },
   { title: "ICPC", url: "https://icpc.global/", academyId: "competitive-programming", type: "website", description: "Talabalar uchun xalqaro dasturlash olimpiadasi." },
   { title: "IOI", url: "https://ioinformatics.org/", academyId: "competitive-programming", type: "website", description: "Maktab o'quvchilari uchun Xalqaro informatika olimpiadasi." },
   { title: "CS50 (Harvard)", url: "https://cs50.harvard.edu/x/", academyId: "computer-science", type: "video", description: "Kompyuter fanlariga kirish bo'yicha mashhur bepul kurs." },
@@ -54,7 +54,7 @@ export function buildSeed() {
     c.modules.map((m, i) => ({
       id: m.id,
       status: (modWithLessons.has(m.id) ? "published" : "draft") as Status,
-      data: { courseId: c.id, title: m.title, description: `Mavzular: ${m.description}`, order: i + 1 },
+      data: { courseId: c.id, title: m.title, description: m.description, order: i + 1 },
     })),
   );
 
@@ -84,7 +84,7 @@ export function buildSeed() {
     id: `${l.id}-quiz`,
     status: l.status ?? "published",
     data: {
-      title: l.quiz!.title ?? `${l.title} — bilimni tekshirish`,
+      title: l.quiz!.title ?? `Test: ${l.title}`,
       lessonId: l.id,
       courseId: moduleCourse.get(l.module)!,
       passingScore: l.quiz!.passingScore ?? 70,
@@ -112,8 +112,7 @@ export function buildSeed() {
         body:
           "Assalomu alaykum! **NeuroVortex Edu** bepul ta'lim platformasiga xush kelibsiz.\n\n" +
           "Hozir to'rtta akademiyada birinchi darslar va testlar mavjud. Yangi kurslar, video darslar va materiallar muntazam qo'shib boriladi.\n\n" +
-          "- Ro'yxatdan o'ting va kurslarga yoziling\n- Darslarni tugatib, progressingizni kuzating\n- Testlar orqali bilimingizni tekshiring\n\n" +
-          "**Learn Without Limits.**",
+          "- Ro'yxatdan o'ting va kurslarga yoziling\n- Darslarni tugatib, progressingizni kuzating\n- Testlar orqali bilimingizni tekshiring",
       },
     },
   ];

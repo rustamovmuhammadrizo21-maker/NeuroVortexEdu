@@ -69,10 +69,9 @@ const STARTS: StartLesson[] = CATALOG.flatMap((a) => {
 const LESSON_STEPS = [
   "Mavzu avval kundalik hayotdagi o'xshatish bilan tushuntiriladi, qoida keyin keladi.",
   "Kod misollarini nusxalab, o'zingiz ishga tushirib ko'rasiz.",
-  "Oxirida 5 ta savollik test bor. Xato qilsangiz, nega xato ekani yozilgan.",
-  "Ba'zi darslarda video ham bor, u shu sahifaning o'zida ochiladi.",
+  "Oxirida 5–6 savollik test bor. Xato qilsangiz, nega xato ekani yozilgan.",
+  "Ko'p darslarda video ham bor, u shu sahifaning o'zida ochiladi.",
 ];
-
 
 const FAQ = [
   ["Platforma haqiqatan ham bepulmi?", "Ha. NeuroVortex Edu o'quvchilar uchun to'liq bepul: barcha kurslar, darslar va testlar. Majburiy obuna yoki yashirin to'lov yo'q."],
@@ -113,11 +112,11 @@ export default function HomePage() {
       {/* ============ DARS ICHIDAN KO'RINISH ============ */}
       {sample && (
         <section className="bg-white py-24 dark:bg-black">
-          <div className="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="container-page grid grid-cols-1 items-center gap-12 *:min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Dars qanday tuzilgan?</h2>
               <p className="mt-4 max-w-xl text-muted">
-                O&apos;ngdagi kod va savol &quot;A + B&quot; darsidan olingan. Javobni tanlab ko&apos;ring.
+                Namunadagi kod va savol &quot;A + B&quot; darsidan olingan. Javobni tanlab ko&apos;ring.
               </p>
               <ol className="mt-8 max-w-xl list-decimal space-y-3 pl-5 marker:font-bold marker:text-emerald">
                 {LESSON_STEPS.map((t) => (
@@ -146,7 +145,7 @@ export default function HomePage() {
                   Biz ikki o&apos;quvchimiz. Sifatli ta&apos;lim moddiy imkoniyatga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz va
                   o&apos;zimiz o&apos;rganayotgan narsalarni o&apos;zbek tilida, sodda qilib yozib boryapmiz.
                 </p>
-                <p className="mt-3 text-white/60">Platforma bepul, reklamasiz va ochiq.</p>
+                <p className="mt-3 text-white/60">Platforma bepul va reklamasiz.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <StarLink href="/register" className="!px-6 !py-3.5 text-base">
                     Bepul ro&apos;yxatdan o&apos;tish <ArrowRight className="h-5 w-5" />

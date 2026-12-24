@@ -5,6 +5,7 @@ import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { api, useAsync } from "@/lib/data";
+import { byStudyOrder } from "@/lib/lessonOrder";
 import { firebaseConfigured } from "@/lib/firebase/client";
 import { DifficultyBadge, VideoBadge } from "@/components/ContentBits";
 import { Empty, ErrorBox, Loading, NotConfigured, PageHeader } from "@/components/ui/States";
@@ -46,7 +47,7 @@ function KnowledgeBase() {
         return { l, score };
       })
       .filter((r) => r.score >= 0)
-      .sort((a, b) => b.score - a.score)
+      .sort((a, b) => b.score - a.score || byStudyOrder(a.l, b.l))
       .map((r) => r.l);
   }, [data, q, academy, difficulty]);
 
@@ -56,13 +57,13 @@ function KnowledgeBase() {
 
   return (
     <>
-      <PageHeader eyebrow="Bilimlar bazasi" title="Barcha bilimlar bir joyda" text="Darslarni mavzu, akademiya yoki daraja bo'yicha qidiring.">
+      <PageHeader eyebrow="Bilimlar bazasi" title="Darslarni qidirish" text="Mavzu nomini yozing yoki yo'nalishni tanlang.">
         <div className="mt-6 flex max-w-2xl items-center gap-2 rounded-2xl bg-white p-2 shadow-lg">
           <Search className="ml-2 h-5 w-5 text-slate-400" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Masalan: binary search, IELTS, DNS..."
+            placeholder="Masalan: sikl, alifbo, grant"
             className="w-full bg-transparent px-2 py-2 text-navy outline-none"
             aria-label="Qidiruv"
           />

@@ -15,7 +15,7 @@ export default function AnnouncementsPage() {
       <div className="container-page max-w-3xl space-y-5 py-10">
         {loading && <Loading />}
         {error && <ErrorBox message={error} onRetry={reload} />}
-        {data && data.length === 0 && <Empty title="Hozircha e'lonlar yo'q" />}
+        {data && data.length === 0 && <Empty title="Hozircha e'lonlar yo'q" text="Yangi darslar va muhim xabarlar shu yerda chiqadi." />}
         {data?.map((a) => (
           <article key={a.id} className="card p-6">
             <div className="flex items-center gap-2 text-xs text-muted">

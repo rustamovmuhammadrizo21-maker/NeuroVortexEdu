@@ -6,6 +6,7 @@ import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "@/lib/firebase/client";
 import { useAuth } from "./AuthProvider";
 import { authErrorMessage } from "@/lib/authErrors";
+import { safeNext } from "@/lib/nextPath";
 
 /** Google hisobi orqali kirish / ro'yxatdan o'tish (Firebase'da Google provayderi yoqilgan bo'lishi kerak) */
 export function GoogleButton({ next, onError }: { next?: string | null; onError: (msg: string) => void }) {
@@ -25,8 +26,7 @@ export function GoogleButton({ next, onError }: { next?: string | null; onError:
       } catch (e) {
         console.error("bootstrap", e);
       }
-      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-      router.push(safeNext ?? "/dashboard");
+      router.push(safeNext(next) ?? "/dashboard");
     } catch (e) {
       const code = (e as { code?: string }).code;
       if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") onError(authErrorMessage(e));

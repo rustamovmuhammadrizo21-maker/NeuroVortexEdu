@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const liveCourses = COURSES.filter((c) => c.modules.some((m) => liveModules.has(m.id)));
   const liveAcademies = ACADEMIES.filter((a) => liveCourses.some((c) => c.academyId === a.id));
 
-  const pages = ["", "/academies", "/knowledge", "/videos", "/resources", "/announcements", "/about", "/contact"];
+  const pages = ["", "/academies", "/knowledge", "/videos", "/resources", "/about", "/contact"];
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.6 })),
     ...liveAcademies.map((a) => ({ url: `${SITE_URL}/academies/${a.id}`, changeFrequency: "weekly" as const, priority: 0.8 })),

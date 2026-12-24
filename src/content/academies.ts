@@ -7,9 +7,9 @@ export const ACADEMIES = [
     icon: "Languages",
     color: "#3989E8",
     order: 1,
-    description: "Ingliz tilini boshlang'ich darajadan yuqori darajagacha o'rganing va xalqaro imtihonlarga (IELTS, CEFR) tayyorlaning.",
+    description: "Ingliz tilini alifbodan boshlab o'rganing: salomlashish, olmoshlar, \"to be\" va birinchi zamon.",
     purpose:
-      "Ingliz tilini A1 dan C2 gacha tizimli o'rgatish: grammatika, so'z boyligi, akademik ingliz tili hamda IELTS va CEFR imtihonlariga tayyorgarlik.",
+      "Ingliz tilini noldan o'rganayotganlar uchun. Hozir A1 darajadagi darslar ochiq, keyingi mavzular qo'shib boriladi.",
   },
   {
     id: "global",
@@ -18,9 +18,9 @@ export const ACADEMIES = [
     icon: "Globe2",
     color: "#26A67A",
     order: 2,
-    description: "Xorijda o'qish, universitetlarga hujjat topshirish, grantlar, SAT va Duolingo English Test haqida ishonchli ma'lumot.",
+    description: "Xorijda o'qish nima, universitetga hujjat topshirish, til sertifikatlari va grantlar haqida sodda tushuntirish.",
     purpose:
-      "Xalqaro ta'lim tizimlari, universitetlarga qabul, stipendiyalar va standart testlarni tushunishga yordam berish, ayniqsa O'zbekistonlik o'quvchilar uchun.",
+      "Xorijda o'qimoqchi bo'lgan maktab o'quvchilari uchun: hujjat topshirish, til sertifikatlari, grantlar va rasmiy ma'lumotni tekshirish.",
   },
   {
     id: "competitive-programming",
@@ -29,8 +29,8 @@ export const ACADEMIES = [
     icon: "Code2",
     color: "#7C5CE0",
     order: 3,
-    description: "Dasturlash asoslari, algoritmlar, ma'lumotlar tuzilmalari va olimpiada masalalarini yechish san'ati. Python tilida.",
-    purpose: "Algoritmik fikrlash, dasturlash, masala yechish va sport dasturlashni noldan o'rgatish.",
+    description: "Python tilida dasturlash asoslari: birinchi dasturdan sikllar, ro'yxatlar va algoritm tushunchasigacha.",
+    purpose: "Hech qachon kod yozmaganlar uchun. Python'da birinchi dasturdan boshlab, masala yechishgacha boramiz.",
   },
   {
     id: "computer-science",
@@ -39,7 +39,7 @@ export const ACADEMIES = [
     icon: "Cpu",
     color: "#E08A2B",
     order: 4,
-    description: "Kompyuter qanday ishlaydi, tarmoqlar, ma'lumotlar bazalari, sun'iy intellekt va kiberxavfsizlik asoslari.",
-    purpose: "Kompyuter fanlarining fundamental va zamonaviy tushunchalariga tizimli kirish.",
+    description: "Kompyuter qanday ishlaydi: qurilmalar, xotira, operatsion tizim, bit va bayt, internet.",
+    purpose: "Har kuni ishlatadigan kompyuter va internet ichida nima borligini oddiy misollar bilan tushuntiramiz.",
   },
 ] as const;

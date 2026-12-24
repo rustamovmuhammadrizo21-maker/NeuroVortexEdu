@@ -36,8 +36,8 @@ const COLS = [
 export function Footer() {
   return (
     <footer className="relative mt-0 border-t border-white/10 bg-black text-white">
-      <div className="container-page relative grid gap-12 pt-16 pb-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-        <div>
+      <div className="container-page relative grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-12 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:gap-12">
+        <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-3">
             <LogoMark className="h-11 w-11" />
             <span className="text-xl font-extrabold tracking-tight">
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
         {COLS.map((c) => (
           <div key={c.title}>
-            <h3 className="text-sm font-bold text-white">{c.title}</h3>
+            <h2 className="text-sm font-bold text-white">{c.title}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map(([href, label]) => (
                 <li key={href}>

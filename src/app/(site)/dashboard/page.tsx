@@ -24,15 +24,14 @@ function Dashboard() {
   const { user, profile } = useAuth();
   const uid = user!.uid;
   const { data, error, loading, reload } = useAsync(async () => {
-    const [enrollments, progress, attempts, courses, academies, lessons] = await Promise.all([
+    const [enrollments, progress, attempts, courses, lessons] = await Promise.all([
       myEnrollments(uid),
       myProgress(uid),
       myAttempts(uid),
       api.courses(),
-      api.academies(),
       api.allLessons(),
     ]);
-    return { enrollments, progress, attempts, courses, academies, lessons };
+    return { enrollments, progress, attempts, courses, lessons };
   }, [uid]);
 
   if (loading) return <Loading />;
@@ -47,7 +46,6 @@ function Dashboard() {
     const ls = data.lessons.filter((l) => l.courseId === courseId);
     return ls.length ? Math.round((ls.filter((l) => done.has(l.id)).length / ls.length) * 100) : 0;
   };
-  const color = (academyId: string) => data.academies.find((a) => a.id === academyId)?.color;
   const recommended = data.courses.filter((c) => !enrolledIds.has(c.id) && c.difficulty === "beginner").slice(0, 3);
   const avg = data.attempts.length ? Math.round(data.attempts.reduce((s, a) => s + a.percent, 0) / data.attempts.length) : 0;
   const recentLessons = data.progress
@@ -76,7 +74,7 @@ function Dashboard() {
         <Stat icon={BookOpen} label="Mening kurslarim" value={myCourses.length} />
         <Stat icon={CheckCircle2} label="Tugatilgan darslar" value={done.size} />
         <Stat icon={ClipboardCheck} label="Topshirilgan testlar" value={data.attempts.length} />
-        <Stat icon={Award} label="O'rtacha test natijasi" value={`${avg}%`} />
+        <Stat icon={Award} label="O'rtacha test natijasi" value={data.attempts.length ? `${avg}%` : "Hali yo'q"} />
       </div>
 
       <section>
@@ -87,7 +85,7 @@ function Dashboard() {
           </div>
         ) : (
           <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {myCourses.map((c) => <CourseCard key={c.id} course={c} color={color(c.academyId)} progress={pct(c.id)} />)}
+            {myCourses.map((c) => <CourseCard key={c.id} course={c} progress={pct(c.id)} />)}
           </div>
         )}
       </section>
@@ -131,7 +129,7 @@ function Dashboard() {
         <section>
           <h2 className="flex items-center gap-2 text-xl font-bold"><Sparkles className="h-5 w-5 text-emerald" /> Tavsiya etilgan kurslar</h2>
           <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {recommended.map((c) => <CourseCard key={c.id} course={c} color={color(c.academyId)} />)}
+            {recommended.map((c) => <CourseCard key={c.id} course={c} />)}
           </div>
         </section>
       )}

@@ -5,64 +5,43 @@ import { Founders } from "@/components/Founders";
 
 export const metadata: Metadata = { title: "Biz haqimizda" };
 
-const VALUES = [
-  ["Ochiqlik", "Ta'lim moddiy imkoniyatdan qat'i nazar hamma uchun ochiq bo'lishi kerak."],
-  ["Sifatli ta'lim", "Har bir dars aniq, tekshirilgan va manbalarga asoslangan."],
-  ["Tanqidiy fikrlash", "Yodlash emas, savol berish va tahlil qilishni o'rgatamiz."],
-  ["Amaliy bilim", "Nazariya misollar, kod va mashqlar bilan mustahkamlanadi."],
-  ["Intellektual mustaqillik", "O'quvchi o'z yo'lini o'zi tanlay oladigan bo'lishi kerak."],
-  ["Hamjamiyat", "Bilim ulashilganda ko'payadi."],
-  ["Shaffoflik", "Manbalar, sanalar va cheklovlarni ochiq ko'rsatamiz."],
-  ["Doimiy rivojlanish", "Platforma va kontent muntazam yangilanadi."],
+const PRINCIPLES = [
+  ["Noldan boshlaymiz", "Darsni tushunish uchun oldindan bilim kerak emas. Avval kundalik misol, keyin qoida."],
+  ["Taxmin yozmaymiz", "Imtihon va grant talablari o'zgarib turadi, shuning uchun aniq raqam o'rniga rasmiy manbani va uni tekshirish yo'lini ko'rsatamiz."],
+  ["Xatoni izohlaymiz", "Testda noto'g'ri javob bersangiz, to'g'ri javob va sababi yoziladi."],
+  ["Xatomizni tuzatamiz", "Darsda xato topsangiz, yozing. Tekshirib, tuzatamiz."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="Biz haqimizda" title="Bilim hamma uchun ochiq bo'lishi kerak" text="NeuroVortex Edu o'zbek tilidagi bepul ta'lim platformasi. Darslarni noldan, sodda tilda va tekshiriladigan manbalar asosida tayyorlaymiz." />
-      <div className="container-page grid gap-8 py-14 lg:grid-cols-2">
-        <section className="card p-8">
-          <h2 className="text-2xl font-bold">Missiya</h2>
-          <p className="mt-3 text-muted">
-            Tizimli bilim, amaliy o&apos;quv tajribasi va intellektual rivojlanish imkoniyatlarini taqdim etish orqali yuqori
-            sifatli ta&apos;limni hamma uchun ochiq qilish.
-          </p>
-        </section>
-        <section className="card p-8">
-          <h2 className="text-2xl font-bold">Vizyon</h2>
-          <p className="mt-3 text-muted">
-            O&apos;quvchilar akademik, texnologik va analitik ko&apos;nikmalarini rivojlantirib, global miqyosda raqobatbardosh
-            bo&apos;ladigan ta&apos;lim ekotizimini yaratish.
-          </p>
-        </section>
-        <section className="card p-8 lg:col-span-2">
-          <h2 className="text-2xl font-bold">Qadriyatlarimiz</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map(([t, d]) => (
-              <div key={t} className="rounded-xl bg-light p-4 dark:bg-navy">
-                <h3 className="font-bold text-electric">{t}</h3>
-                <p className="mt-1 text-sm text-muted">{d}</p>
+      <PageHeader title="Biz haqimizda" text="NeuroVortex Edu ikki o'quvchi yaratgan bepul ta'lim platformasi. Dasturlash, ingliz tili, kompyuter fanlari va xorijda o'qish haqida o'zbek tilida, sodda qilib yozamiz." />
+      <div className="container-page max-w-5xl space-y-16 py-14">
+        <Founders compact headless />
+
+        <section>
+          <h2 className="text-2xl font-bold">Darslarni qanday yozamiz</h2>
+          <dl className="mt-6 divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+            {PRINCIPLES.map(([t, d]) => (
+              <div key={t} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:gap-6">
+                <dt className="font-bold">{t}</dt>
+                <dd className="text-muted">{d}</dd>
               </div>
             ))}
+          </dl>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold">Nega bepul?</h2>
+          <p className="mt-3 max-w-3xl text-muted">
+            Bilim olish pulga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz. Barcha dars, test va videolar o&apos;quvchilar
+            uchun bepul, reklama yo&apos;q. Sayt Firebase va Vercel xizmatlarining bepul tariflarida ishlaydi. O&apos;quvchilar
+            ko&apos;payib, xarajat paydo bo&apos;lsa, uni homiylik yoki grant orqali qoplashga harakat qilamiz. O&apos;quvchidan pul olinmaydi.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/academies" className="btn-primary">Darslarni ko&apos;rish</Link>
+            <Link href="/contact" className="btn-ghost">Bizga yozish</Link>
           </div>
-        </section>
-        <section className="card p-8 lg:col-span-2">
-          <Founders compact />
-        </section>
-        <section className="card p-8 lg:col-span-2">
-          <h2 className="text-2xl font-bold">Bepul ta&apos;lim modeli</h2>
-          <p className="mt-3 text-muted">
-            NeuroVortex Edu o&apos;quvchilar uchun 100% bepul. Platforma kelajakda ta&apos;limiy hamkorliklar, grantlar, xayriyalar
-            va homiyliklar orqali rivojlanadi. Homiylar ta&apos;lim sifati va tahririy mustaqillikka ta&apos;sir qila olmaydi.
-          </p>
-          <p className="mt-3 text-sm text-muted">
-            Shaffoflik uchun: platforma Firebase va Vercel xizmatlarining bepul tariflarida ishlaydi. Foydalanuvchilar soni
-            juda ko&apos;payganda bu xizmatlar uchun to&apos;lov talab qilinishi mumkin. Bu xarajat o&apos;quvchilarga
-            yuklanmaydi.
-          </p>
-          <Link href="/academies" className="btn-primary mt-6">
-            O&apos;qishni boshlash
-          </Link>
         </section>
       </div>
     </>

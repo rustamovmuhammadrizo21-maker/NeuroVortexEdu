@@ -27,31 +27,23 @@ export function StatusBadge({ s }: { s: ContentStatus }) {
   return <span className={`badge ${cls[s]}`}>{STATUS_LABEL[s] ?? s}</span>;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function CourseCard({ course, color, progress }: { course: Course; color?: string; progress?: number }) {
+export function CourseCard({ course, progress }: { course: Course; progress?: number }) {
   return (
     <Link href={`/courses/${course.id}`} className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
-      {course.thumbnailUrl ? (
+      {course.thumbnailUrl && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={course.thumbnailUrl} alt="" className="aspect-[16/7] w-full object-cover" />
-      ) : (
-        <div
-          className="flex aspect-[16/7] items-end p-4"
-          style={{ background: "radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--accent-bright) 55%, transparent), transparent 60%), #000" }}
-        >
-          <span className="font-display text-lg font-extrabold text-white/95">{course.title}</span>
-        </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-2">
           <DifficultyBadge d={course.difficulty} />
         </div>
-        <h3 className="mt-2.5 text-lg leading-snug font-bold group-hover:text-electric">{course.title}</h3>
+        <h3 className="mt-3 text-xl leading-snug font-bold group-hover:text-electric">{course.title}</h3>
         <p className="mt-1.5 line-clamp-3 flex-1 text-sm text-muted">{course.description}</p>
         {progress !== undefined && (
           <div className="mt-4">
             <div className="flex justify-between text-xs text-muted">
-              <span>Progress</span>
+              <span>Tugatilgan</span>
               <span>{progress}%</span>
             </div>
             <div className="mt-1 h-2 rounded-full bg-slate-200 dark:bg-white/10">

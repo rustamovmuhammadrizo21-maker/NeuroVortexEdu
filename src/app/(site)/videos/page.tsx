@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PlayCircle } from "lucide-react";
 import { api, useAsync } from "@/lib/data";
+import { byStudyOrder } from "@/lib/lessonOrder";
 import { firebaseConfigured } from "@/lib/firebase/client";
 import { Empty, ErrorBox, Loading, NotConfigured, PageHeader } from "@/components/ui/States";
 
@@ -12,7 +13,8 @@ export default function VideosPage() {
   const { data, error, loading, reload } = useAsync(async () => {
     if (!firebaseConfigured) return null;
     const [lessons, academies] = await Promise.all([api.allLessons(), api.academies()]);
-    return { lessons: lessons.filter((l) => l.video), academies };
+    const withVideo = lessons.filter((l) => l.video).sort(byStudyOrder);
+    return { lessons: withVideo, academies: academies.filter((a) => withVideo.some((l) => l.academyId === a.id)) };
   }, []);
 
   if (!firebaseConfigured) return <NotConfigured />;
@@ -20,22 +22,22 @@ export default function VideosPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Video darslar" title="Video darslar" text="Video, matn va testlar bir joyda. Videoni saytning o'zida ko'rasiz." />
+      <PageHeader title="Video darslar" text="Videoni shu yerda ko'rasiz, ostida dars matni va test bor." />
       <div className="container-page py-10">
         {loading && <Loading />}
         {error && <ErrorBox message={error} onRetry={reload} />}
         {data && (
           <>
             <div className="mb-6 flex flex-wrap gap-2">
-              <button onClick={() => setAcademy("")} className={academy === "" ? "btn-primary !py-1.5" : "btn-ghost !py-1.5"}>Hammasi</button>
+              <button aria-pressed={academy === ""} onClick={() => setAcademy("")} className={academy === "" ? "btn-primary !py-1.5" : "btn-ghost !py-1.5"}>Hammasi</button>
               {data.academies.map((a) => (
-                <button key={a.id} onClick={() => setAcademy(a.id)} className={academy === a.id ? "btn-primary !py-1.5" : "btn-ghost !py-1.5"}>
+                <button key={a.id} aria-pressed={academy === a.id} onClick={() => setAcademy(a.id)} className={academy === a.id ? "btn-primary !py-1.5" : "btn-ghost !py-1.5"}>
                   {a.shortTitle}
                 </button>
               ))}
             </div>
             {list.length === 0 ? (
-              <Empty title="Hozircha video darslar yo'q" text="Asoschilar admin paneldan darslarga YouTube videolarini biriktirgach, ular shu yerda paydo bo'ladi." />
+              <Empty title="Hozircha video darslar yo'q" text="Yangi videolar tayyor bo'lgach, shu yerda chiqadi." />
             ) : (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((l) => (

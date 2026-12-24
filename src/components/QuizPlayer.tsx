@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, ClipboardCheck, RotateCcw, XCircle } from "lucide-react";
 import { authedFetch, useAuth } from "./AuthProvider";
+import { InlineCode } from "./InlineCode";
 import type { Quiz } from "@/lib/types";
 
 interface Result {
@@ -84,12 +85,12 @@ export function QuizPlayer({ quiz, onFinished }: { quiz: Quiz; onFinished?: (r: 
                       >
                         <input
                           type="radio"
-                          name={q.id}
+                          name={`${quiz.id}-${q.id}`}
                           className="accent-electric"
                           checked={chosen}
                           onChange={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                         />
-                        {o}
+                        <InlineCode text={o} />
                       </label>
                     );
                   })}
@@ -103,8 +104,8 @@ export function QuizPlayer({ quiz, onFinished }: { quiz: Quiz; onFinished?: (r: 
                 >
                   {r.correct ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <XCircle className="h-5 w-5 shrink-0" />}
                   <div>
-                    <p className="font-semibold">{r.correct ? "To'g'ri!" : `Noto'g'ri. To'g'ri javob: ${r.correctAnswer}`}</p>
-                    {r.explanation && <p className="mt-0.5 text-slate-700 dark:text-slate-300">{r.explanation}</p>}
+                    <p className="font-semibold">{r.correct ? "To'g'ri!" : <>Noto&apos;g&apos;ri. To&apos;g&apos;ri javob: <InlineCode text={r.correctAnswer} /></>}</p>
+                    {r.explanation && <p className="mt-0.5 text-slate-700 dark:text-slate-300"><InlineCode text={r.explanation} /></p>}
                   </div>
                 </div>
               )}
@@ -112,7 +113,7 @@ export function QuizPlayer({ quiz, onFinished }: { quiz: Quiz; onFinished?: (r: 
           );
         })}
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
         {result ? (
           <div className={`rounded-2xl p-5 ${result.passed ? "bg-emerald/10" : "bg-amber-50 dark:bg-amber-500/10"}`}>
@@ -158,18 +159,9 @@ function PromptText({ text }: { text: string }) {
   const cut = text.indexOf("\n\n");
   const head = cut === -1 ? text : text.slice(0, cut);
   const code = cut === -1 ? "" : text.slice(cut + 2);
-  const parts = head.split(/(`[^`\n]+`)/g);
   return (
     <>
-      {parts.map((p, i) =>
-        p.length > 2 && p.startsWith("`") && p.endsWith("`") ? (
-          <code key={i} className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/10">
-            {p.slice(1, -1)}
-          </code>
-        ) : (
-          <span key={i}>{p}</span>
-        ),
-      )}
+      <InlineCode text={head} />
       {code && (
         <span className="mt-2 block overflow-x-auto rounded-xl bg-black/5 p-3 font-mono text-sm font-normal whitespace-pre dark:bg-white/10">
           {code}

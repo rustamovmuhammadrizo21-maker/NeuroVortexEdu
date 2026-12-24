@@ -59,7 +59,7 @@ function LessonGate({ id }: { id: string }) {
       <div className="container-page max-w-3xl space-y-6 py-10">
         {data.summary && (
           <section className="card p-6">
-            <h2 className="text-sm font-bold text-electric">Bu darsda</h2>
+            <h2 className="font-bold">Bu darsda</h2>
             <p className="mt-2 text-[15.5px] leading-7">{data.summary}</p>
             {data.objectives?.length > 0 && (
               <ul className="mt-4 space-y-2">
@@ -165,7 +165,7 @@ function LessonContent({ id }: { id: string }) {
 
           {lesson.summary && (
             <section className="card p-6">
-              <h2 className="text-sm font-bold tracking-wider text-electric uppercase">Kirish</h2>
+              <h2 className="font-bold">Bu darsda</h2>
               <p className="mt-2 text-[15.5px] leading-7">{lesson.summary}</p>
             </section>
           )}

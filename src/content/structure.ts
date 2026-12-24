@@ -20,7 +20,8 @@ export interface SeedCourse {
   modules: SeedModule[];
 }
 
-const m = (id: string, title: string, topics: string[]): SeedModule => ({ id, title, description: topics.join(", ") });
+/** `about`: ochiq modulda o'quvchiga ko'rinadigan tavsif (faqat bor darslar haqida). `topics`: tuzuvchilar uchun reja. */
+const m = (id: string, title: string, topics: string[], about?: string): SeedModule => ({ id, title, description: about ?? `Mavzular: ${topics.join(", ")}` });
 
 export const COURSES: SeedCourse[] = [
   // ================= ENGLISH =================
@@ -28,12 +29,12 @@ export const COURSES: SeedCourse[] = [
     id: "general-english",
     academyId: "english",
     title: "Umumiy ingliz tili",
-    description: "Ingliz tili grammatikasining asosiy qoidalari: talaffuzdan murakkab gap tuzilishigacha.",
+    description: "Ingliz tilini noldan boshlaymiz: alifbo, salomlashish, olmoshlar, \"to be\" fe'li va Present Simple.",
     difficulty: "beginner",
-    objectives: ["Asosiy zamonlarni to'g'ri qo'llash", "Artikl va determinerlarni to'g'ri ishlatish", "Murakkab gaplar tuzish"],
+    objectives: ["O'zingizni inglizcha tanishtirish", "am, is, are va a, an ni to'g'ri ishlatish", "Present Simple'da oddiy gap tuzish"],
     modules: [
-      m("ge-foundations", "Asoslar: alifbo, talaffuz va so'z turkumlari", ["English Alphabet and Pronunciation", "Parts of Speech", "Nouns and Pronouns", "Articles", "Determiners", "Adjectives and Adverbs"]),
-      m("ge-tenses", "Fe'l zamonlari va modal fe'llar", ["Verb Tenses", "Modal Verbs"]),
+      m("ge-foundations", "Birinchi qadamlar", ["English Alphabet and Pronunciation", "Parts of Speech", "Nouns and Pronouns", "Articles", "Determiners", "Adjectives and Adverbs"], "Alifbo, salomlashish, olmoshlar, \"to be\" fe'li va a / an."),
+      m("ge-tenses", "Fe'l zamonlari", ["Verb Tenses", "Modal Verbs"], "Oddiy hozirgi zamon: har kuni qiladigan ishlaringiz haqida gapirish."),
       m("ge-advanced-grammar", "Murakkab grammatika", ["Passive Voice", "Reported Speech", "Conditionals", "Relative Clauses", "Inversion", "Sentence Structure"]),
     ],
   },
@@ -114,20 +115,20 @@ export const COURSES: SeedCourse[] = [
     id: "studying-abroad",
     academyId: "global",
     title: "Xorijda o'qish",
-    description: "Xorijda o'qish: davlat va universitet tanlash, reytinglar, xarajatlar, talablar va muddatlar.",
+    description: "Xorijda o'qish nima, hujjat topshirish qanday bosqichlardan iborat, qaysi til sertifikatlari bor va maktabdan boshlab nima qilish mumkin.",
     difficulty: "beginner",
-    objectives: ["Davlat va universitetni asosli tanlash", "Xarajatlarni rejalashtirish", "Talab va muddatlarni kuzatish"],
+    objectives: ["Bakalavr, magistratura va boshqa bosqichlarni farqlash", "Hujjat topshirish yo'lini boshidan oxirigacha bilish", "Talablarni rasmiy manbadan tekshirish"],
     modules: [
-      m("sa-choosing", "Davlat va universitet tanlash", ["Choosing a Country", "Choosing a University", "University Rankings", "University Research"]),
+      m("sa-choosing", "Davlat va universitet tanlash", ["Choosing a Country", "Choosing a University", "University Rankings", "University Research"], "Ta'lim bosqichlari, hujjat topshirish yo'li va maktabda tayyorgarlik."),
       m("sa-costs", "Xarajatlar", ["Tuition Fees", "Living Costs"]),
-      m("sa-requirements", "Talablar va muddatlar", ["Academic Requirements", "Language Requirements", "Application Deadlines"]),
+      m("sa-requirements", "Talablar va muddatlar", ["Academic Requirements", "Language Requirements", "Application Deadlines"], "Til sertifikatlari va rasmiy ma'lumotni tekshirish."),
     ],
   },
   {
     id: "international-education-systems",
     academyId: "global",
     title: "Xorijiy ta'lim tizimlari",
-    description: "11 va 12 yillik ta'lim tizimlari, ekvivalentlik, Foundation yili va O'zbekistonlik abituriyentlar uchun yo'llar.",
+    description: "11 va 12 yillik ta'lim tizimlari, ekvivalentlik, Foundation yili va o'zbekistonlik abituriyentlar uchun yo'llar.",
     difficulty: "beginner",
     objectives: ["11 va 12 yillik tizimlar farqini tushunish", "Foundation yo'llarini bilish", "Rasmiy talablarni tekshirishni o'rganish"],
     modules: [
@@ -153,11 +154,11 @@ export const COURSES: SeedCourse[] = [
     id: "scholarships-financial-aid",
     academyId: "global",
     title: "Grantlar va moliyaviy yordam",
-    description: "Grant turlari, moliyaviy yordam paketlari va eng muhimi: o'qish to'lovi bilan umumiy xarajat farqi.",
+    description: "Grant nima, qanday turlari bor va nimalarga e'tibor berish kerak.",
     difficulty: "beginner",
-    objectives: ["Grant turlarini farqlash", "Tuition va Cost of Attendance farqini tushunish", "Moliyaviy yordam paketini tahlil qilish"],
+    objectives: ["Grant turlarini farqlash", "Grant takliflarini ehtiyotkorlik bilan o'qish"],
     modules: [
-      m("sfa-basics", "Grantlar asoslari", ["Merit-Based Scholarships", "Need-Based Financial Aid", "Full Tuition Scholarships", "Full-Ride Scholarships"]),
+      m("sfa-basics", "Grantlar asoslari", ["Merit-Based Scholarships", "Need-Based Financial Aid", "Full Tuition Scholarships", "Full-Ride Scholarships"], "Grant tushunchasi va turlari oddiy tilda."),
       m("sfa-sources", "Grant manbalari va paketlar", ["Government Scholarships", "University Scholarships", "External Scholarships", "Financial Aid Packages"]),
     ],
   },
@@ -171,7 +172,7 @@ export const COURSES: SeedCourse[] = [
     modules: [
       m("eyuf-about", "Jamg'arma haqida", ["What is El-yurt Umidi?", "Mission and objectives", "Scholarship competitions", "Official announcements"]),
       m("eyuf-process", "Tanlov jarayoni", ["Eligible education levels", "Application procedures", "Selection stages", "Required documents", "Language requirements", "Tests and interviews", "Funding", "Obligations"]),
-      m("eyuf-prepare", "How to Prepare for El-yurt Umidi", ["Academic preparation", "English language development", "University research", "Personal motivation", "Interview preparation", "Study plan"]),
+      m("eyuf-prepare", "El-yurt umidi tanloviga tayyorgarlik", ["Academic preparation", "English language development", "University research", "Personal motivation", "Interview preparation", "Study plan"]),
     ],
   },
 
@@ -180,23 +181,23 @@ export const COURSES: SeedCourse[] = [
     id: "programming-fundamentals",
     academyId: "competitive-programming",
     title: "Dasturlash asoslari",
-    description: "Dasturlashga noldan kirish: Python'da o'zgaruvchilar, shartlar, sikllar, funksiyalar, massiv va satrlar.",
+    description: "Dasturlashga noldan kirish: Python'da birinchi dastur, o'zgaruvchilar, shartlar, sikllar va ro'yxatlar.",
     difficulty: "beginner",
-    objectives: ["Python'da oddiy dastur yozish", "Shart va sikllardan foydalanish", "Funksiyalar bilan ishlash"],
+    objectives: ["Python'da oddiy dastur yozish", "Shart va sikllardan foydalanish", "Ro'yxat bilan ishlash"],
     modules: [
-      m("pf-intro", "Dasturlashga kirish", ["What is Programming?", "Programming Languages", "Python"]),
-      m("pf-basics", "Asosiy tushunchalar", ["Variables", "Data Types", "Input and Output", "Conditions", "Loops"]),
-      m("pf-structures", "Funksiyalar, massivlar va satrlar", ["Functions", "Arrays", "Strings"]),
+      m("pf-intro", "Dasturlashga kirish", ["What is Programming?", "Programming Languages", "Python"], "Dastur nima va birinchi dasturni qanday ishga tushirish kerak."),
+      m("pf-basics", "Asosiy tushunchalar", ["Variables", "Data Types", "Input and Output", "Conditions", "Loops"], "O'zgaruvchilar, kiritish va chiqarish, shartlar, sikllar."),
+      m("pf-structures", "Ro'yxatlar", ["Functions", "Arrays", "Strings"], "Ko'p qiymatni bitta o'zgaruvchida saqlash."),
     ],
   },
   {
     id: "algorithmic-thinking",
     academyId: "competitive-programming",
     title: "Algoritmik fikrlash",
-    description: "Algoritm nima, masalani tahlil qilish, psevdokod, brute force va optimallashtirish.",
+    description: "Algoritm nima va masalani qadamlarga qanday bo'lish mumkin.",
     difficulty: "beginner",
-    objectives: ["Masalani bosqichlarga ajratish", "Psevdokod yozish", "Brute force yechimni optimallashtirish"],
-    modules: [m("at-basics", "Algoritm asoslari", ["What is an Algorithm?", "Algorithm Characteristics", "Problem Analysis", "Pseudocode", "Flowcharts"]), m("at-approaches", "Yondashuvlar", ["Brute Force", "Optimization", "Greedy Thinking"])],
+    objectives: ["Masalani bosqichlarga ajratish", "Oddiy psevdokodni o'qish va yozish"],
+    modules: [m("at-basics", "Algoritm asoslari", ["What is an Algorithm?", "Algorithm Characteristics", "Problem Analysis", "Pseudocode", "Flowcharts"], "Algoritm tushunchasi va birinchi misollar."), m("at-approaches", "Yondashuvlar", ["Brute Force", "Optimization", "Greedy Thinking"])],
   },
   {
     id: "complexity-analysis",
@@ -275,10 +276,10 @@ export const COURSES: SeedCourse[] = [
     id: "cs-fundamentals",
     academyId: "computer-science",
     title: "Kompyuter fanlari asoslari",
-    description: "Kompyuter qanday ishlaydi: apparat, dasturiy ta'minot, CPU, RAM, xotira, operatsion tizim va ikkilik sanoq.",
+    description: "Kompyuter qanday ishlaydi: qurilmalar va dasturlar, protsessor, xotira, operatsion tizim, bit va bayt.",
     difficulty: "beginner",
-    objectives: ["Kompyuter qismlarini tushunish", "Ikkilik sanoq sistemasida hisoblash"],
-    modules: [m("csf-hardware", "Apparat va dasturiy ta'minot", ["What is Computer Science?", "Hardware", "Software", "CPU", "RAM", "Storage", "Operating Systems"]), m("csf-data", "Ma'lumotlarning tasvirlanishi", ["Binary Number System", "Data Representation"])],
+    objectives: ["Kompyuter qismlarini tushunish", "Bit va bayt nima ekanini bilish"],
+    modules: [m("csf-hardware", "Apparat va dasturiy ta'minot", ["What is Computer Science?", "Hardware", "Software", "CPU", "RAM", "Storage", "Operating Systems"], "Kompyuter qismlari, xotira turlari va operatsion tizim."), m("csf-data", "Ma'lumotlarning tasvirlanishi", ["Binary Number System", "Data Representation"], "Bit, bayt va ma'lumot hajmi.")],
   },
   {
     id: "math-for-cs",
@@ -302,10 +303,10 @@ export const COURSES: SeedCourse[] = [
     id: "computer-networks",
     academyId: "computer-science",
     title: "Kompyuter tarmoqlari",
-    description: "Internet qanday ishlaydi: IP manzillar, DNS, HTTP/HTTPS, TCP/UDP va mijoz-server arxitekturasi.",
+    description: "Internet nima va sayt manzilini yozganingizda nima sodir bo'ladi.",
     difficulty: "beginner",
-    objectives: ["Brauzerda sayt ochilish jarayonini tushuntirish", "Protokollarni farqlash"],
-    modules: [m("cn-basics", "Tarmoq asoslari", ["Network Fundamentals", "IP Addresses", "DNS", "Client-Server Architecture", "Internet Fundamentals"]), m("cn-protocols", "Protokollar", ["HTTP", "HTTPS", "TCP", "UDP"])],
+    objectives: ["Brauzerda sayt qanday ochilishini tushuntirish"],
+    modules: [m("cn-basics", "Tarmoq asoslari", ["Network Fundamentals", "IP Addresses", "DNS", "Client-Server Architecture", "Internet Fundamentals"], "Internet, server va brauzer."), m("cn-protocols", "Protokollar", ["HTTP", "HTTPS", "TCP", "UDP"])],
   },
   {
     id: "artificial-intelligence",

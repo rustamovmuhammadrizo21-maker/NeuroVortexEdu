@@ -18,7 +18,7 @@ export default function QuizPage({ params }: { params: Promise<{ id: string }> }
   if (!user)
     return (
       <div className="container-page max-w-2xl py-16">
-        <LoginRequired next={`/quizzes/${id}`} title="Testni ishlash uchun ro'yxatdan o'ting" />
+        <LoginRequired as="h1" next={`/quizzes/${id}`} title="Testni ishlash uchun ro'yxatdan o'ting" />
       </div>
     );
   return <QuizContent id={id} />;

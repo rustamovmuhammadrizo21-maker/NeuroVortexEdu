@@ -9,6 +9,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
 import { GoogleButton } from "@/components/GoogleButton";
 import { authErrorMessage } from "@/lib/authErrors";
+import { rememberNext, safeNext } from "@/lib/nextPath";
 import { NotConfigured } from "@/components/ui/States";
 
 function LoginForm() {
@@ -33,8 +34,8 @@ function LoginForm() {
       } catch (err) {
         console.error("bootstrap", err);
       }
-      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-      router.push(cred.user.emailVerified ? (safeNext ?? "/dashboard") : "/verify-email");
+      if (!cred.user.emailVerified) rememberNext(next);
+      router.push(cred.user.emailVerified ? (safeNext(next) ?? "/dashboard") : "/verify-email");
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {

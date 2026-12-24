@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Clock, X } from "lucide-react";
 import { GlowCard } from "./Fx";
+import { InlineCode } from "./InlineCode";
 
 export type PreviewQuestion = {
   prompt: string;
@@ -59,7 +60,7 @@ export function LessonPreview({
         <fieldset className="mt-6">
           <legend className="text-sm font-bold">
             <span className="mr-2 rounded-md bg-emerald/10 px-1.5 py-0.5 text-xs text-emerald">Test</span>
-            {question.prompt}
+            <InlineCode text={question.prompt} />
           </legend>
           <div className="mt-3 grid gap-2">
             {question.options.map((o, k) => {
@@ -95,7 +96,7 @@ export function LessonPreview({
                 <strong className={right ? "text-emerald" : "text-red-600 dark:text-red-400"}>
                   {right ? "To'g'ri! " : "Unchalik emas. "}
                 </strong>
-                {question.explanation}
+                <InlineCode text={question.explanation} />
               </p>
             )}
           </div>

@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 
 /** Tizimga kirmagan foydalanuvchi uchun: ro'yxatdan o'tish yoki kirishni taklif qiladi */
-export function LoginRequired({ next, title = "Davom etish uchun ro'yxatdan o'ting", text }: { next: string; title?: string; text?: string }) {
+export function LoginRequired({ next, title = "Davom etish uchun ro'yxatdan o'ting", text, as: H = "h2" }: { next: string; title?: string; text?: string; as?: "h1" | "h2" }) {
   const q = `?next=${encodeURIComponent(next)}`;
   return (
     <section className="card p-6 text-center sm:p-10">
       <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald/10 text-emerald">
         <Lock className="h-6 w-6" aria-hidden="true" />
       </span>
-      <h2 className="mt-4 text-xl font-bold sm:text-2xl">{title}</h2>
+      <H className="mt-4 text-xl font-bold sm:text-2xl">{title}</H>
       <p className="mx-auto mt-2 max-w-md text-muted">
         {text ?? "Darslar, testlar va videolar bepul, faqat hisob kerak. Ro'yxatdan o'tish bir daqiqa oladi, Google orqali ham bo'ladi."}
       </p>

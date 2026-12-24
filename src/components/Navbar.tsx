@@ -14,8 +14,8 @@ const LINKS = [
   { href: "/knowledge", label: "Bilimlar bazasi" },
   { href: "/videos", label: "Video darslar" },
   { href: "/resources", label: "Resurslar" },
-  { href: "/announcements", label: "E'lonlar" },
   { href: "/about", label: "Biz haqimizda" },
+  { href: "/contact", label: "Aloqa" },
 ];
 
 export function ThemeToggle() {
@@ -40,6 +40,12 @@ export function Navbar() {
   const { user, role, logout, loading } = useAuth();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
@@ -103,7 +109,7 @@ export function Navbar() {
           <button
             className="rounded-xl p-2 xl:hidden"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Menyuni ochish"
+            aria-label={open ? "Menyuni yopish" : "Menyuni ochish"}
             aria-expanded={open}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -117,9 +123,6 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Link href="/contact" className="block rounded-lg px-3 py-2.5 font-medium hover:bg-slate-100 dark:hover:bg-white/5">
-            Aloqa
-          </Link>
           <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 dark:border-white/10">
             {user ? (
               <>

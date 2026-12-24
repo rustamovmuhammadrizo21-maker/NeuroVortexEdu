@@ -9,6 +9,7 @@ import { auth } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
 import { authErrorMessage } from "@/lib/authErrors";
+import { takeNext } from "@/lib/nextPath";
 import { Loading, NotConfigured } from "@/components/ui/States";
 
 export default function VerifyEmailPage() {
@@ -36,7 +37,7 @@ export default function VerifyEmailPage() {
       await refresh();
       if (auth().currentUser?.emailVerified) {
         await bootstrap(); // asoschilar uchun admin roli shu yerda beriladi
-        router.push("/dashboard");
+        router.push(takeNext() ?? "/dashboard");
       } else setMsg({ type: "error", text: "Email hali tasdiqlanmagan. Pochtangizdagi havolani bosing." });
     } catch (e) {
       setMsg({ type: "error", text: authErrorMessage(e) });
@@ -60,9 +61,9 @@ export default function VerifyEmailPage() {
 
   if (user.emailVerified)
     return (
-      <AuthCard title="Email tasdiqlangan ✓">
+      <AuthCard title="Email tasdiqlandi">
         <button className="btn-primary w-full" onClick={check} disabled={busy}>
-          Kabinetga o&apos;tish
+          Davom etish
         </button>
       </AuthCard>
     );

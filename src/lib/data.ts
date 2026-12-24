@@ -46,9 +46,15 @@ export async function listPublished<T extends WithId & { order?: number }>(
   return (await list<T>(col, ...c)).sort(byOrder);
 }
 
+/** Sahifa endi ochilganda Firebase sessiyani tiklab bo'lguncha kutadi */
+async function signedIn() {
+  await auth().authStateReady();
+  return Boolean(auth().currentUser);
+}
+
 /** Darslar ro'yxati: tizimga kirgan bo'lsa to'liq, mehmon uchun matnsiz qisqa ro'yxat */
 async function lessonList(filters: Record<string, string> = {}): Promise<Lesson[]> {
-  if (auth().currentUser) return listPublished<Lesson>("lessons", filters);
+  if (await signedIn()) return listPublished<Lesson>("lessons", filters);
   return lessonIndex(filters);
 }
 
@@ -94,7 +100,7 @@ export const api = {
   quizzesForLesson: (lessonId: string) => listPublished<Quiz & { order?: number }>("quizzes", { lessonId }),
   /** Testlar faqat tizimga kirganlarga ochiq */
   quizzesForCourse: async (courseId: string) =>
-    auth().currentUser ? listPublished<Quiz & { order?: number }>("quizzes", { courseId }) : [],
+    (await signedIn()) ? listPublished<Quiz & { order?: number }>("quizzes", { courseId }) : [],
   quiz: (id: string) => getById<Quiz>("quizzes", id),
   resources: () => listPublished<Resource>("resources"),
   announcements: async () =>

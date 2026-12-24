@@ -4,7 +4,7 @@ import { ParticlesBackground } from "@/components/ParticlesBackground";
 
 export function Loading({ label = "Yuklanmoqda..." }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-16 text-sm text-muted" role="status">
+    <div className="flex min-h-[50vh] items-center justify-center gap-2 py-16 text-sm text-muted" role="status">
       <Loader2 className="h-5 w-5 animate-spin text-electric" /> {label}
     </div>
   );
@@ -68,11 +68,11 @@ export function PageHeader({
   return (
     <section className="nv-hero-bg relative overflow-hidden bg-light dark:bg-surface">
       <ParticlesBackground />
-      <div className="container-page relative pt-14 pb-24 sm:pt-20 sm:pb-28">
+      <div className="container-page relative pt-12 pb-14 sm:pt-16 sm:pb-20">
         {eyebrow && (
           <p className="text-sm font-semibold text-emerald">{eyebrow}</p>
         )}
-        <h1 className="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className={`${eyebrow ? "mt-3" : ""} max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl`}>{title}</h1>
         {text && <p className="mt-4 max-w-2xl text-lg text-muted">{text}</p>}
         {children}
       </div>

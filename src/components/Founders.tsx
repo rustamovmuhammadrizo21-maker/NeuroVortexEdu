@@ -7,6 +7,7 @@ export function Founders({ compact = false, headless = false }: { compact?: bool
   return (
     <section className={compact ? "" : "bg-light py-24 dark:bg-surface"}>
       <div className={compact ? "" : "container-page"}>
+        {headless && <h2 className="sr-only">Asoschilar</h2>}
         {!headless && (
           <Reveal>
             <div className="text-center">

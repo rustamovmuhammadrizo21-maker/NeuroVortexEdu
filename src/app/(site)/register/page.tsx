@@ -9,6 +9,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
 import { GoogleButton } from "@/components/GoogleButton";
 import { authErrorMessage } from "@/lib/authErrors";
+import { rememberNext } from "@/lib/nextPath";
 import { NotConfigured } from "@/components/ui/States";
 
 export default function RegisterPage() {
@@ -50,6 +51,7 @@ function RegisterForm() {
       } catch (err) {
         console.error("bootstrap", err);
       }
+      rememberNext(next);
       router.push("/verify-email");
     } catch (err) {
       setError(authErrorMessage(err));
