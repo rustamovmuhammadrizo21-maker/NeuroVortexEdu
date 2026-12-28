@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
+import { stripLesson } from "@/lib/lessonStrip";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,14 +21,14 @@ export async function GET(req: Request) {
     if (key === "id") {
       const snap = await adminDb().collection("lessons").doc(v).get();
       const d = snap.data();
-      const lessons = snap.exists && d?.status === "published" ? [strip(snap.id, d)] : [];
+      const lessons = snap.exists && d?.status === "published" ? [stripLesson(snap.id, d)] : [];
       return NextResponse.json({ lessons }, { headers: CACHE });
     }
     q = q.where(key, "==", v);
   }
   try {
     const snap = await q.get();
-    const lessons = snap.docs.map((d) => strip(d.id, d.data())).sort((a, b) => a.order - b.order);
+    const lessons = snap.docs.map((d) => stripLesson(d.id, d.data())).sort((a, b) => a.order - b.order);
     return NextResponse.json({ lessons }, { headers: CACHE });
   } catch (e) {
     console.error("lesson-index", e);
@@ -36,27 +37,3 @@ export async function GET(req: Request) {
 }
 
 const CACHE = { "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600" };
-
-function strip(id: string, d: FirebaseFirestore.DocumentData) {
-  return {
-    id,
-    moduleId: d.moduleId,
-    courseId: d.courseId,
-    academyId: d.academyId,
-    title: d.title,
-    summary: d.summary ?? "",
-    objectives: d.objectives ?? [],
-    content: "",
-    exercises: "",
-    video: d.video ?? null,
-    resources: [],
-    references: [],
-    tags: d.tags ?? [],
-    difficulty: d.difficulty,
-    estimatedMinutes: d.estimatedMinutes ?? 0,
-    order: d.order ?? 0,
-    status: d.status,
-    authorName: d.authorName ?? "",
-    lastReviewedAt: d.lastReviewedAt,
-  };
-}
