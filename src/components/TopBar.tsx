@@ -6,7 +6,7 @@ export function TopBar() {
   return (
     <aside aria-label="Qo'shimcha havolalar" className="hidden bg-black text-white/75 sm:block">
       <div className="container-page flex h-10 items-center justify-between text-[13px]">
-        <span>Barcha kurslar va darslar bepul</span>
+        <span>Dasturlash, ingliz tili va xorijda o&apos;qish</span>
         <a href={CONTACT.telegram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#34d399]">
           <Send className="h-3.5 w-3.5" aria-hidden="true" /> {CONTACT.telegram.handle}
         </a>

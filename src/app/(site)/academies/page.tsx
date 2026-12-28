@@ -26,7 +26,7 @@ export default function AcademiesPage() {
       <PageHeader
         eyebrow="Akademiyalar"
         title="To'rtta yo'nalish, bitta maqsad"
-        text="O'zingizga kerakli yo'nalishni tanlang. Barcha kurslar bepul."
+        text="O'zingizga kerakli yo'nalishni tanlang."
       />
       <div className="container-page py-12">
         {error && <ErrorBox message={error} onRetry={reload} />}

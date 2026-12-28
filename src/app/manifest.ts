@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "NeuroVortex Edu",
     short_name: "NeuroVortex",
-    description: "O'zbek tilidagi bepul ta'lim platformasi",
+    description: "O'zbek tilidagi ta'lim platformasi",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

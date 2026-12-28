@@ -11,11 +11,11 @@ export function LoginRequired({ next, title = "Davom etish uchun ro'yxatdan o'ti
       </span>
       <H className="mt-4 text-xl font-bold sm:text-2xl">{title}</H>
       <p className="mx-auto mt-2 max-w-md text-muted">
-        {text ?? "Darslar, testlar va videolar bepul, faqat hisob kerak. Ro'yxatdan o'tish bir daqiqa oladi, Google orqali ham bo'ladi."}
+        {text ?? "Dars, test va videolarni ochish uchun hisob kerak. Ro'yxatdan o'tish bir daqiqa oladi, Google orqali ham bo'ladi."}
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link href={`/register${q}`} className="btn-primary">
-          Bepul ro&apos;yxatdan o&apos;tish
+          Ro&apos;yxatdan o&apos;tish
         </Link>
         <Link href={`/login${q}`} className="btn-ghost">
           Hisobim bor, kirish

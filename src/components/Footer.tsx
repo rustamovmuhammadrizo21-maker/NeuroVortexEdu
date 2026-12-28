@@ -45,7 +45,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari. O&apos;zbek tilida, noldan va bepul.
+            Ingliz tili, xorijda o&apos;qish, dasturlash va kompyuter fanlari. O&apos;zbek tilida, noldan.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-white/70">
             <li>
@@ -67,7 +67,7 @@ export function Footer() {
             ))}
           </ul>
           <Link href="/register" className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#10b981] px-5 py-3 text-sm font-bold text-black transition hover:bg-[#34d399]">
-            Bepul boshlash <ArrowRight className="h-4 w-4" />
+            Boshlash <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         {COLS.map((c) => (

@@ -15,7 +15,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="Biz haqimizda" text="NeuroVortex Edu ikki o'quvchi yaratgan bepul ta'lim platformasi. Dasturlash, ingliz tili, kompyuter fanlari va xorijda o'qish haqida o'zbek tilida, sodda qilib yozamiz." />
+      <PageHeader title="Biz haqimizda" text="NeuroVortex Edu ikki o'quvchi yaratgan ta'lim platformasi. Dasturlash, ingliz tili, kompyuter fanlari va xorijda o'qish haqida o'zbek tilida, sodda qilib yozamiz." />
       <div className="container-page max-w-5xl space-y-16 py-14">
         <Founders compact headless />
 
@@ -32,13 +32,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold">Nega bepul?</h2>
-          <p className="mt-3 max-w-3xl text-muted">
-            Bilim olish pulga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz. Barcha dars, test va videolar o&apos;quvchilar
-            uchun bepul, reklama yo&apos;q. Sayt Firebase va Vercel xizmatlarining bepul tariflarida ishlaydi. O&apos;quvchilar
-            ko&apos;payib, xarajat paydo bo&apos;lsa, uni homiylik yoki grant orqali qoplashga harakat qilamiz. O&apos;quvchidan pul olinmaydi.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link href="/academies" className="btn-primary">Darslarni ko&apos;rish</Link>
             <Link href="/contact" className="btn-ghost">Bizga yozish</Link>
           </div>

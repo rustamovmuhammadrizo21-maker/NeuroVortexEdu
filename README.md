@@ -1,6 +1,6 @@
 # NeuroVortex Edu — Learn Without Limits
 
-Bepul ta'lim platformasi: **English**, **Global**, **Competitive Programming** va **Computer Science** akademiyalari.
+Ta'lim platformasi: **English**, **Global**, **Competitive Programming** va **Computer Science** akademiyalari.
 
 **Texnologiyalar:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Firebase Authentication · Cloud Firestore · Firebase Storage · Firebase Admin SDK · Vercel.
 

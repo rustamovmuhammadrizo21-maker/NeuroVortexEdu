@@ -74,7 +74,6 @@ const LESSON_STEPS = [
 ];
 
 const FAQ = [
-  ["Platforma haqiqatan ham bepulmi?", "Ha. NeuroVortex Edu o'quvchilar uchun to'liq bepul: barcha kurslar, darslar va testlar. Majburiy obuna yoki yashirin to'lov yo'q."],
   ["Qanday ro'yxatdan o'taman?", "\"Ro'yxatdan o'tish\" tugmasini bosing va email yoki Google hisobingiz bilan hisob yarating. Email bilan ro'yxatdan o'tsangiz, pochtangizga kelgan havola orqali uni tasdiqlang."],
   ["Darslar qaysi tilda?", "Asosiy til o'zbek tili. Texnik atamalar kerak bo'lganda inglizcha qoldirilib, o'zbekcha tushuntiriladi."],
   ["Hech narsa bilmasam ham boshlay olamanmi?", "Ha. Hozirgi barcha darslar boshlang'ich darajada va noldan tushuntiriladi. Qiyinroq mavzular bosqichma-bosqich qo'shib boriladi."],
@@ -145,10 +144,9 @@ export default function HomePage() {
                   Biz ikki o&apos;quvchimiz. Sifatli ta&apos;lim moddiy imkoniyatga bog&apos;liq bo&apos;lmasligi kerak deb hisoblaymiz va
                   o&apos;zimiz o&apos;rganayotgan narsalarni o&apos;zbek tilida, sodda qilib yozib boryapmiz.
                 </p>
-                <p className="mt-3 text-white/60">Platforma bepul va reklamasiz.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <StarLink href="/register" className="!px-6 !py-3.5 text-base">
-                    Bepul ro&apos;yxatdan o&apos;tish <ArrowRight className="h-5 w-5" />
+                    Ro&apos;yxatdan o&apos;tish <ArrowRight className="h-5 w-5" />
                   </StarLink>
                   <Link href="/about" className="btn !rounded-2xl border border-white/20 !px-6 !py-3.5 text-base text-white hover:bg-white/10">
                     Batafsil

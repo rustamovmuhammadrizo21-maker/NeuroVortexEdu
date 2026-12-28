@@ -13,12 +13,12 @@ export function HomeHero({ starts, lessonCount }: { starts: StartLesson[]; lesso
 
       <div className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
         <div>
-          <p className="text-sm font-semibold text-[#34d399]">Bepul ta&apos;lim platformasi</p>
+          <p className="text-sm font-semibold text-[#34d399]">O&apos;zbek tilidagi ta&apos;lim platformasi</p>
           <h1 className="mt-4 text-[2.1rem] leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Dasturlash, ingliz tili va xorijda o&apos;qish. Noldan, o&apos;zbek tilida.
           </h1>
           <p className="mt-5 max-w-xl text-base text-white/75 sm:text-lg">
-            Hozir {lessonCount} ta dars bor. Har birida oddiy tushuntirish, misollar va oxirida qisqa test. Pul to&apos;lash shart emas.
+            Hozir {lessonCount} ta dars bor. Har birida oddiy tushuntirish, misollar va oxirida qisqa test.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

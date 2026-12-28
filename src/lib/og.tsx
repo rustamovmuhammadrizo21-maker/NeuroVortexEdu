@@ -52,7 +52,7 @@ export function ogImage({ eyebrow, title, subtitle }: { eyebrow: string; title: 
           {subtitle && <div style={{ marginTop: 22, fontSize: 28, color: "rgba(255,255,255,0.72)", maxWidth: 980 }}>{subtitle}</div>}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "rgba(255,255,255,0.6)" }}>
-          <span>O&apos;zbek tilida · noldan · bepul</span>
+          <span>O&apos;zbek tilida · noldan</span>
           <span>neurovortexedu.com</span>
         </div>
       </div>

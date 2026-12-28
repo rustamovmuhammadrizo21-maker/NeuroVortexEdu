@@ -61,7 +61,7 @@ function RegisterForm() {
   }
 
   return (
-    <AuthCard title="Ro'yxatdan o'tish" subtitle="Bepul hisob yarating. Barcha kurslar ochiq.">
+    <AuthCard title="Ro'yxatdan o'tish" subtitle="Hisob yarating va darslarni boshlang.">
       <form onSubmit={submit} className="space-y-4">
         {error && <FormMessage type="error">{error}</FormMessage>}
         <GoogleButton next={next} onError={setError} />
