@@ -5531,6 +5531,119 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. was yoki were qo'ying: I ___ reading. They ___ playing. She ___ cooking. We ___ watching TV. It ___ raining.\n2. Fe'llarni to'g'ri zamonda yozing: I (have) dinner when the phone (ring). While she (walk) home, she (see) an old friend. They (play) football when it (start) to rain.\n3. Inkor va so'roq shaklga o'tkazing: *He was sleeping. They were listening to music.*\n4. Ingliz tiliga tarjima qiling: *Soat beshda u (qiz bola) kitob o'qiyotgan edi. Ular uxlamayotgan edilar. Men uyga ketayotganimda yomg'ir boshlandi.*\n5. Kecha soat yettida oila a'zolaringiz nima qilayotgani haqida to'rtta gap yozing."
  },
  {
+  "id": "en-present-perfect",
+  "module": "ge-tenses",
+  "title": "Present Perfect Simple: o'tmish va hozir bog'langan zamon",
+  "summary": "O'tmishda bo'lgan, lekin hozirgi vaqt bilan bog'liq ishlar haqida gapirishni o'rganamiz: I have lost my keys. have / has + fe'lning uchinchi shakli, ever va never, been va gone, for va since, just, already, yet hamda Past Simple bilan farqini bilib olasiz.",
+  "objectives": [
+   "have / has va fe'lning uchinchi shakli bilan gap tuzish",
+   "Present Perfect ishlatiladigan to'rtta holatni farqlash",
+   "for, since, just, already, yet so'zlarini to'g'ri ishlatish",
+   "Present Perfect bilan Past Simple farqini tushunish"
+  ],
+  "tags": [
+   "present perfect",
+   "for",
+   "since",
+   "tenses",
+   "grammar",
+   "A2",
+   "B1"
+  ],
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "order": 5,
+  "lastReviewedAt": "2026-12-31",
+  "video": "https://www.youtube.com/watch?v=Pf44s7-CVSE",
+  "resources": [
+   {
+    "title": "British Council LearnEnglish — boshlovchilar uchun materiallar",
+    "url": "https://learnenglish.britishcouncil.org/"
+   }
+  ],
+  "references": [
+   {
+    "title": "British Council LearnEnglish — Present perfect",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-perfect"
+   }
+  ],
+  "quiz": {
+   "passingScore": 60,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "To'g'ri gapni tanlang:",
+     "options": [
+      "She has went home.",
+      "She has gone home.",
+      "She have gone home.",
+      "She has go home."
+     ],
+     "correctIndex": 1,
+     "explanation": "has dan keyin fe'lning uchinchi shakli kerak: go, went, gone. She has gone home."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: I have lived here ___ 2015.",
+     "options": [
+      "for",
+      "since",
+      "ago",
+      "yet"
+     ],
+     "correctIndex": 1,
+     "explanation": "since boshlanish vaqtini bildiradi: since 2015. for esa davomiylikni bildiradi: for ten years."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gap to'g'ri?",
+     "options": [
+      "I have seen Malika yesterday.",
+      "I saw Malika yesterday.",
+      "I have saw Malika yesterday.",
+      "I seen Malika yesterday."
+     ],
+     "correctIndex": 1,
+     "explanation": "yesterday aniq o'tgan vaqt, shuning uchun Past Simple ishlatiladi: I saw Malika yesterday."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "`He has gone to London.` gapining ma'nosi qaysi?",
+     "options": [
+      "U Londonga borib, qaytib kelgan.",
+      "U Londonga ketgan va hali qaytmagan.",
+      "U Londonga bormoqchi.",
+      "U hech qachon Londonda bo'lmagan."
+     ],
+     "correctIndex": 1,
+     "explanation": "gone: ketgan, hali qaytmagan. Borib qaytgan bo'lsa, been ishlatiladi: He has been to London."
+    },
+    {
+     "id": "q5",
+     "type": "true_false",
+     "prompt": "never bilan bir gapda haven't ham ishlatiladi.",
+     "correctIndex": 1,
+     "explanation": "Noto'g'ri. never o'zi inkor ma'nosini beradi: I have never seen the sea."
+    },
+    {
+     "id": "q6",
+     "type": "short_answer",
+     "prompt": "`write` fe'lining uchinchi shaklini yozing.",
+     "acceptedAnswers": [
+      "written"
+     ],
+     "explanation": "write, wrote, written."
+    }
+   ]
+  },
+  "content": "## Present Perfect Simple nimani bildiradi?\n\nO'zbek tilida bu zamonga to'liq mos keladigan yagona shakl yo'q, shuning uchun uning ma'nosini misollar orqali tushunish muhim.\n\n**Present Perfect Simple** o'tmishda bo'lgan, lekin **hozirgi vaqt bilan bog'liq** ishni bildiradi.\n\n> I **have lost** my keys. *(Men kalitlarimni yo'qotib qo'ydim.)*\n\nBu gapda ish qachon bo'lgani emas, uning hozirgi natijasi muhim: hozir kalit yo'q.\n\n## Yasalishi\n\n**Ega + have / has + fe'lning uchinchi shakli**\n\n| Ega | Yordamchi fe'l | To'liq shakli | Qisqa shakli |\n| --- | --- | --- | --- |\n| I / you / we / they | **have** | I **have finished**. | I**'ve** finished. |\n| he / she / it | **has** | She **has finished**. | She**'s** finished. |\n\nBu yerda **she's** shakli **she has** degan ma'noni bildiradi.\n\n### Fe'lning uchinchi shakli\n\nTo'g'ri fe'llarda u **-ed** bilan yasaladi: work, worked, **worked**. Noto'g'ri fe'llarniki yod olinadi:\n\n| 1-shakl | 2-shakl | 3-shakl | Ma'nosi |\n| --- | --- | --- | --- |\n| go | went | **gone** | bormoq |\n| see | saw | **seen** | ko'rmoq |\n| eat | ate | **eaten** | yemoq |\n| do | did | **done** | qilmoq |\n| write | wrote | **written** | yozmoq |\n| be | was / were | **been** | bo'lmoq |\n| lose | lost | **lost** | yo'qotmoq |\n\n### Inkor va so'roq gap\n\n> I **haven't finished**. *(Men tugatmadim.)*\n>\n> She **hasn't called**. *(U qo'ng'iroq qilmadi.)*\n>\n> **Have** you **finished**? *(Siz tugatdingizmi?)* — Yes, I **have**. / No, I **haven't**.\n\n## Qachon ishlatiladi?\n\n### 1. Natijasi hozir sezilib turgan ish\n\n> She **has broken** her arm. *(U qo'lini sindirib olgan. Qo'li hozir ham singan.)*\n>\n> I **have done** my homework. *(Men uy vazifamni bajarib bo'ldim. Vazifa hozir tayyor.)*\n\n### 2. Hayotiy tajriba\n\nBunda ishning aniq vaqti aytilmaydi.\n\n> I **have been** to Samarkand. *(Men Samarqandda bo'lganman.)*\n>\n> **Have** you **ever eaten** sushi? *(Siz hech sushi yeb ko'rganmisiz?)*\n>\n> I **have never seen** the sea. *(Men dengizni hech qachon ko'rmaganman.)*\n\n**never** o'zi inkor ma'nosini beradi, shuning uchun u bilan **not** ishlatilmaydi.\n\n#### Been va gone\n\n| Gap | Ma'nosi |\n| --- | --- |\n| He has **been** to London. | U Londonga borib, qaytib kelgan. |\n| He has **gone** to London. | U Londonga ketgan va hali qaytmagan. |\n\n### 3. O'tmishda boshlanib, hozirgacha davom etayotgan holat\n\n> I **have lived** here for ten years. *(Men bu yerda o'n yildan beri yashayman.)*\n\n| So'z | Nimani bildiradi | Misol |\n| --- | --- | --- |\n| **for** | davomiylik | for ten years, for two hours |\n| **since** | boshlanish vaqti | since 2015, since Monday |\n\n### 4. Just, already, yet\n\n| So'z | Ma'nosi | Misol |\n| --- | --- | --- |\n| **just** | hozirgina | I have **just** eaten. |\n| **already** | allaqachon | I have **already** seen this film. |\n| **yet** | hali (inkor va so'roqda) | I haven't finished **yet**. Have you finished **yet**? |\n\n**just** va **already** odatda have / has dan keyin, **yet** esa gap oxirida turadi.\n\n## Past Simple bilan farqi\n\nIshning o'tmishdagi **aniq vaqti** aytilsa, Present Perfect ishlatilmaydi.\n\n- ❌ I have seen Malika yesterday.\n- ✅ I **saw** Malika **yesterday**.\n\n**yesterday, last week, in 2020, two days ago** kabi so'zlar Past Simple bilan ishlatiladi.\n\n| Gap | Ma'nosi |\n| --- | --- |\n| I **have lost** my keys. | Kalitlar hozir ham yo'q. |\n| I **lost** my keys yesterday. | Bu kecha bo'lgan voqea haqidagi xabar. |\n\n## Namuna suhbat\n\n> — **Have** you ever **been** to Bukhara? *(Siz Buxoroda bo'lganmisiz?)*\n>\n> — Yes, I **have**. *(Ha, bo'lganman.)*\n>\n> — When **did** you **go**? *(Qachon borgansiz?)*\n>\n> — I **went** there last summer. *(O'tgan yozda borganman.)*\n\nBirinchi savol tajriba haqida, shuning uchun Present Perfect ishlatildi. Keyingi savol aniq vaqt haqida, shuning uchun Past Simple ishlatildi.\n\n## Keng tarqalgan xatolar\n\n1. **Hozirgacha davom etayotgan holatga Present Simple:** `I live here since 2015.` → I **have lived** here since 2015.\n2. **Uchinchi shakl o'rniga ikkinchisi:** `She has went home.` → She has **gone** home.\n3. **Aniq o'tgan vaqt bilan Present Perfect:** `I have seen him yesterday.` → I **saw** him yesterday.\n4. **for va since ni almashtirish:** `since ten years` → **for** ten years.\n\n## Xulosa\n\n- Yasalishi: **have / has + fe'lning uchinchi shakli**.\n- Hozirgi natija, hayotiy tajriba va hozirgacha davom etayotgan holatni bildiradi.\n- Aniq o'tgan vaqt aytilsa, **Past Simple** ishlatiladi.\n",
+  "exercises": "1. Fe'llarning uchinchi shaklini yozing: *go, see, eat, do, write, be, lose, work, finish*.\n2. for yoki since qo'ying: ___ Monday, ___ three years, ___ 2018, ___ two hours, ___ last summer.\n3. Present Perfect yoki Past Simple'ni tanlang: I (see) this film yesterday. She (just / eat). We (know) Aziz for five years. They (go) to Bukhara last week.\n4. Ingliz tiliga tarjima qiling: *Men hozirgina non sotib oldim. U (o'g'il bola) hali kelmadi. Biz Azizni besh yildan beri taniymiz. Men kecha film ko'rdim.*\n5. Hayotingizda qilib ko'rgan uchta ish va hech qachon qilmagan uchta ish haqida gap yozing."
+ },
+ {
   "id": "gl-what-is-studying-abroad",
   "module": "sa-choosing",
   "title": "Xorijda o'qish nima? Ta'lim bosqichlari bilan tanishuv",
