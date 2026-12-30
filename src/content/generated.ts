@@ -5550,7 +5550,7 @@ export const LESSONS: RawLesson[] = [
    "A2",
    "B1"
   ],
-  "difficulty": "intermediate",
+  "difficulty": "beginner",
   "minutes": 35,
   "order": 5,
   "lastReviewedAt": "2026-12-31",
