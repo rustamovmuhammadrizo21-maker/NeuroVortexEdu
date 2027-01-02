@@ -68,8 +68,8 @@ const STARTS: StartLesson[] = CATALOG.flatMap((a) => {
 
 const LESSON_STEPS = [
   "Mavzu avval kundalik hayotdagi o'xshatish bilan tushuntiriladi, qoida keyin keladi.",
-  "Kod misollarini nusxalab, o'zingiz ishga tushirib ko'rasiz.",
-  "Oxirida 5–6 savollik test bor. Xato qilsangiz, nega xato ekani yozilgan.",
+  "Kod misollarini shu sahifaning o'zida o'zgartirib, ishga tushirasiz. Hech narsa o'rnatish shart emas.",
+  "Oxirida 10–15 savollik test bor. Xato qilsangiz, nega xato ekani yozilgan.",
   "Ko'p darslarda video ham bor, u shu sahifaning o'zida ochiladi.",
 ];
 
@@ -115,7 +115,7 @@ export default function HomePage() {
             <Reveal>
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Dars qanday tuzilgan?</h2>
               <p className="mt-4 max-w-xl text-muted">
-                Namunadagi kod va savol &quot;A + B&quot; darsidan olingan. Javobni tanlab ko&apos;ring.
+                Namunadagi kod va savol &quot;A + B&quot; darsidan olingan. Kodni ishga tushiring va javobni tanlab ko&apos;ring.
               </p>
               <ol className="mt-8 max-w-xl list-decimal space-y-3 pl-5 marker:font-bold marker:text-emerald">
                 {LESSON_STEPS.map((t) => (

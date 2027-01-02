@@ -8,6 +8,7 @@ import { api, myProgress, setLessonCompleted, useAsync } from "@/lib/data";
 import { firebaseConfigured } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { Markdown } from "@/components/Markdown";
+import { PythonRunner } from "@/components/PythonRunner";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { QuizPlayer } from "@/components/QuizPlayer";
 import { Breadcrumbs, DifficultyBadge } from "@/components/ContentBits";
@@ -188,13 +189,20 @@ function LessonContent({ id }: { id: string }) {
           )}
 
           <section className="card p-6 sm:p-8">
-            <Markdown>{lesson.content}</Markdown>
+            <Markdown runnable>{lesson.content}</Markdown>
           </section>
 
           {lesson.exercises?.trim() && (
             <section className="card p-6 sm:p-8">
               <h2 className="flex items-center gap-2 text-xl font-bold"><PenLine className="h-5 w-5 text-electric" /> Amaliy mashqlar</h2>
-              <div className="mt-2"><Markdown>{lesson.exercises}</Markdown></div>
+              <div className="mt-2"><Markdown runnable>{lesson.exercises}</Markdown></div>
+              {lesson.content.includes("```python") && (
+                <div className="mt-6">
+                  <h3 className="font-bold">Yechimingizni shu yerda sinang</h3>
+                  <p className="mt-1 text-sm text-muted">Kodni yozing va ishga tushiring. Yozganingiz shu brauzerda saqlanib turadi.</p>
+                  <PythonRunner key={id} code="# Kodingizni shu yerga yozing" storageKey={`nv-code-${id}`} label="Mashqlar uchun kod muharriri" minRows={6} />
+                </div>
+              )}
             </section>
           )}
 

@@ -146,9 +146,9 @@ print(n, 2 * n, n * n)    # 5 10 25
 
 Har bir masala uch qadam: **o'qi → hisobla → chiqar**.
 
-## OnlineGDB'da qanday sinash kerak?
+## Kirishni qanday sinash kerak?
 
-Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'lumotini yozib, Enter bosing.
+Kod ostidagi **Ishga tushirish** tugmasini bosing. Dastur `input()` ga yetganda pastda maydon ochiladi: kirish ma'lumotini yozib, **Kiritish** tugmasini bosing. Dastur bir necha marta `input()` chaqirsa, maydon har safar yana ochiladi.
 
 ## Keng tarqalgan xatolar
 

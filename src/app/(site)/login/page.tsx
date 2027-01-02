@@ -9,7 +9,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { AuthCard, FormMessage } from "@/components/AuthCard";
 import { GoogleButton } from "@/components/GoogleButton";
 import { authErrorMessage } from "@/lib/authErrors";
-import { rememberNext, safeNext } from "@/lib/nextPath";
+import { safeNext } from "@/lib/nextPath";
 import { NotConfigured } from "@/components/ui/States";
 
 function LoginForm() {
@@ -28,14 +28,13 @@ function LoginForm() {
     setError("");
     setBusy(true);
     try {
-      const cred = await signInWithEmailAndPassword(auth(), email.trim(), password);
+      await signInWithEmailAndPassword(auth(), email.trim(), password);
       try {
         await bootstrap();
       } catch (err) {
         console.error("bootstrap", err);
       }
-      if (!cred.user.emailVerified) rememberNext(next);
-      router.push(cred.user.emailVerified ? (safeNext(next) ?? "/dashboard") : "/verify-email");
+      router.push(safeNext(next) ?? "/dashboard");
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {

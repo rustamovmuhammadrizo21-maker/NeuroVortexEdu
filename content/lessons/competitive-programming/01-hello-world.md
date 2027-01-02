@@ -7,7 +7,7 @@
   "objectives": [
     "Dastur va dasturlash tili nima ekanini oddiy so'zlar bilan tushuntirish",
     "Nima uchun Python'dan boshlashimizni tushunish",
-    "Onlayn muharrirda birinchi dasturni ishga tushirish",
+    "Shu sahifadagi muharrirda birinchi dasturni ishga tushirish",
     "Ekranga matn chiqarish (print)"
   ],
   "tags": ["boshlang'ich", "python", "hello world"],
@@ -70,12 +70,12 @@ Bir tilni yaxshi o'rgansangiz, keyinchalik boshqa tillarni o'rganish ancha oson 
 
 ## Kodni qayerda yozamiz?
 
-Hech narsa o'rnatish shart emas. Brauzerda **OnlineGDB** saytini oching (havolasi pastda, "Manbalar" bo'limida):
+Hech narsa o'rnatish shart emas, kod shu sahifaning o'zida ishlaydi:
 
-1. Yuqori o'ng burchakdagi **Language** ro'yxatidan `Python 3` ni tanlang.
-2. Kodni oynaga yozing.
-3. **Run** tugmasini bosing.
-4. Natija pastdagi oynada chiqadi.
+1. Darsdagi kod misoli ostidagi **Ishga tushirish** tugmasini bosing.
+2. Natija kodning pastida chiqadi.
+3. Kodni o'zgartirib, tugmani yana bosing va natija qanday o'zgarganini ko'ring.
+4. O'zingizning dasturingizni esa pastdagi **Amaliy mashqlar** bo'limidagi bo'sh muharrirda yozing.
 
 ## Birinchi dastur: "Hello, World!"
 
@@ -132,7 +132,7 @@ Qo'shtirnoq ichida bo'lsa — **matn**, kompyuter uni hisoblamaydi. Qo'shtirnoqs
 - Qo'shtirnoq ichidagi narsa — matn, qo'shtirnoqsiz `2 + 3` esa hisoblanadi.
 
 <!-- exercises -->
-1. OnlineGDB'da "Hello, World!" dasturini o'zingiz yozib, ishga tushiring.
+1. Pastdagi muharrirda "Hello, World!" dasturini o'zingiz yozib, ishga tushiring.
 2. Ekranga ismingizni, yoshingizni va sevimli faningizni **uchta alohida qatorda** chiqaring.
 3. `print(10 * 5)` va `print("10 * 5")` dasturlarini ishga tushiring. Natijalar nega har xil?
 4. Ataylab xato qiling: qo'shtirnoqni yopmang yoki qavsni olib tashlang. Xato xabarini o'qing va tuzating.

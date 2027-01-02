@@ -1,3 +1,5 @@
+import { explainError, floatRepr } from "../src/lib/python";
+import { androidBrowserUrl, detectInApp } from "../src/lib/inAppBrowser";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildVideoInfo, extractYouTubeId } from "../src/lib/youtube";
@@ -83,6 +85,28 @@ test("Test baholash: belgidan iborat javoblar aynan solishtiriladi", () => {
   assert.equal(grade("#", "#"), 1);
   assert.equal(grade("#", "@"), 0);
   assert.equal(grade("#", "izoh"), 0);
+});
+
+test("Python muharriri: kasr yozuvi va xato izohlari", () => {
+  assert.equal(floatRepr(10 / 3), "3.3333333333333335");
+  assert.equal(floatRepr(3), "3.0");
+  assert.equal(floatRepr(1e-5), "1e-05");
+  assert.equal(floatRepr(1e16), "1e+16");
+  assert.match(explainError("SyntaxError: bad input", 'print("Salom)'), /1-qator: qo'shtirnoq/);
+  assert.match(explainError("SyntaxError: bad input", "x = 5\nif x > 3\n    print(x)"), /2-qator: oxirida/);
+  assert.match(explainError("SyntaxError: bad input", "if True:\nprint(1)"), /1-qator: ikki nuqtadan keyingi/);
+  assert.match(explainError("SyntaxError: bad input", "x = 5\nif x = 5:\n    print(x)"), /`==`/);
+  assert.match(explainError("SyntaxError: EOF", "print((1 + 2)"), /qavslar/);
+  assert.match(explainError("NameError: name 'y' is not defined"), /nom topilmadi/);
+});
+
+test("Ilova ichidagi brauzer: Google kirish bloklanadigan joylar aniqlanadi", () => {
+  const ig = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22A Instagram 350.0.0";
+  assert.deepEqual(detectInApp(ig), { app: "Instagram", android: false });
+  assert.equal(detectInApp("Mozilla/5.0 (Linux; Android 14; SM-A515F; wv) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36")?.android, true);
+  assert.equal(detectInApp("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"), null);
+  assert.equal(detectInApp("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"), null);
+  assert.match(androidBrowserUrl("https://www.neurovortexedu.com/register?next=%2Flessons%2Fa"), /^intent:\/\/www\.neurovortexedu\.com\/register\?next=%2Flessons%2Fa#Intent;scheme=https;/);
 });
 
 // ---------------- Boshlang'ich kontent ----------------

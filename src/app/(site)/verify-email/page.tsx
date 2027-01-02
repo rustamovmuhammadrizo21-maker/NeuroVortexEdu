@@ -72,7 +72,7 @@ export default function VerifyEmailPage() {
     <AuthCard title="Emailingizni tasdiqlang" subtitle={`Tasdiqlash havolasi ${user.email} manziliga yuborildi.`}>
       <MailCheck className="h-12 w-12 text-electric" />
       <p className="mt-3 text-sm text-muted">
-        Pochtangizni oching va havolani bosing (Spam papkasini ham tekshiring). So&apos;ng pastdagi tugmani bosing.
+        Darslarni hozirning o&apos;zida boshlashingiz mumkin. Emailni keyinroq tasdiqlang: pochtangizga kelgan havolani bosing (Spam papkasini ham tekshiring).
       </p>
       {msg && (
         <div className="mt-4">
@@ -80,15 +80,15 @@ export default function VerifyEmailPage() {
         </div>
       )}
       <div className="mt-5 grid gap-2">
-        <button className="btn-primary" onClick={check} disabled={busy}>
-          Tasdiqladim
+        <button className="btn-primary" onClick={() => router.push(takeNext() ?? "/#academies")}>
+          Darsni boshlash
         </button>
-        <button className="btn-ghost" onClick={resend} disabled={busy}>
+        <button className="btn-ghost" onClick={check} disabled={busy}>
+          Emailni tasdiqladim
+        </button>
+        <button className="min-h-10 text-center text-sm font-semibold text-electric" onClick={resend} disabled={busy}>
           Xatni qayta yuborish
         </button>
-        <Link href="/academies" className="text-center text-sm font-semibold text-electric">
-          Hozircha kurslarni ko&apos;rish
-        </Link>
       </div>
     </AuthCard>
   );

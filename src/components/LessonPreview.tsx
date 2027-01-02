@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Clock, X } from "lucide-react";
 import { GlowCard } from "./Fx";
+import { PythonRunner } from "./PythonRunner";
 import { InlineCode } from "./InlineCode";
 
 export type PreviewQuestion = {
@@ -48,14 +49,7 @@ export function LessonPreview({
       <div className="p-6">
         <h3 className="text-xl font-extrabold">{title}</h3>
 
-        <div className="mt-4 overflow-hidden rounded-2xl bg-[#0b0f0d] text-sm ring-1 ring-black/10 dark:ring-white/10">
-          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 font-mono text-[11px] text-white/50">
-            <span className="h-2 w-2 rounded-full bg-[#10b981]" /> yechim.py
-          </div>
-          <pre className="overflow-x-auto px-4 py-3 font-mono leading-relaxed text-[#d1fae5]">
-            <code>{code}</code>
-          </pre>
-        </div>
+        <PythonRunner code={code} label="Namuna dars kodi" minRows={2} inputHint="Masalan: 3 5" />
 
         <fieldset className="mt-6">
           <legend className="text-sm font-bold">

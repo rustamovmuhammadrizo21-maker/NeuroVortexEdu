@@ -155,7 +155,7 @@ h4 {
   @apply rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[0.88em] text-electric dark:bg-white/10;
 }
 .prose-nv pre code {
-  @apply bg-transparent p-0 text-slate-100;
+  @apply overflow-visible bg-transparent p-0 text-slate-100;
 }
 .prose-nv img {
   @apply my-4 rounded-xl;

@@ -27,7 +27,7 @@ function RegisterForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [password2, setPassword2] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -39,7 +39,6 @@ function RegisterForm() {
     setError("");
     if (name.trim().length < 2) return setError("Ismingizni kiriting.");
     if (password.length < 8) return setError("Parol kamida 8 belgidan iborat bo'lsin.");
-    if (password !== password2) return setError("Parollar mos kelmadi.");
     if (!agree) return setError("Maxfiylik shartlariga rozilik bildiring.");
     setBusy(true);
     try {
@@ -73,15 +72,14 @@ function RegisterForm() {
           <label className="label" htmlFor="email">Email</label>
           <input id="email" type="email" className="input" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="label" htmlFor="pw">Parol</label>
-            <input id="pw" type="password" className="input" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+        <div>
+          <div className="flex items-center justify-between">
+            <label className="label" htmlFor="pw">Parol (kamida 8 belgi)</label>
+            <button type="button" onClick={() => setShowPw((v) => !v)} aria-pressed={showPw} className="mb-1.5 text-xs font-semibold text-electric">
+              {showPw ? "Yashirish" : "Ko'rsatish"}
+            </button>
           </div>
-          <div>
-            <label className="label" htmlFor="pw2">Parolni takrorlang</label>
-            <input id="pw2" type="password" className="input" autoComplete="new-password" required value={password2} onChange={(e) => setPassword2(e.target.value)} />
-          </div>
+          <input id="pw" type={showPw ? "text" : "password"} className="input" autoComplete="new-password" autoCapitalize="off" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
         <label className="flex items-start gap-2.5 text-sm text-muted">
           <input type="checkbox" className="mt-1 h-4 w-4 accent-electric" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
