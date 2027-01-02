@@ -30,7 +30,12 @@
       { "id": "q2", "type": "true_false", "prompt": "Universitetlar ko'pincha faqat oxirgi sinf baholariga emas, bir necha yillik baholarga ham qaraydi.", "correctIndex": 0, "explanation": "To'g'ri. Ko'p universitetlar bir necha yillik transkriptni so'raydi. Shuning uchun baholarni oldindan barqaror saqlash muhim. Aniq talab har bir universitetda farq qiladi." },
       { "id": "q3", "type": "multiple_choice", "prompt": "Faoliyatlarni tanlashda eng to'g'ri yondashuv qaysi?", "options": ["Imkon qadar ko'p to'garakka yozilib, hech birida chuqur ishlamaslik", "O'zingizni haqiqatan qiziqtirgan bir nechta sohada uzoq va chuqur ishlash", "Faqat sertifikat uchun qatnashish", "Hech narsa qilmaslik"], "correctIndex": 1, "explanation": "Chuqurlik va samimiy qiziqish ko'p sonli yuzaki faoliyatdan qimmatliroq." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Katta maqsadni amalga oshirishning eng samarali usuli qaysi?", "options": ["Hammasini oxirgi oyga qoldirish", "Maqsadni kichik haftalik vazifalarga bo'lib, muntazam bajarish", "Faqat motivatsion videolar ko'rish", "Boshqalarning rejasini aynan ko'chirish"], "correctIndex": 1, "explanation": "Kichik va muntazam qadamlar vaqt o'tib katta natija beradi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Xorijga chiqish uchun kerak bo'ladigan asosiy shaxsiy hujjatni yozing (bitta so'z).", "acceptedAnswers": ["pasport", "passport", "xalqaro pasport"], "explanation": "Xalqaro pasport ariza, test va viza uchun kerak bo'ladi. Uni oldindan tayyorlab qo'yish yaxshi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Xorijga chiqish uchun kerak bo'ladigan asosiy shaxsiy hujjatni yozing (bitta so'z).", "acceptedAnswers": ["pasport", "passport", "xalqaro pasport"], "explanation": "Xalqaro pasport ariza, test va viza uchun kerak bo'ladi. Uni oldindan tayyorlab qo'yish yaxshi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Computer Science yo'nalishi uchun ayniqsa qaysi maktab fanlari muhim?", "options": ["Biologiya va kimyo", "Musiqa va mehnat", "Tarix va geografiya", "Matematika va informatika"], "correctIndex": 3, "explanation": "Kelajakdagi yo'nalishga yaqin fanlarga alohida e'tibor bering." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Ariza uchun qaysi elektron pochta manzili mosroq?", "options": ["superstar777@...", "ism.familiya@...", "kotyonok2010@...", "gamerpro@..."], "correctIndex": 1, "explanation": "Rasmiy yozishmalarda jiddiy ko'rinishdagi manzil yaxshi taassurot qoldiradi." },
+      { "id": "q8", "type": "true_false", "prompt": "Oilaviy mas'uliyat yoki ish ham faoliyat sifatida inobatga olinishi mumkin.", "correctIndex": 0, "explanation": "Faoliyat faqat to'garak emas: ish va oilaviy mas'uliyat ham sizning tajribangizni ko'rsatadi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "\"Universitetlarni o'rganish\" maqsadi uchun eng mos haftalik qadam qaysi?", "options": ["Eng mashhurini tanlab, boshqasiga qaramaslik", "Shu hafta viza olish", "Dunyodagi barcha universitetlarni yodlash", "2 ta universitet saytini ko'rib, jadvalga yozish"], "correctIndex": 3, "explanation": "Haftalik qadam kichik, aniq va bajarsa bo'ladigan bo'lishi kerak." },
+      { "id": "q10", "type": "short_answer", "prompt": "O'quvchilar fan bo'yicha bilimini sinaydigan musobaqa qanday ataladi? (bitta so'z)", "acceptedAnswers": ["olimpiada", "olimpiyada", "olympiad"], "explanation": "Olimpiadada natija muhim, lekin orttirilgan tajriba undan ham muhimroq." }
     ]
   }
 }
@@ -122,3 +127,9 @@ Kichik qadamlar muntazam bajarilsa, bir yilda katta natija beradi.
 2. Hozirgacha qatnashgan barcha faoliyatlaringizni yozing: nima, qachon, qancha vaqt, natijasi.
 3. Eng zaif yo'nalishingiz uchun keyingi 4 hafta davomida bajariladigan 4 ta kichik vazifa yozing.
 4. Oilangiz bilan xorijda yoki O'zbekistondagi xalqaro universitetda o'qish rejangiz haqida gaplashing va asosiy fikrlarni yozib qo'ying.
+5. Sevimli faningiz bo'yicha maktab dasturidan tashqari o'rganadigan 3 ta manba (kitob, kurs yoki sayt) yozing.
+6. Faoliyatlar daftarini boshlang: nom, sana, qancha vaqt, natija ustunlari bo'lgan jadval tuzing va kamida bitta qator to'ldiring.
+7. Kichik loyiha o'ylab toping: nima qilasiz, kimga foydasi bor, birinchi qadam qaysi?
+8. Hujjatlaringizni bitta papkaga yig'ing va nima yetishmayotganini ro'yxat qiling.
+9. "Xorijda o'qiyman" maqsadini 5 ta kichik haftalik qadamga bo'ling.
+10. Ko'p to'garakda yuzaki qatnashish bilan ikki sohada chuqur ishlashni solishtiring. Qaysi biri sizga mos va nega?

@@ -29,7 +29,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`n = 7` bo'lsa, qaysi shart bajariladi (rost bo'ladi)?", "options": ["n % 2 == 0", "n % 2 == 1", "n < 5", "n == 8"], "correctIndex": 1, "explanation": "7 ni 2 ga bo'lganda qoldiq 1 chiqadi, demak `n % 2 == 1` — rost. Bu son toq ekanini bildiradi." },
       { "id": "q3", "type": "true_false", "prompt": "Python'da if ichidagi buyruqlar bo'sh joy bilan surib (indent qilib) yozilishi shart.", "correctIndex": 0, "explanation": "To'g'ri. Python qaysi buyruqlar if ga tegishli ekanini aynan bo'sh joy (odatda 4 ta) orqali aniqlaydi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Quyidagi Python kodi `a = 3, b = 9` da nima chiqaradi?\n\nif a > b:\n    print(a)\nelse:\n    print(b)", "options": ["3", "9", "3 va 9", "Hech narsa"], "correctIndex": 1, "explanation": "3 > 9 — yolg'on, shuning uchun else qismi bajariladi va 9 chiqadi." },
-      { "id": "q5", "type": "short_answer", "prompt": "\"Teng emas\" degan taqqoslash belgisini yozing (2 ta belgi).", "acceptedAnswers": ["!="], "explanation": "`!=` — teng emas. Masalan, `5 != 3` rost, `4 != 4` esa yolg'on." }
+      { "id": "q5", "type": "short_answer", "prompt": "\"Teng emas\" degan taqqoslash belgisini yozing (2 ta belgi).", "acceptedAnswers": ["!="], "explanation": "`!=` — teng emas. Masalan, `5 != 3` rost, `4 != 4` esa yolg'on." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Qaysi yozuv `x` ga 5 qiymatini beradi?", "options": ["`x = 5`", "`x == 5`", "`x >= 5`", "`x != 5`"], "correctIndex": 0, "explanation": "Bitta `=` qiymat yozadi. `==` esa tenglikni tekshiradi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nyosh = 15\nif yosh >= 18:\n    print(\"Katta\")\nprint(\"Tamom\")", "options": ["Tamom", "Hech narsa", "Katta va Tamom", "Katta"], "correctIndex": 0, "explanation": "15 >= 18 yolg'on, `if` ichidagi qator o'tkaziladi. `Tamom` surilmagan, u har doim chiqadi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "\"60 va undan yuqori\" sharti qanday yoziladi?", "options": ["`ball <= 60`", "`ball == 60`", "`ball >= 60`", "`ball > 60`"], "correctIndex": 2, "explanation": "`>=` katta yoki teng degani, 60 ning o'zi ham kiradi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Qaysi qator to'g'ri yozilgan?", "options": ["`if (a > b) then`", "`if a > b`", "`if a = b:`", "`if a > b:`"], "correctIndex": 3, "explanation": "`if` qatori ikki nuqta bilan tugaydi, tenglik esa `==` bilan tekshiriladi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 8\nif n % 2 == 0:\n    print(\"Juft\")\nelse:\n    print(\"Toq\")", "options": ["0", "Juft", "Juft va Toq", "Toq"], "correctIndex": 1, "explanation": "8 % 2 = 0, shart rost, demak `Juft`." },
+      { "id": "q11", "type": "true_false", "prompt": "`if` va `else` bloklarining ikkalasi ham bir vaqtda bajarilishi mumkin.", "correctIndex": 1, "explanation": "Ulardan faqat bittasi bajariladi: shart rost bo'lsa `if`, yolg'on bo'lsa `else`." },
+      { "id": "q12", "type": "short_answer", "prompt": "`7 != 7` ifodasining qiymatini yozing (True yoki False).", "acceptedAnswers": ["False", "Yolg'on"], "explanation": "7 o'ziga teng, demak \"teng emas\" degan shart yolg'on." }
     ]
   }
 }
@@ -160,3 +167,8 @@ Python shartlarni **yuqoridan pastga** tekshiradi va birinchi rost chiqqan blokn
 3. Ikki son berilgan. Kichigini chiqaring.
 4. Yil berilgan. Agar u 2000 dan keyin bo'lsa `XXI asr`, aks holda `XXI asrdan oldin` deb chiqaring.
 5. **Codeforces 4A "Watermelon":** tarvuz og'irligi w berilgan. Uni ikkita **juft** og'irlikdagi bo'lakka bo'lish mumkinmi? Masala shartini o'qing va yechishga urinib ko'ring. Maslahat: w = 2 holatini alohida o'ylang.
+6. Son berilgan. U juft bo'lsa `Juft`, aks holda `Toq` deb chiqaring. Kirish: `13` → Chiqish: `Toq`.
+7. Ikki son berilgan. Ular teng bo'lsa `Teng`, aks holda `Teng emas` deb chiqaring.
+8. Test bali berilgan. 60 va undan yuqori bo'lsa `O'tdi`, aks holda `O'tmadi` deb chiqaring. 59, 60 va 61 da sinab ko'ring.
+9. Ikki son berilgan. Kattasidan kichigini ayirib chiqaring. Kirish: `4 10` → Chiqish: `6`.
+10. Chipta 5000 so'm. Cho'ntakdagi pul berilgan. Yetsa qaytimni, yetmasa `Yetmaydi` so'zini chiqaring. Kirish: `8000` → Chiqish: `3000`.

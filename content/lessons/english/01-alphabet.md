@@ -29,7 +29,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Qaysi qatorda faqat unli (vowel) harflar berilgan?", "options": ["B, C, D, F", "A, E, I, O, U", "A, B, C, D", "M, N, L, R"], "correctIndex": 1, "explanation": "Ingliz tilida 5 ta asosiy unli harf bor: A, E, I, O, U. Y harfi ba'zan unli tovushni ham beradi." },
       { "id": "q3", "type": "multiple_choice", "prompt": "`I` harfi alifboda qanday nomlanadi?", "options": ["[i]", "[ay]", "[ey]", "[yu]"], "correctIndex": 1, "explanation": "`I` harfi [ay] deb nomlanadi. \"Men\" ma'nosidagi `I` so'zi ham [ay] deb o'qiladi." },
       { "id": "q4", "type": "true_false", "prompt": "Ingliz tilida so'zlar har doim yozilishidek, harfma-harf o'qiladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Masalan, `knife` [nayf] deb o'qiladi — k harfi umuman eshitilmaydi. Shuning uchun yangi so'zning talaffuzini lug'atdan tekshirish kerak." },
-      { "id": "q5", "type": "short_answer", "prompt": "Alifbodagi oxirgi harfni yozing.", "acceptedAnswers": ["Z", "z"], "explanation": "Oxirgi harf — Z. Britaniyada [zed], Amerikada [zi] deb aytiladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Alifbodagi oxirgi harfni yozing.", "acceptedAnswers": ["Z", "z"], "explanation": "Oxirgi harf — Z. Britaniyada [zed], Amerikada [zi] deb aytiladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "`G` harfi alifboda qanday nomlanadi?", "options": ["[ji]", "[jey]", "[gi]", "[ey]"], "correctIndex": 0, "explanation": "G harfi [ji], J harfi esa [jey] deb nomlanadi. Bu ikkisi ko'p adashtiriladi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "`write` so'zida qaysi harf o'qilmaydi?", "options": ["t", "r", "i", "w"], "correctIndex": 3, "explanation": "`write` [rayt] deb o'qiladi, w eshitilmaydi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Ismingiz qanday yozilishini so'rash uchun qaysi savol beriladi?", "options": ["How are you?", "How do you spell your name?", "How old are you?", "Where are you from?"], "correctIndex": 1, "explanation": "spell: harflab aytmoq. Javobda ism harfma-harf aytiladi." },
+      { "id": "q9", "type": "true_false", "prompt": "`th` harflari bilan yoziladigan tovushda tilning uchi tishlar orasiga qo'yiladi.", "correctIndex": 0, "explanation": "`think`, `this` so'zlarida shunday. Uni [s] yoki [z] deb aytmaslikka harakat qiling." },
+      { "id": "q10", "type": "short_answer", "prompt": "[dabl-yu] deb nomlanadigan harfni yozing.", "acceptedAnswers": ["W"], "explanation": "W harfi [dabl-yu] deyiladi." }
     ]
   }
 }
@@ -120,3 +125,9 @@ Bu ko'nikma telefonda gaplashganda, ro'yxatdan o'tganda va imtihonlarda juda ker
 2. Ismingiz, familiyangiz va shahringiz nomini inglizcha harflab ayting. Masalan: *T – A – S – H – K – E – N – T*.
 3. Quyidagi so'zlarda qaysi harf o'qilmaydi: `knife`, `write`, `hour`, `know`? Cambridge Dictionary'da tekshiring.
 4. `think`, `this`, `water`, `window` so'zlarini lug'atda eshiting va 5 martadan takrorlang.
+5. Quyidagi harflarning nomini yozing: A, E, I, G, J, H, Y, W.
+6. Alifbodagi unli harflarni ajratib yozing: M, A, T, O, E, K, U, S, I.
+7. Inglizcha harflab ayting: BOOK, SCHOOL, WINDOW, JACKET.
+8. `cat` dagi a, `cup` dagi c, `go` dagi g va `sit` dagi i: har birining alifbodagi nomini va so'zdagi tovushini yozing.
+9. Do'stingiz sizga 5 ta ismni harflab aytsin, siz ularni eshitib yozing. Keyin almashing.
+10. Cambridge Dictionary'dan o'qilmaydigan harfi bor yana 3 ta so'z toping va yozib oling.

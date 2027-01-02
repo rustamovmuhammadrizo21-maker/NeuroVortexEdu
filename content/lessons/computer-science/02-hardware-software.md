@@ -28,7 +28,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Quyidagilardan qaysi biri chiqish (output) qurilmasi?", "options": ["Mikrofon", "Sichqoncha", "Printer", "Skaner"], "correctIndex": 2, "explanation": "Printer natijani qog'ozga chiqaradi. Mikrofon, sichqoncha va skaner — kirish qurilmalari." },
       { "id": "q3", "type": "true_false", "prompt": "Operatsion tizim (masalan, Windows yoki Android) tizim dasturiga misol bo'ladi.", "correctIndex": 0, "explanation": "To'g'ri. Operatsion tizim butun kompyuterni boshqaradi va boshqa dasturlar uning ustida ishlaydi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Sensorli ekran (touchscreen) qanday qurilma?", "options": ["Faqat kirish", "Faqat chiqish", "Ham kirish, ham chiqish", "Saqlash qurilmasi"], "correctIndex": 2, "explanation": "Sensorli ekran tasvirni ko'rsatadi (chiqish) va barmoq tegishini sezadi (kirish)." },
-      { "id": "q5", "type": "short_answer", "prompt": "Dasturiy ta'minot ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["software"], "explanation": "Software — dasturiy ta'minot, hardware — apparat ta'minoti." }
+      { "id": "q5", "type": "short_answer", "prompt": "Dasturiy ta'minot ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["software"], "explanation": "Software — dasturiy ta'minot, hardware — apparat ta'minoti." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Quyidagilardan qaysi biri amaliy dastur?", "options": ["Telegram", "Android", "Linux", "Protsessor"], "correctIndex": 0, "explanation": "Telegram aniq bir ishni, xabar almashishni bajaradi. Linux va Android operatsion tizim, protsessor esa qurilma." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Kompyuter qismlarini bir-biriga bog'laydigan plata qanday ataladi?", "options": ["Proyektor", "Ona plata (motherboard)", "Operativ xotira (RAM)", "Operatsion tizim"], "correctIndex": 1, "explanation": "Protsessor, RAM va doimiy xotira ona plata orqali bog'lanadi." },
+      { "id": "q8", "type": "true_false", "prompt": "Skaner chiqish (output) qurilmasi hisoblanadi.", "correctIndex": 1, "explanation": "Skaner qog'ozdagi hujjatni kompyuterga o'tkazadi, demak u kirish qurilmasi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Klaviaturada harf bosilganda signalni qabul qilib, ochiq dasturga uzatadigan qism qaysi?", "options": ["Karnay", "Monitor", "Operatsion tizim", "Printer"], "correctIndex": 2, "explanation": "Klaviatura signal yuboradi, operatsion tizim uni ochiq dasturga uzatadi, monitor esa harfni ko'rsatadi." },
+      { "id": "q10", "type": "short_answer", "prompt": "Apparat ta'minoti (qurilmalar) ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["hardware"], "explanation": "Hardware: qurilmalar, software: dasturlar." }
     ]
   }
 }
@@ -122,3 +127,9 @@ Bitta oddiy harf uchun ham apparat va dastur birga ishlaydi.
 2. Telefoningizdagi 5 ta ilovani yozing va ular nima ish bajarishini bir gapda tushuntiring.
 3. Quyidagilarni hardware va software ga ajrating: monitor, YouTube ilovasi, Android, quloqchin, Chrome, protsessor, kalkulyator ilovasi.
 4. **O'ylab ko'ring:** "Telefonim sekin ishlayapti" — bu hardware muammosimi yoki software? Ikkala variantga misol keltiring.
+5. Quyidagilarni tizim dasturi va amaliy dasturga ajrating: Windows, Chrome, iOS, Word, Linux, Telegram.
+6. Ham kirish, ham chiqish vazifasini bajaradigan qurilmaga misol toping va sababini tushuntiring.
+7. "Hardware pianino, software notalar" o'xshatishiga o'xshash yana bitta o'xshatish o'ylab toping.
+8. Videoqo'ng'iroq paytida qaysi kirish va qaysi chiqish qurilmalari ishlashini yozing.
+9. Siz sichqonchani bosganingizda ilova ochilishigacha nima bo'lishini 4 qadamda yozing.
+10. Qurilma buzilsa va dastur buzilsa, nima qilish kerak? Har biriga bitta misol bilan solishtiring.

@@ -29,7 +29,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`n = 0` bo'lsa, quyidagi kod nima chiqaradi?\n\nif n > 0:\n    print(\"Musbat\")\nelif n < 0:\n    print(\"Manfiy\")\nelse:\n    print(\"Nol\")", "options": ["Musbat", "Manfiy", "Nol", "Hech narsa"], "correctIndex": 2, "explanation": "0 > 0 ham, 0 < 0 ham yolg'on. Hech bir shart bajarilmagani uchun else ishlaydi: Nol." },
       { "id": "q3", "type": "true_false", "prompt": "if–elif–else zanjirida bir nechta shart rost bo'lsa, ularning hammasi bajariladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Shartlar yuqoridan pastga tekshiriladi va birinchi rost chiqqani bajariladi, qolganlari o'tkazib yuboriladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`ball = 95` bo'lsa, bu kod nima chiqaradi?\n\nif ball >= 60:\n    print(3)\nelif ball >= 90:\n    print(5)\nelse:\n    print(2)", "options": ["5", "3", "2", "3 va 5"], "correctIndex": 1, "explanation": "Birinchi shart 95 >= 60 — rost, shuning uchun 3 chiqadi va qolganlari tekshirilmaydi. Shartlar tartibi noto'g'ri: kattasidan boshlash kerak edi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python'da \"else if\" ning qisqa shakli qanday yoziladi? (bitta so'z)", "acceptedAnswers": ["elif"], "explanation": "`elif` — \"else if\" so'zlarining qisqartmasi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python'da \"else if\" ning qisqa shakli qanday yoziladi? (bitta so'z)", "acceptedAnswers": ["elif"], "explanation": "`elif` — \"else if\" so'zlarining qisqartmasi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nball = 75\nif ball >= 90:\n    print(5)\nelif ball >= 70:\n    print(4)\nelif ball >= 60:\n    print(3)\nelse:\n    print(2)", "options": ["5", "4 va 3", "4", "3"], "correctIndex": 2, "explanation": "75 >= 90 yolg'on, 75 >= 70 rost: 4 chiqadi va qolgan shartlar tekshirilmaydi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 10\nif n > 5:\n    print(\"A\")\nif n > 8:\n    print(\"B\")", "options": ["A va B", "Faqat B", "Hech narsa", "Faqat A"], "correctIndex": 0, "explanation": "Bu ikkita alohida `if`, ikkalasi ham tekshiriladi va ikkalasi ham rost." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 10\nif n > 5:\n    print(\"A\")\nelif n > 8:\n    print(\"B\")", "options": ["Faqat B", "A va B", "Hech narsa", "Faqat A"], "correctIndex": 3, "explanation": "Bu bitta zanjir. Birinchi shart rost, shuning uchun `elif` tekshirilmaydi." },
+      { "id": "q9", "type": "true_false", "prompt": "`else n < 0:` yozuvi to'g'ri.", "correctIndex": 1, "explanation": "`else` shartsiz yoziladi. Shart kerak bo'lsa `elif` ishlatiladi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bitta `if` dan keyin nechta `elif` yozish mumkin?", "options": ["Ko'pi bilan ikkita", "Ko'pi bilan beshta", "Istalgancha", "Faqat bitta"], "correctIndex": 2, "explanation": "`elif` lar soni cheklanmagan." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 7\nif n > 0:\n    if n % 2 == 0:\n        print(\"Musbat juft\")\n    else:\n        print(\"Musbat toq\")\nelse:\n    print(\"Musbat emas\")", "options": ["Hech narsa", "Musbat toq", "Musbat juft", "Musbat emas"], "correctIndex": 1, "explanation": "7 > 0 rost, ichki shartda 7 % 2 = 1, demak ichki `else` ishlaydi." },
+      { "id": "q12", "type": "short_answer", "prompt": "`if–elif` zanjiridagi shartlarning hech biri rost bo'lmaganda bajariladigan kalit so'zni yozing.", "acceptedAnswers": ["else"], "explanation": "`else` eng oxirida turadi va hech bir shart bajarilmasa ishlaydi." }
     ]
   }
 }
@@ -175,3 +182,9 @@ Python'da ichki `if` ning bloklari yana 4 ta bo'sh joy bilan, jami 8 ta bilan su
 2. Harorat berilgan. 0 dan past bo'lsa `Sovuq`, 0–20 oralig'ida `Salqin`, 21–30 oralig'ida `Iliq`, 30 dan yuqori bo'lsa `Issiq` deb chiqaring. Chegaralarni (0, 20, 21, 30, 31) sinab ko'ring.
 3. Ikki son berilgan. Birinchisi katta bo'lsa `>`, kichik bo'lsa `<`, teng bo'lsa `=` belgisini chiqaring.
 4. Hafta kuni raqami (1–7) berilgan. 1–5 bo'lsa `Ish kuni`, 6–7 bo'lsa `Dam olish kuni`, boshqa son bo'lsa `Xato` deb chiqaring.
+5. Svetofor rangi matn bo'lib berilgan: `qizil`, `sariq` yoki `yashil`. Mos ravishda `To'xta`, `Tayyorlan`, `Yur` deb chiqaring.
+6. Uchta son berilgan. Eng kattasini `if`, `elif`, `else` bilan toping. Kirish: `4 9 7` → Chiqish: `9`.
+7. Oy raqami (1–12) berilgan. 12, 1, 2 uchun `Qish`, 3–5 uchun `Bahor`, 6–8 uchun `Yoz`, 9–11 uchun `Kuz` deb chiqaring.
+8. Foydalanuvchi yoshi berilgan. 7 dan kichik bo'lsa `Bog'cha`, 7–17 bo'lsa `Maktab`, 18 va undan katta bo'lsa `Kattalar` deb chiqaring. 6, 7, 17, 18 da sinang.
+9. Ikki son va amal belgisi (`+`, `-`, `*`) uch alohida qatorda berilgan. Natijani chiqaring, boshqa belgi kelsa `Xato` deb yozing.
+10. Darsdagi baho dasturida shartlar tartibini ataylab o'zgartiring va 95 uchun nima chiqishini tushuntiring.

@@ -3033,11 +3033,70 @@ export const LESSONS: RawLesson[] = [
       "#"
      ],
      "explanation": "`#` belgisidan keyingi yozuvni kompyuter o'qimaydi — u odamlar uchun yoziladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(\"Salom!\")\nprint(\"Dunyo!\")",
+     "options": [
+      "Salom!Dunyo! bitta qatorda",
+      "Faqat Dunyo!",
+      "Salom! va Dunyo! ikki alohida qatorda",
+      "Faqat Salom!"
+     ],
+     "correctIndex": 2,
+     "explanation": "Har bir `print` natijani yangi qatordan boshlaydi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(10 * 5)",
+     "options": [
+      "\"50\"",
+      "50",
+      "105",
+      "10 * 5"
+     ],
+     "correctIndex": 1,
+     "explanation": "Qo'shtirnoq yo'q, shuning uchun kompyuter ifodani hisoblaydi: 10 * 5 = 50."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Qaysi qatorda xato bor?",
+     "options": [
+      "`print(2 + 3)`",
+      "`print(\"Salom)`",
+      "`print(\"2 + 3\")`",
+      "`print(\"Salom\")`"
+     ],
+     "correctIndex": 1,
+     "explanation": "Ochilgan qo'shtirnoq yopilmagan. To'g'risi: `print(\"Salom\")`."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Kompyuter dasturdagi buyruqlarni aynan yozilgan tartibda bajaradi.",
+     "correctIndex": 0,
+     "explanation": "Kompyuter o'zi o'ylamaydi: u buyruqlarni birin-ketin, yozilgan tartibda bajaradi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(\"Bir\")  # print(\"Ikki\")",
+     "options": [
+      "Bir",
+      "Xato beradi",
+      "Ikki",
+      "Bir va Ikki"
+     ],
+     "correctIndex": 0,
+     "explanation": "`#` dan keyingi hamma narsa izoh, kompyuter uni o'qimaydi. Shuning uchun faqat `Bir` chiqadi."
     }
    ]
   },
   "content": "## Dasturlash nima?\n\nTasavvur qiling, siz do'stingizga choy damlashni o'rgatyapsiz:\n\n1. Choynakka suv quy.\n2. Suvni qaynat.\n3. Choynakka choy sol.\n4. Ustidan qaynoq suv quy.\n5. 5 daqiqa kut.\n\nBu — **ko'rsatmalar ketma-ketligi**. Har bir qadam aniq va tartib muhim: suvni qaynatmasdan choy damlab bo'lmaydi.\n\n**Dastur (programma)** ham xuddi shunday: kompyuterga nima qilishni qadam-baqadam aytib beradigan buyruqlar ro'yxati. **Dasturlash** esa shu buyruqlarni yozish jarayoni.\n\nKompyuter juda tez, lekin o'zi o'ylamaydi. U faqat aytilganini, aynan aytilgan tartibda bajaradi. Shuning uchun buyruqlar aniq bo'lishi kerak.\n\n## Dasturlash tili nima?\n\nKompyuter o'zbek yoki ingliz tilini tushunmaydi. Biz u bilan maxsus tillarda \"gaplashamiz\" — ular **dasturlash tillari** deyiladi. Dunyoda ular juda ko'p: Python, Java, JavaScript va boshqalar.\n\nBu kursda biz **Python** tilini o'rganamiz, chunki:\n\n- uning yozuvi oddiy va ingliz tiliga yaqin, o'qish oson;\n- birinchi dasturni bitta qatorda yozish mumkin;\n- ko'plab olimpiada platformalarida (masalan, Codeforces) Python'da yechim yuborish mumkin.\n\nBir tilni yaxshi o'rgansangiz, keyinchalik boshqa tillarni o'rganish ancha oson bo'ladi.\n\n## Kodni qayerda yozamiz?\n\nHech narsa o'rnatish shart emas. Brauzerda **OnlineGDB** saytini oching (havolasi pastda, \"Manbalar\" bo'limida):\n\n1. Yuqori o'ng burchakdagi **Language** ro'yxatidan `Python 3` ni tanlang.\n2. Kodni oynaga yozing.\n3. **Run** tugmasini bosing.\n4. Natija pastdagi oynada chiqadi.\n\n## Birinchi dastur: \"Hello, World!\"\n\nDasturchilar an'anasi bor: yangi tilni o'rganganda birinchi dastur ekranga **\"Hello, World!\"** (\"Salom, Dunyo!\") yozadi.\n\n```python\nprint(\"Hello, World!\")\n```\n\nBor-yo'g'i bitta qator:\n\n- `print` — \"chiqar\" degani. Qavs ichidagi narsani ekranga chiqaradi.\n- `\"Hello, World!\"` — qo'shtirnoq ichidagi matn. Kompyuter uni xuddi o'zidek chiqaradi.\n\n## Bir nechta qator chiqarish\n\n```python\nprint(\"Salom!\")\nprint(\"Men dasturlashni o'rganyapman.\")\n```\n\nHar bir `print` natijani yangi qatordan boshlaydi.\n\n**Natija:**\n\n```text\nSalom!\nMen dasturlashni o'rganyapman.\n```\n\n## Matn va son farqi\n\n```python\nprint(\"2 + 3\")   # ekranda: 2 + 3\nprint(2 + 3)     # ekranda: 5\n```\n\nQo'shtirnoq ichida bo'lsa — **matn**, kompyuter uni hisoblamaydi. Qo'shtirnoqsiz yozilsa — kompyuter **hisoblaydi**.\n\n`#` belgisidan keyingi yozuv **izoh** (komentariy) deyiladi. Kompyuter uni o'qimaydi, u odamlar uchun yoziladi.\n\n## Boshlovchilarning keng tarqalgan xatolari\n\n1. **Qo'shtirnoqni yopishni unutish:** `print(\"Salom)` — xato. Ochilgan qo'shtirnoq yopilishi kerak.\n2. **Qavsni unutish:** `print \"Salom\"` — xato. To'g'risi: `print(\"Salom\")`.\n3. **Katta-kichik harf:** `Print(\"Salom\")` ishlamaydi, to'g'risi `print`. Dasturlash tillari harflarning katta-kichikligini farqlaydi.\n4. **Xato xabaridan qo'rqish.** Xato chiqishi — normal holat. Xabarni o'qing: odatda u qaysi qatorda nima noto'g'ri ekanini aytadi.\n\n## Xulosa\n\n- Dastur — kompyuter bajaradigan buyruqlar ketma-ketligi.\n- Python — o'rganish uchun oson va qulay til, kursni u bilan boshlaymiz.\n- Ekranga matn chiqarish: `print(\"...\")`.\n- Qo'shtirnoq ichidagi narsa — matn, qo'shtirnoqsiz `2 + 3` esa hisoblanadi.\n",
-  "exercises": "1. OnlineGDB'da \"Hello, World!\" dasturini o'zingiz yozib, ishga tushiring.\n2. Ekranga ismingizni, yoshingizni va sevimli faningizni **uchta alohida qatorda** chiqaring.\n3. `print(10 * 5)` va `print(\"10 * 5\")` dasturlarini ishga tushiring. Natijalar nega har xil?\n4. Ataylab xato qiling: qo'shtirnoqni yopmang yoki qavsni olib tashlang. Xato xabarini o'qing va tuzating."
+  "exercises": "1. OnlineGDB'da \"Hello, World!\" dasturini o'zingiz yozib, ishga tushiring.\n2. Ekranga ismingizni, yoshingizni va sevimli faningizni **uchta alohida qatorda** chiqaring.\n3. `print(10 * 5)` va `print(\"10 * 5\")` dasturlarini ishga tushiring. Natijalar nega har xil?\n4. Ataylab xato qiling: qo'shtirnoqni yopmang yoki qavsni olib tashlang. Xato xabarini o'qing va tuzating.\n5. Ekranga quyidagi uch qatorni aynan shu ko'rinishda chiqaring: `Bir`, `Ikki`, `Uch`.\n6. Kompyuter yordamida hisoblang: `25 + 17`, `100 - 64`, `12 * 12`. Har birini alohida `print` bilan chiqaring (javoblar: 42, 36, 144).\n7. Bitta dasturda avval `7 + 8` yozuvining o'zini, keyingi qatorda esa uning natijasini chiqaring.\n8. Yozgan dasturingizning har bir qatoriga `#` bilan qisqa izoh qo'shing. Izohlar natijaga ta'sir qilmasligini tekshiring.\n9. Xatoni toping va tuzating: `Print(\"Salom\")`, `print \"Salom\"`, `print(\"Salom)`.\n10. Yulduzchalar yordamida kichik uchburchak chizing: birinchi qatorda `*`, ikkinchisida `**`, uchinchisida `***`."
  },
  {
   "id": "cp-variables-arithmetic",
@@ -3130,11 +3189,118 @@ export const LESSONS: RawLesson[] = [
       "3"
      ],
      "explanation": "`//` — butun bo'lish: 7 ni 2 ga bo'lsak 3.5 chiqadi, kasr qismi tashlanadi va 3 qoladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "`1234 % 10` ning natijasi nima?",
+     "options": [
+      "123",
+      "1",
+      "4",
+      "234"
+     ],
+     "correctIndex": 2,
+     "explanation": "`% 10` sonning oxirgi raqamini beradi: 1234 % 10 = 4."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`1234 // 10` ning natijasi nima?",
+     "options": [
+      "1234",
+      "123",
+      "4",
+      "123.4"
+     ],
+     "correctIndex": 1,
+     "explanation": "`// 10` oxirgi raqamni olib tashlaydi: 1234 // 10 = 123."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(2 + 3 * 4)",
+     "options": [
+      "24",
+      "14",
+      "20",
+      "9"
+     ],
+     "correctIndex": 1,
+     "explanation": "Avval ko'paytirish bajariladi: 3 * 4 = 12, keyin 2 + 12 = 14."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(6 / 2)",
+     "options": [
+      "3",
+      "2.0",
+      "6/2",
+      "3.0"
+     ],
+     "correctIndex": 3,
+     "explanation": "`/` har doim kasr son beradi, hatto bo'linma butun chiqsa ham: 3.0."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "O'zgaruvchi uchun qaysi nom to'g'ri?",
+     "options": [
+      "`mening-yoshim`",
+      "`mening yoshim`",
+      "`mening_yoshim`",
+      "`1son`"
+     ],
+     "correctIndex": 2,
+     "explanation": "Nomda bo'sh joy va chiziqcha bo'lmaydi, nom raqam bilan boshlanmaydi. Pastki chiziq `_` mumkin."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na, b = 3, 7\na, b = b, a\nprint(a, b)",
+     "options": [
+      "7 7",
+      "7 3",
+      "3 7",
+      "3 3"
+     ],
+     "correctIndex": 1,
+     "explanation": "Ikkinchi qator qiymatlarni almashtiradi: a = 7, b = 3."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nball = 10\nball += 5\nball -= 3\nprint(ball)",
+     "options": [
+      "15",
+      "12",
+      "10",
+      "18"
+     ],
+     "correctIndex": 1,
+     "explanation": "10 + 5 = 15, keyin 15 - 3 = 12."
+    },
+    {
+     "id": "q13",
+     "type": "true_false",
+     "prompt": "`type(\"5\")` natijasi bu qiymat butun son (`int`) ekanini ko'rsatadi.",
+     "correctIndex": 1,
+     "explanation": "Qo'shtirnoq ichidagi 5 son emas, matn: turi `str`."
+    },
+    {
+     "id": "q14",
+     "type": "short_answer",
+     "prompt": "`2 ** 5` ning natijasini yozing.",
+     "acceptedAnswers": [
+      "32"
+     ],
+     "explanation": "`**` darajaga ko'taradi: 2 · 2 · 2 · 2 · 2 = 32."
     }
    ]
   },
   "content": "## O'zgaruvchi nima?\n\nO'zgaruvchini **ustiga yorliq yopishtirilgan quti** deb tasavvur qiling:\n\n- yorliq — o'zgaruvchining **nomi** (masalan, `yosh`);\n- quti ichidagi narsa — uning **qiymati** (masalan, `15`).\n\nKompyuter qiymatni xotirasida saqlaydi, biz esa unga nom orqali murojaat qilamiz.\n\n```python\nyosh = 15\nism = \"Ali\"\nprint(ism)\nprint(yosh)\n```\n\n## Qiymatni o'zgartirish\n\nO'zgaruvchi shuning uchun ham \"o'zgaruvchi\" deyiladi: uning qiymatini keyin almashtirish mumkin.\n\n```python\nball = 10\nball = 25        # endi ball 25 ga teng, eski 10 o'chib ketdi\nball = ball + 5  # endi 30\nprint(ball)      # 30\n```\n\n**Muhim:** `ball = ball + 5` matematik tenglama emas. U \"ball ning hozirgi qiymatiga 5 ni qo'sh va natijani yana ball ga yoz\" degani. Kompyuter avval **o'ng tomonni** hisoblaydi, keyin natijani **chap tomondagi** o'zgaruvchiga yozadi.\n\n### Qisqa yozuv: +=, -= va boshqalar\n\nO'zgaruvchining o'zini o'zgartirish uchun qisqa yozuv bor:\n\n```python\nball = 10\nball += 5    # ball = ball + 5  → 15\nball -= 3    # ball = ball - 3  → 12\nball *= 2    # ball = ball * 2  → 24\nball //= 5   # ball = ball // 5 → 4\nball %= 3    # ball = ball % 3  → 1\n```\n\n### Bir qatorda bir nechta qiymat\n\nPython'da bir qatorda bir nechta o'zgaruvchiga qiymat berish mumkin:\n\n```python\na, b = 3, 7\na, b = b, a      # qiymatlarni almashtirish\nprint(a, b)      # 7 3\n```\n\n## Ikki xil son\n\n| Turi | Misol | Python'dagi nomi |\n| --- | --- | --- |\n| Butun son | 5, -12, 0, 2026 | `int` |\n| Kasr son | 3.14, -0.5, 2.0 | `float` |\n\nPython qiymatga qarab turini o'zi aniqlaydi: `x = 5` — butun son, `x = 2.5` — kasr son.\n\nKasr sonlarda **nuqta** ishlatiladi: `3.14` (vergul emas!).\n\n## Matn va mantiqiy qiymat\n\nSonlardan tashqari yana ikki muhim tur bor:\n\n| Turi | Misol | Python'dagi nomi |\n| --- | --- | --- |\n| Matn (satr) | `\"salom\"`, `\"5\"` | `str` |\n| Mantiqiy qiymat | `True`, `False` | `bool` |\n\nMatn doim qo'shtirnoq ichida yoziladi. Qiymatning turini `type()` funksiyasi aytadi:\n\n```python\nprint(type(42))       # <class 'int'>\nprint(type(3.14))     # <class 'float'>\nprint(type(\"salom\"))  # <class 'str'>\nprint(type(True))     # <class 'bool'>\n```\n\n## Arifmetik amallar\n\n| Amal | Belgi | Misol | Natija |\n| --- | --- | --- | --- |\n| Qo'shish | `+` | `7 + 2` | 9 |\n| Ayirish | `-` | `7 - 2` | 5 |\n| Ko'paytirish | `*` | `7 * 2` | 14 |\n| Bo'lish | `/` | `7 / 2` | 3.5 |\n| Butun bo'lish | `//` | `7 // 2` | 3 |\n| Qoldiq | `%` | `7 % 2` | 1 |\n| Darajaga ko'tarish | `**` | `2 ** 10` | 1024 |\n\n### Bo'lishga alohida e'tibor\n\n```python\nprint(7 / 2)    # 3.5 — oddiy bo'lish\nprint(7 // 2)   # 3   — butun qismi\nprint(7 % 2)    # 1   — qoldiq\n```\n\nDiqqat: `/` har doim kasr natija beradi, hatto bo'linma butun chiqsa ham: `print(6 / 2)` → `3.0`. Butun natija kerak bo'lsa, `//` ishlating.\n\n### Qoldiq (%) nimaga kerak?\n\nQoldiq juda foydali amal. Masalan:\n\n- `son % 2` — son juft bo'lsa 0, toq bo'lsa 1 chiqadi;\n- `son % 10` — sonning **oxirgi raqami**: `1234 % 10` → `4`;\n- `son // 10` — oxirgi raqamni olib tashlaydi: `1234 // 10` → `123`.\n\n## Amallar tartibi\n\nXuddi matematikadagidek, amallar shu tartibda bajariladi:\n\n1. Qavs ichidagisi `( )`.\n2. Darajaga ko'tarish `**`.\n3. Ko'paytirish va bo'lishning hamma turlari: `*`, `/`, `//`, `%`.\n4. Qo'shish va ayirish: `+`, `-`.\n\n```python\nprint(2 + 3 * 4)     # 14\nprint((2 + 3) * 4)   # 20\n```\n\n## To'liq misol: to'g'ri to'rtburchak\n\n```python\na = 5\nb = 3\nyuza = a * b\nperimetr = 2 * (a + b)\nprint(yuza)       # 15\nprint(perimetr)   # 16\n```\n\n## O'zgaruvchiga nom berish qoidalari\n\n- Nom harf yoki `_` bilan boshlanadi: `yosh`, `son1`, `_x` — to'g'ri; `1son` — xato.\n- Bo'sh joy va chiziqcha bo'lmaydi: `mening yoshim` va `mening-yoshim` — xato, `mening_yoshim` — to'g'ri.\n- `if`, `for`, `while` kabi kalit so'zlarni nom qilib bo'lmaydi.\n- Katta-kichik harf farqlanadi: `Yosh` va `yosh` — ikki xil o'zgaruvchi.\n- Ma'noli nom tanlang: `x` dan ko'ra `narx` tushunarliroq.\n\n## input() har doim matn qaytaradi\n\nFoydalanuvchi `5` ni kiritsa, `input()` bizga son emas, `\"5\"` degan **matn** beradi. Matnlarni `+` bilan qo'shsak, ular shunchaki yopishadi:\n\n```python\nprint(\"5\" + \"3\")              # 53\nprint(int(\"5\") + int(\"3\"))    # 8\n```\n\nTurni almashtiruvchi funksiyalar:\n\n- `int()` — butun songa aylantiradi: `int(\"5\")` → `5`;\n- `float()` — kasr songa: `float(\"2.5\")` → `2.5`;\n- `str()` — matnga: `str(42)` → `\"42\"`.\n\n### To'liq misol: do'kondagi xarid\n\n> Bitta daftarning narxi va olinadigan daftarlar soni berilgan. Jami narxni chiqaring.\n\n```python\nnarx = int(input())   # 1200\nsoni = int(input())   # 3\njami = narx * soni\nprint(jami)           # 3600\n```\n\n## Olimpiada uchun uchta maslahat\n\n1. **Python'da butun sonlar chegarasiz.** `print(2 ** 100)` to'liq javobni chiqaradi: `1267650600228229401496703205376`. Boshqa tillardagidek \"to'lib ketish\" bo'lmaydi.\n2. **Butun javob kerak bo'lsa, `//` yozing.** `6 / 2` → `3.0`, tekshiruvchi tizim esa `3` ni kutishi mumkin.\n3. **Manfiy sonda `//` pastga yaxlitlaydi:** `-7 // 2` → `-4` (`-3` emas).\n\n## Keng tarqalgan xatolar\n\n1. **Kasrda vergul:** `3,5` emas, `3.5` yozing.\n2. **`/` va `//` ni adashtirish:** `7 / 2` → `3.5`, `7 // 2` → `3`. Butun javob kerak bo'lsa, `//` yozing.\n3. **O'zgaruvchini yaratmasdan ishlatish:** `print(narx)` — agar `narx` oldin yaratilmagan bo'lsa, xato chiqadi.\n4. **O'zgaruvchi nomini qo'shtirnoqqa olish:** `print(\"yosh\")` ekranga `yosh` so'zini chiqaradi, qiymatni emas.\n\n## Xulosa\n\n- O'zgaruvchi — nomlangan quti, unda qiymat saqlanadi.\n- `=` — \"qiymat yoz\" degani, matematik tenglik emas.\n- Asosiy amallar: `+ - * /`, butun bo'lish `//` va qoldiq `%`.\n- `% 2` juft-toqni, `% 10` oxirgi raqamni topishga yordam beradi.\n- `input()` matn qaytaradi: songa `int()` yoki `float()` bilan aylantiring.\n",
-  "exercises": "1. `a = 20` va `b = 6` uchun yig'indi, ayirma, ko'paytma, bo'linma, butun bo'linma va qoldiqni ekranga chiqaring.\n2. Kvadratning tomoni 7 ga teng. Uning yuzasi va perimetrini hisoblang.\n3. `n = 4729` sonining oxirgi raqamini va oxirgi raqamsiz qismini chiqaring (javob: 9 va 472).\n4. 125 daqiqa necha soat va necha daqiqa bo'ladi? `//` va `%` yordamida hisoblang (javob: 2 soat 5 daqiqa)."
+  "exercises": "1. `a = 20` va `b = 6` uchun yig'indi, ayirma, ko'paytma, bo'linma, butun bo'linma va qoldiqni ekranga chiqaring.\n2. Kvadratning tomoni 7 ga teng. Uning yuzasi va perimetrini hisoblang.\n3. `n = 4729` sonining oxirgi raqamini va oxirgi raqamsiz qismini chiqaring (javob: 9 va 472).\n4. 125 daqiqa necha soat va necha daqiqa bo'ladi? `//` va `%` yordamida hisoblang (javob: 2 soat 5 daqiqa).\n5. `x = 8` va `y = 3` qiymatlarini uchinchi o'zgaruvchisiz, bitta qatorda almashtiring va natijani chiqaring (javob: `3 8`).\n6. `ball = 50` dan boshlang. `+=`, `-=`, `*=` yordamida unga 30 qo'shing, 20 ayiring va 2 ga ko'paytiring (javob: 120).\n7. To'g'ri to'rtburchakning tomonlari 12 va 9. Yuzasi va perimetrini chiqaring (javob: 108 va 42).\n8. `type()` yordamida `7`, `7.0`, `\"7\"` va `True` qiymatlarining turini aniqlang.\n9. 3672 soniya necha soat, necha daqiqa va necha soniya? `//` va `%` dan foydalaning (javob: 1 soat 1 daqiqa 12 soniya).\n10. Uch xonali `n = 582` sonining raqamlari yig'indisini toping (javob: 15).\n11. 50 ta konfet 8 ta bolaga teng bo'lindi. Har biriga nechtadan tegadi va nechta ortadi (javob: 6 tadan, 2 ta ortadi)?\n12. Avval javobni o'zingiz ayting, keyin tekshiring: `10 - 2 * 3`, `(10 - 2) * 3`, `2 ** 3 + 1`, `17 // 5 * 5`."
  },
  {
   "id": "cp-input-output",
@@ -3227,11 +3393,92 @@ export const LESSONS: RawLesson[] = [
       "23"
      ],
      "explanation": "Ikkala qiymat ham matn. Matnlarni `+` bilan qo'shish ularni yonma-yon yopishtiradi: \"23\"."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Foydalanuvchi avval 2, keyingi qatorda 3 kiritdi. Kod nima chiqaradi?\n\na = input()\nb = input()\nprint(a + b)",
+     "options": [
+      "5",
+      "23",
+      "2 3",
+      "Xato beradi"
+     ],
+     "correctIndex": 1,
+     "explanation": "`input()` matn qaytaradi. `\"2\" + \"3\"` matnlarni yopishtiradi: 23."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bitta qatorda `6 7` kiritildi. Kod nima chiqaradi?\n\na, b = map(int, input().split())\nprint(a * b)",
+     "options": [
+      "67",
+      "42",
+      "6 7",
+      "13"
+     ],
+     "correctIndex": 1,
+     "explanation": "`map(int, ...)` ikkala bo'lakni songa aylantiradi, keyin 6 · 7 = 42."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Kasr son o'qish uchun qaysi yozuv to'g'ri?",
+     "options": [
+      "`float(input())`",
+      "`str(input())`",
+      "`int(input())`",
+      "`input()`"
+     ],
+     "correctIndex": 0,
+     "explanation": "Kasr son uchun matn `float()` bilan aylantiriladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(3, 4, sep=\"\")",
+     "options": [
+      "3, 4",
+      "3 4",
+      "34",
+      "7"
+     ],
+     "correctIndex": 2,
+     "explanation": "`sep=\"\"` qiymatlar orasidagi bo'sh joyni olib tashlaydi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bitta qatorda uchta son berilgan. Qaysi yozuv ularni to'g'ri o'qiydi?",
+     "options": [
+      "`a, b, c = map(int, input().split())`",
+      "`a, b = map(int, input().split())`",
+      "`a = int(input())`",
+      "`a, b, c = int(input())`"
+     ],
+     "correctIndex": 0,
+     "explanation": "Uchta son uchun chap tomonda uchta o'zgaruvchi kerak, qator esa `split()` bilan bo'linadi."
+    },
+    {
+     "id": "q11",
+     "type": "true_false",
+     "prompt": "Bitta `input()` bir nechta qatorni birdaniga o'qiydi.",
+     "correctIndex": 1,
+     "explanation": "Har bir `input()` faqat bitta qatorni o'qiydi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "`n = 5` bo'lsa, `print(n, n * n)` nima chiqaradi? (bo'sh joy bilan yozing)",
+     "acceptedAnswers": [
+      "5 25"
+     ],
+     "explanation": "Vergul qiymatlar orasiga bo'sh joy qo'yadi: 5 25."
     }
    ]
   },
   "content": "## Nega kiritish kerak?\n\nOldingi darsda qiymatlarni kodning ichiga o'zimiz yozdik: `a = 5`. Lekin haqiqiy dasturlar ma'lumotni **tashqaridan** oladi. Kalkulyator siz kiritgan sonlarni qo'shadi, o'yin siz bosgan tugmaga javob beradi.\n\n- **Kiritish (input)** — dasturga ma'lumot berish.\n- **Chiqarish (output)** — dastur natijasini ko'rsatish.\n\nOlimpiada masalalarining hammasi shu sxema bo'yicha ishlaydi: **ma'lumotni o'qi → hisobla → javobni chiqar.**\n\n## Kiritish: input()\n\n```python\nism = input()\nprint(\"Salom,\", ism)\n```\n\nDastur ishga tushganda kutib turadi. Siz `Aziz` deb yozib Enter bossangiz, ekranda `Salom, Aziz` chiqadi.\n\n`print` ichida vergul bilan ajratilgan qiymatlar orasiga avtomatik bo'sh joy qo'yiladi.\n\n### Diqqat: input() har doim matn qaytaradi!\n\n```python\na = input()      # foydalanuvchi 2 kiritdi\nb = input()      # foydalanuvchi 3 kiritdi\nprint(a + b)     # 23 — 5 emas!\n```\n\nNega 23? Chunki `a` va `b` — sonlar emas, `\"2\"` va `\"3\"` degan **matnlar**. Matnlarni `+` bilan qo'shish ularni yopishtiradi.\n\nTo'g'risi — `int()` bilan songa aylantirish:\n\n```python\na = int(input())\nb = int(input())\nprint(a + b)     # 5\n```\n\nKasr son kerak bo'lsa — `float(input())`.\n\n### Bir qatorda bir nechta son\n\nKo'pincha sonlar bitta qatorda, bo'sh joy bilan beriladi: `3 4`. Buning uchun:\n\n```python\na, b = map(int, input().split())\nprint(a + b)\n```\n\nBu qatorni bo'laklab tushunamiz:\n\n1. `input()` — butun qatorni o'qiydi: `\"3 4\"`.\n2. `.split()` — bo'sh joy bo'yicha ajratadi: `[\"3\", \"4\"]`.\n3. `map(int, ...)` — har bir bo'lakni songa aylantiradi: `3` va `4`.\n4. `a, b = ...` — birinchisini `a` ga, ikkinchisini `b` ga yozadi.\n\nUchta son bo'lsa: `a, b, c = map(int, input().split())`.\n\n### Bitta qatormi yoki alohida qatorlarmi?\n\nHar bir `input()` **bitta qatorni** o'qiydi. Shuning uchun kirish ma'lumoti qanday joylashganiga qarang:\n\n```python\n# Sonlar bitta qatorda: 3 4\na, b = map(int, input().split())\n\n# Sonlar alohida qatorlarda:\n# 3\n# 4\na = int(input())\nb = int(input())\n```\n\n## Chiroyli chiqarish\n\nKo'pincha javoblarni bo'sh joy bilan yoki alohida qatorlarda chiqarish kerak.\n\n```python\na, b = 3, 4\nprint(a, b)          # 3 4\nprint(a + b, a * b)  # 7 12\nprint(a)\nprint(b)             # har biri alohida qatorda\n```\n\nAgar sonlar orasiga bo'sh joy kerak bo'lmasa, `sep` parametridan foydalanish mumkin: `print(3, 4, sep=\"\")` → `34`. Lekin olimpiada masalalarida odatda sonlar bo'sh joy bilan chiqariladi.\n\n## Ikki to'liq misol\n\n> Bitta qatorda ikki son berilgan. Ularning ko'paytmasini chiqaring.\n\n```python\na, b = map(int, input().split())   # kirish: 6 7\nprint(a * b)                       # 42\n```\n\n> Bitta son `n` berilgan. Bitta qatorda `n`, uning ikki baravari va kvadratini chiqaring.\n\n```python\nn = int(input())          # kirish: 5\nprint(n, 2 * n, n * n)    # 5 10 25\n```\n\nHar bir masala uch qadam: **o'qi → hisobla → chiqar**.\n\n## OnlineGDB'da qanday sinash kerak?\n\nKod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'lumotini yozib, Enter bosing.\n\n## Keng tarqalgan xatolar\n\n1. **Python'da `int()` ni unutish** — sonlar matn bo'lib qoladi.\n2. **Bir qatordagi sonlarni alohida `input()` bilan o'qish.** `a = int(input())` butun qatorni (`\"3 4\"`) o'qiydi va `ValueError` xatosini beradi, chunki `int()` bo'sh joyli matnni songa aylantira olmaydi. `split()` dan foydalaning.\n3. **Kirish formatiga qaramaslik:** sonlar alohida qatorlarda bo'lsa `split()` kerak emas, bitta qatorda bo'lsa — kerak.\n4. **Ortiqcha matn chiqarish.** Olimpiadada `print(\"Javob:\", s)` deb yozmang, faqat `print(s)`. Tekshiruvchi tizim ortiqcha so'zni xato deb hisoblaydi. Bu haqda keyingi darsda batafsil gaplashamiz.\n\n## Xulosa\n\n- Python: `int(input())` — bitta son; `map(int, input().split())` — bir qatordagi bir nechta son.\n- Har bir `input()` bitta qatorni o'qiydi — kirish formatiga qarab o'qish usulini tanlang.\n- Chiqarishda sonlar orasiga bo'sh joy yoki yangi qator qo'yishni unutmang.\n",
-  "exercises": "1. Foydalanuvchining ismini o'qib, `Salom, <ism>!` deb chiqaring.\n2. Bitta qatorda ikki son berilgan. Bitta qatorda avval ularning yig'indisini, keyin ayirmasini chiqaring. Kirish: `9 4` → Chiqish: `13 5`.\n3. Bitta qatorda uchta son berilgan. Ularning yig'indisini chiqaring. Kirish: `1 2 3` → Chiqish: `6`.\n4. Bitta son `n` berilgan. Bitta qatorda bo'sh joy bilan `n`, `n + 1` va `n` ning kubini chiqaring. Kirish: `3` → Chiqish: `3 4 27`."
+  "exercises": "1. Foydalanuvchining ismini o'qib, `Salom, <ism>!` deb chiqaring.\n2. Bitta qatorda ikki son berilgan. Bitta qatorda avval ularning yig'indisini, keyin ayirmasini chiqaring. Kirish: `9 4` → Chiqish: `13 5`.\n3. Bitta qatorda uchta son berilgan. Ularning yig'indisini chiqaring. Kirish: `1 2 3` → Chiqish: `6`.\n4. Bitta son `n` berilgan. Bitta qatorda bo'sh joy bilan `n`, `n + 1` va `n` ning kubini chiqaring. Kirish: `3` → Chiqish: `3 4 27`.\n5. Ikki son ikki alohida qatorda berilgan. Ularning yig'indisini chiqaring. Kirish: `12` va `30` → Chiqish: `42`.\n6. Kvadratning tomoni berilgan. Bitta qatorda perimetri va yuzasini chiqaring. Kirish: `5` → Chiqish: `20 25`.\n7. Kasr son berilgan. Uning ikki baravarini chiqaring. Kirish: `2.5` → Chiqish: `5.0`.\n8. Foydalanuvchining ismi va yoshini ikki alohida qatorda o'qib, `<ism> <yosh>` ko'rinishida bitta qatorda chiqaring. Kirish: `Laylo` va `15` → Chiqish: `Laylo 15`.\n9. Daqiqalar soni berilgan. Bitta qatorda soat va daqiqani chiqaring. Kirish: `130` → Chiqish: `2 10`.\n10. Bitta qatorda ikki son berilgan. Birinchi qatorda ularning bo'linmasining butun qismini, ikkinchisida qoldiqni chiqaring. Kirish: `17 5` → Chiqish: `3` va `2`."
  },
  {
   "id": "cp-a-plus-b",
@@ -3329,11 +3576,93 @@ export const LESSONS: RawLesson[] = [
       "Time Limit Exceeded"
      ],
      "explanation": "TLE — Time Limit Exceeded: dastur belgilangan vaqtdan (masalan, 1 soniyadan) uzoq ishladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Masalaning qaysi qismi dasturga nima va qanday shaklda berilishini aytadi?",
+     "options": [
+      "Vaqt chegarasi",
+      "Chiqish ma'lumotlari",
+      "Masala nomi",
+      "Kirish ma'lumotlari"
+     ],
+     "correctIndex": 3,
+     "explanation": "\"Kirish ma'lumotlari\" qismida nima berilishi va uning joylashuvi yoziladi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Dastur ishlash paytida 0 ga bo'lib, to'xtab qoldi. Qaysi natija chiqadi?",
+     "options": [
+      "Compilation Error (CE)",
+      "Time Limit Exceeded (TLE)",
+      "Accepted (AC)",
+      "Runtime Error (RE)"
+     ],
+     "correctIndex": 3,
+     "explanation": "Ishlash paytidagi xato Runtime Error deyiladi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Cheklov `1 ≤ A, B ≤ 1000` nimani bildiradi?",
+     "options": [
+      "Masalada 1000 ta test bor",
+      "A va B ning har biri 1 dan 1000 gacha bo'ladi",
+      "Javob 1000 dan oshmaydi",
+      "Dastur 1000 soniya ishlaydi"
+     ],
+     "correctIndex": 1,
+     "explanation": "Cheklovlar kirishdagi sonlar qaysi oraliqda bo'lishini aytadi. Javob esa 2000 gacha bo'lishi mumkin."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "`input(\"Sonni kiriting: \")` deb yozilgan so'rov matni tekshiruvchi tizimda Wrong Answer'ga sabab bo'lishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "So'rov matni ham ekranga chiqadi va javobga qo'shilib ketadi. `input()` ichiga matn yozmang."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bitta qatorda `100 250` kiritildi. Kod nima chiqaradi?\n\na, b = map(int, input().split())\nprint(a + b)",
+     "options": [
+      "100 250",
+      "Xato beradi",
+      "350",
+      "100250"
+     ],
+     "correctIndex": 2,
+     "explanation": "Ikkala bo'lak songa aylanadi va qo'shiladi: 100 + 250 = 350."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "`a = int(input())` qatoriga `3 4` kiritilsa nima bo'ladi?",
+     "options": [
+      "a = 3 bo'ladi",
+      "Xato chiqadi",
+      "a = 34 bo'ladi",
+      "a = 7 bo'ladi"
+     ],
+     "correctIndex": 1,
+     "explanation": "`input()` butun qatorni o'qiydi, `int(\"3 4\")` esa ValueError beradi. `split()` kerak."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Javobi noto'g'ri yechimga beriladigan natijaning qisqartmasini yozing (2 harf).",
+     "acceptedAnswers": [
+      "WA",
+      "Wrong Answer"
+     ],
+     "explanation": "WA: Wrong Answer, ya'ni qaysidir testda javob noto'g'ri."
     }
    ]
   },
   "content": "## Olimpiada masalasi qanday ko'rinadi?\n\nHar qanday masala deyarli bir xil qismlardan iborat. Keling, eng mashhur birinchi masalani ko'ramiz.\n\n> **A + B masalasi**\n>\n> Ikki butun son A va B berilgan. Ularning yig'indisini toping.\n>\n> **Kirish ma'lumotlari:** bitta qatorda bo'sh joy bilan ajratilgan ikki butun son A va B (1 ≤ A, B ≤ 1000).\n>\n> **Chiqish ma'lumotlari:** bitta son — A + B.\n>\n> | Kirish | Chiqish |\n> | --- | --- |\n> | `3 4` | `7` |\n\nQismlarni ajratamiz:\n\n1. **Shart** — nima qilish kerakligi.\n2. **Kirish ma'lumotlari (Input)** — dasturga nima va qanday shaklda berilishi. Bu yerda — bitta qatorda ikki son.\n3. **Chiqish ma'lumotlari (Output)** — dastur aynan nima chiqarishi kerakligi.\n4. **Cheklovlar** — sonlar qanchalik katta bo'lishi mumkinligi: `1 ≤ A, B ≤ 1000`.\n5. **Misollar** — bitta-ikkita tayyor kirish va to'g'ri chiqish.\n\nKo'p platformalarda yana ikki cheklov yoziladi: **vaqt chegarasi** (masalan, 1 soniya) va **xotira chegarasi** (masalan, 256 MB). Boshlang'ich masalalarda ular deyarli muammo tug'dirmaydi.\n\n## Yechim: 4 qadam\n\n1. **O'qish:** ikki sonni o'qiymiz.\n2. **Hisoblash:** ularni qo'shamiz.\n3. **Chiqarish:** natijani chiqaramiz.\n4. **Tekshirish:** misoldagi `3 4` ni kiritib, `7` chiqishini ko'ramiz.\n\n```python\na, b = map(int, input().split())\nprint(a + b)\n```\n\nHammasi shu! Birinchi olimpiada masalangiz yechildi.\n\n### Nega `int(input())` emas?\n\nIkkala son **bitta qatorda** berilgan, shuning uchun `int(input())` ishlamaydi: `input()` butun qatorni, ya'ni `\"3 4\"` degan matnni o'qiydi va uni bitta songa aylantirib bo'lmaydi. Shuning uchun qatorni bo'laklaymiz:\n\n1. `input()` → `\"3 4\"` (bitta matn);\n2. `.split()` → `[\"3\", \"4\"]` (ikki matn, hali son emas);\n3. `map(int, ...)` → har biriga `int` qo'llanadi: `3` va `4`;\n4. `a, b = ...` → `a = 3`, `b = 4`.\n\nPython'da butun sonlar chegarasiz, shuning uchun cheklov `10⁹` yoki undan katta bo'lsa ham `a + b` to'g'ri hisoblanadi.\n\n## Tekshiruvchi tizim (Online Judge) qanday ishlaydi?\n\nCodeforces, AtCoder, Timus kabi saytlarda yechimingizni odam emas, **avtomatik tizim** tekshiradi:\n\n1. Siz kodni yuborasiz (**Submit**).\n2. Tizim uni o'z serverida ishga tushiradi.\n3. Dasturga ko'plab **yashirin testlar** beriladi — misoldagidan tashqari o'nlab yoki yuzlab boshqa kirishlar.\n4. Har bir testda dastur chiqarganini to'g'ri javob bilan **harfma-harf** solishtiradi.\n5. Natija (verdikt) chiqaradi.\n\n### Natijalar nimani anglatadi?\n\n| Natija | Qisqartma | Ma'nosi | Nima qilish kerak |\n| --- | --- | --- | --- |\n| Accepted | AC | Barcha testlar to'g'ri | Tabriklaymiz! |\n| Wrong Answer | WA | Qaysidir testda javob noto'g'ri | Mantiqni va chiqish formatini tekshiring |\n| Compilation Error | CE | Kodda sintaksis xatosi bor | Qavslar va qo'shtirnoqlarni, tanlangan tilni tekshiring |\n| Runtime Error | RE | Dastur ishlash paytida \"yiqildi\" | Masalan, 0 ga bo'lish yoki noto'g'ri o'qish |\n| Time Limit Exceeded | TLE | Dastur juda sekin ishladi | Tezroq usul kerak (keyingi mavzularda) |\n\n## Chiqish formati — eng ko'p xato qilinadigan joy\n\nTizim chiqishni **so'zma-so'z** solishtiradi. Shuning uchun:\n\n- ❌ `print(\"Javob:\", a + b)` → ekranda `Javob: 7`, tizim `7` ni kutyapti → **WA**.\n- ❌ `print(\"Yig'indini kiriting:\")` kabi so'rov matnlari ham kerak emas. `input()` ichiga ham matn yozmang.\n- ✅ Faqat talab qilingan narsani chiqaring: `7`.\n\nOdatda qator oxiridagi ortiqcha bo'sh joy yoki oxirgi yangi qator muammo tug'dirmaydi, lekin ortiqcha **so'zlar** albatta xato hisoblanadi.\n\n## Kirish formatiga e'tibor\n\nBir xil masala kirish ma'lumotini har xil berishi mumkin:\n\n- `3 4` — bitta qatorda;\n- `3` va `4` — ikki alohida qatorda.\n\nHar bir `input()` bitta qatorni o'qigani uchun bu farq muhim:\n\n```python\n# Bitta qatorda bo'lsa:\na, b = map(int, input().split())\n\n# Alohida qatorlarda bo'lsa:\na = int(input())\nb = int(input())\n```\n\nShuning uchun masaladagi **\"Kirish ma'lumotlari\"** qismini doim diqqat bilan o'qing.\n\n## Birinchi yuborish: amaliyot\n\n1. **Timus 1000 \"A+B Problem\"** — bitta qatorda ikki son, javob — yig'indi. Havolasi pastda, \"Manbalar\" bo'limida. Kodni yuborish uchun saytdan ro'yxatdan o'tish kerak bo'ladi.\n2. **AtCoder \"Welcome to AtCoder\"** — biroz murakkabroq: uch son va bitta so'z o'qib, sonlar yig'indisi va so'zni chiqarish kerak. Kirish formatini diqqat bilan o'qing!\n\n**Yuborishda tilni to'g'ri tanlang.** Submit oynasida til ro'yxatidan **Python 3** ni tanlang. Codeforces'da **PyPy 3** varianti ham bor: u odatda tezroq ishlaydi.\n\nAgar WA olsangiz, xafa bo'lmang: eng tajribali dasturchilar ham har kuni WA oladi. Xatoni topish ham o'rganishning bir qismi.\n\n## Xulosa\n\n- Masala: shart, kirish, chiqish, cheklovlar va misollardan iborat.\n- Yechim sxemasi: **o'qi → hisobla → chiqar → misolda tekshir**.\n- Tizim yashirin testlarda tekshiradi va chiqishni harfma-harf solishtiradi.\n- Faqat talab qilingan javobni chiqaring, ortiqcha so'z yozmang.\n",
-  "exercises": "1. A + B masalasini Python'da yozing, `3 4`, `100 250` va `1 1` kirishlarida sinang.\n2. **A − B:** ikki son berilgan, ularning ayirmasini chiqaring. Kirish: `10 3` → Chiqish: `7`.\n3. **A · B va A + B:** ikki son berilgan. Bitta qatorda bo'sh joy bilan avval yig'indini, keyin ko'paytmani chiqaring. Kirish: `2 5` → Chiqish: `7 10`.\n4. Timus 1000 masalasiga yechim yuboring va natijani (verdiktni) yozib qo'ying.\n5. **O'ylab ko'ring:** `print(\"Natija =\", a + b)` deb yozgan do'stingizga nega WA olganini qanday tushuntirasiz?"
+  "exercises": "1. A + B masalasini Python'da yozing, `3 4`, `100 250` va `1 1` kirishlarida sinang.\n2. **A − B:** ikki son berilgan, ularning ayirmasini chiqaring. Kirish: `10 3` → Chiqish: `7`.\n3. **A · B va A + B:** ikki son berilgan. Bitta qatorda bo'sh joy bilan avval yig'indini, keyin ko'paytmani chiqaring. Kirish: `2 5` → Chiqish: `7 10`.\n4. Timus 1000 masalasiga yechim yuboring va natijani (verdiktni) yozib qo'ying.\n5. **O'ylab ko'ring:** `print(\"Natija =\", a + b)` deb yozgan do'stingizga nega WA olganini qanday tushuntirasiz?\n6. Ikki son ikki alohida qatorda berilgan. Yig'indisini chiqaring. Kirish: `8` va `15` → Chiqish: `23`.\n7. Uch son bitta qatorda berilgan. Yig'indisini chiqaring. Kirish: `1 10 100` → Chiqish: `111`.\n8. To'g'ri to'rtburchak tomonlari bitta qatorda berilgan. Perimetrini chiqaring. Kirish: `4 6` → Chiqish: `20`.\n9. Yuqoridagi uch yechimning har biri uchun o'zingiz yana 2 tadan test o'ylab toping va tekshiring.\n10. AC, WA, CE, RE va TLE ning har biri nimani bildirishini o'z so'zlaringiz bilan bir gapdan yozing."
  },
  {
   "id": "cp-if-else",
@@ -3427,11 +3756,93 @@ export const LESSONS: RawLesson[] = [
       "!="
      ],
      "explanation": "`!=` — teng emas. Masalan, `5 != 3` rost, `4 != 4` esa yolg'on."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Qaysi yozuv `x` ga 5 qiymatini beradi?",
+     "options": [
+      "`x = 5`",
+      "`x == 5`",
+      "`x >= 5`",
+      "`x != 5`"
+     ],
+     "correctIndex": 0,
+     "explanation": "Bitta `=` qiymat yozadi. `==` esa tenglikni tekshiradi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nyosh = 15\nif yosh >= 18:\n    print(\"Katta\")\nprint(\"Tamom\")",
+     "options": [
+      "Tamom",
+      "Hech narsa",
+      "Katta va Tamom",
+      "Katta"
+     ],
+     "correctIndex": 0,
+     "explanation": "15 >= 18 yolg'on, `if` ichidagi qator o'tkaziladi. `Tamom` surilmagan, u har doim chiqadi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "\"60 va undan yuqori\" sharti qanday yoziladi?",
+     "options": [
+      "`ball <= 60`",
+      "`ball == 60`",
+      "`ball >= 60`",
+      "`ball > 60`"
+     ],
+     "correctIndex": 2,
+     "explanation": "`>=` katta yoki teng degani, 60 ning o'zi ham kiradi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Qaysi qator to'g'ri yozilgan?",
+     "options": [
+      "`if (a > b) then`",
+      "`if a > b`",
+      "`if a = b:`",
+      "`if a > b:`"
+     ],
+     "correctIndex": 3,
+     "explanation": "`if` qatori ikki nuqta bilan tugaydi, tenglik esa `==` bilan tekshiriladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 8\nif n % 2 == 0:\n    print(\"Juft\")\nelse:\n    print(\"Toq\")",
+     "options": [
+      "0",
+      "Juft",
+      "Juft va Toq",
+      "Toq"
+     ],
+     "correctIndex": 1,
+     "explanation": "8 % 2 = 0, shart rost, demak `Juft`."
+    },
+    {
+     "id": "q11",
+     "type": "true_false",
+     "prompt": "`if` va `else` bloklarining ikkalasi ham bir vaqtda bajarilishi mumkin.",
+     "correctIndex": 1,
+     "explanation": "Ulardan faqat bittasi bajariladi: shart rost bo'lsa `if`, yolg'on bo'lsa `else`."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "`7 != 7` ifodasining qiymatini yozing (True yoki False).",
+     "acceptedAnswers": [
+      "False",
+      "Yolg'on"
+     ],
+     "explanation": "7 o'ziga teng, demak \"teng emas\" degan shart yolg'on."
     }
    ]
   },
   "content": "## Hayotdagi shartlar\n\nBiz har kuni shart asosida qaror qabul qilamiz:\n\n- **Agar** yomg'ir yog'sa, soyabon olaman, **aks holda** olmayman.\n- **Agar** bahom 5 bo'lsa, xursand bo'laman.\n\nDasturlar ham shunday ishlaydi. Buning uchun **shart operatori** — `if` (\"agar\") va `else` (\"aks holda\") ishlatiladi.\n\n## Taqqoslash amallari\n\nShart — bu **rost** (`True`) yoki **yolg'on** (`False`) bo'ladigan ifoda. U taqqoslash orqali tuziladi:\n\n| Belgi | Ma'nosi | Misol | Natija |\n| --- | --- | --- | --- |\n| `>` | katta | `5 > 3` | rost |\n| `<` | kichik | `5 < 3` | yolg'on |\n| `>=` | katta yoki teng | `5 >= 5` | rost |\n| `<=` | kichik yoki teng | `4 <= 3` | yolg'on |\n| `==` | teng | `4 == 4` | rost |\n| `!=` | teng emas | `4 != 4` | yolg'on |\n\n⚠️ **Eng ko'p uchraydigan xato:** `=` va `==` ni adashtirish.\n\n- `x = 5` — \"x ga 5 ni yoz\";\n- `x == 5` — \"x 5 ga tengmi?\" degan savol.\n\n## if — \"agar\"\n\n```python\nyosh = int(input())\nif yosh >= 18:\n    print(\"Siz kattasiz\")\nprint(\"Dastur tugadi\")\n```\n\nAgar `18` yoki undan katta son kiritilsa, ikkala qator ham chiqadi. Kichik son kiritilsa, faqat `Dastur tugadi` chiqadi.\n\n### Python'da indentatsiya (bo'sh joy)\n\nPython qaysi qatorlar `if` ichida ekanini **bo'sh joy** orqali biladi:\n\n- `if` qatori oxirida `:` (ikki nuqta) qo'yiladi;\n- ichidagi qatorlar **4 ta bo'sh joy** bilan suriladi (Tab tugmasi ham bo'ladi);\n- surilmagan qator `if` ga tegishli emas, u har doim bajariladi.\n\n## else — \"aks holda\"\n\nShart yolg'on bo'lganda boshqa ish qilish uchun `else` ishlatiladi:\n\n```python\nn = int(input())\nif n % 2 == 0:\n    print(\"Juft\")\nelse:\n    print(\"Toq\")\n```\n\nOldingi darsdan eslang: `n % 2` — 2 ga bo'lgandagi qoldiq. Qoldiq 0 bo'lsa, son juft.\n\n`if` va `else` dan **faqat bittasi** bajariladi — hech qachon ikkalasi birga emas.\n\n## Misol: ikki sonning kattasi\n\n> Ikki butun son berilgan. Kattasini chiqaring.\n\n```python\na, b = map(int, input().split())\nif a > b:\n    print(a)\nelse:\n    print(b)\n```\n\nSonlar teng bo'lsa nima bo'ladi? `a > b` yolg'on, `else` ishlaydi va `b` chiqadi. Sonlar teng bo'lgani uchun bu baribir to'g'ri javob.\n\n## Misol: o'tdi yoki o'tmadi\n\n> O'quvchining test bali (0 dan 100 gacha) berilgan. 60 va undan yuqori bo'lsa `O'tdi`, aks holda `O'tmadi` deb chiqaring.\n\n```python\nball = int(input())\nif ball >= 60:\n    print(\"O'tdi\")\nelse:\n    print(\"O'tmadi\")\n```\n\nBu yerda `>=` (katta **yoki teng**) muhim: aynan 60 bal olgan o'quvchi ham o'tadi.\n\n## Uchta holat bo'lsa-chi?\n\nSon musbat, manfiy yoki nol bo'lishi mumkin, ya'ni holat ikkita emas, uchta. Bunday paytda `if` va `else` orasiga `elif` (\"aks holda, agar\") qo'shiladi:\n\n```python\nn = int(input())\nif n > 0:\n    print(\"Musbat\")\nelif n < 0:\n    print(\"Manfiy\")\nelse:\n    print(\"Nol\")\n```\n\nPython shartlarni **yuqoridan pastga** tekshiradi va birinchi rost chiqqan blokni bajaradi: `5` → `Musbat`, `-3` → `Manfiy`, `0` → `Nol`. `elif` haqida keyingi darsda batafsil gaplashamiz.\n\n## Keng tarqalgan xatolar\n\n1. **`=` o'rniga `==`** — shartda doim `==` yozing.\n2. **Python'da `:` ni unutish:** `if a > b` — xato, to'g'risi `if a > b:`.\n3. **Bo'sh joylar aralash:** bir joyda 4 ta, boshqa joyda 2 ta bo'sh joy — Python xato beradi. Hamma joyda bir xil suring.\n4. **`>` va `>=` ni adashtirish:** \"60 va undan yuqori\" — `>= 60`, \"60 dan yuqori\" — `> 60`.\n\n## Xulosa\n\n- Shart — rost yoki yolg'on bo'ladigan ifoda: `a > b`, `n % 2 == 0`.\n- `if` — shart rost bo'lsa bajariladi; `else` — yolg'on bo'lsa.\n- Yozilishi: `if shart:`, ichidagi qatorlar 4 ta bo'sh joy bilan suriladi.\n- Tenglik — `==`, teng emas — `!=`.\n",
-  "exercises": "1. Son berilgan. U musbat bo'lsa `Musbat`, aks holda `Musbat emas` deb chiqaring.\n2. Son berilgan. U 5 ga bo'linsa `Ha`, bo'linmasa `Yo'q` deb chiqaring. (Maslahat: `% 5 == 0`.)\n3. Ikki son berilgan. Kichigini chiqaring.\n4. Yil berilgan. Agar u 2000 dan keyin bo'lsa `XXI asr`, aks holda `XXI asrdan oldin` deb chiqaring.\n5. **Codeforces 4A \"Watermelon\":** tarvuz og'irligi w berilgan. Uni ikkita **juft** og'irlikdagi bo'lakka bo'lish mumkinmi? Masala shartini o'qing va yechishga urinib ko'ring. Maslahat: w = 2 holatini alohida o'ylang."
+  "exercises": "1. Son berilgan. U musbat bo'lsa `Musbat`, aks holda `Musbat emas` deb chiqaring.\n2. Son berilgan. U 5 ga bo'linsa `Ha`, bo'linmasa `Yo'q` deb chiqaring. (Maslahat: `% 5 == 0`.)\n3. Ikki son berilgan. Kichigini chiqaring.\n4. Yil berilgan. Agar u 2000 dan keyin bo'lsa `XXI asr`, aks holda `XXI asrdan oldin` deb chiqaring.\n5. **Codeforces 4A \"Watermelon\":** tarvuz og'irligi w berilgan. Uni ikkita **juft** og'irlikdagi bo'lakka bo'lish mumkinmi? Masala shartini o'qing va yechishga urinib ko'ring. Maslahat: w = 2 holatini alohida o'ylang.\n6. Son berilgan. U juft bo'lsa `Juft`, aks holda `Toq` deb chiqaring. Kirish: `13` → Chiqish: `Toq`.\n7. Ikki son berilgan. Ular teng bo'lsa `Teng`, aks holda `Teng emas` deb chiqaring.\n8. Test bali berilgan. 60 va undan yuqori bo'lsa `O'tdi`, aks holda `O'tmadi` deb chiqaring. 59, 60 va 61 da sinab ko'ring.\n9. Ikki son berilgan. Kattasidan kichigini ayirib chiqaring. Kirish: `4 10` → Chiqish: `6`.\n10. Chipta 5000 so'm. Cho'ntakdagi pul berilgan. Yetsa qaytimni, yetmasa `Yetmaydi` so'zini chiqaring. Kirish: `8000` → Chiqish: `3000`."
  },
  {
   "id": "cp-elif",
@@ -3525,11 +3936,92 @@ export const LESSONS: RawLesson[] = [
       "elif"
      ],
      "explanation": "`elif` — \"else if\" so'zlarining qisqartmasi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nball = 75\nif ball >= 90:\n    print(5)\nelif ball >= 70:\n    print(4)\nelif ball >= 60:\n    print(3)\nelse:\n    print(2)",
+     "options": [
+      "5",
+      "4 va 3",
+      "4",
+      "3"
+     ],
+     "correctIndex": 2,
+     "explanation": "75 >= 90 yolg'on, 75 >= 70 rost: 4 chiqadi va qolgan shartlar tekshirilmaydi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 10\nif n > 5:\n    print(\"A\")\nif n > 8:\n    print(\"B\")",
+     "options": [
+      "A va B",
+      "Faqat B",
+      "Hech narsa",
+      "Faqat A"
+     ],
+     "correctIndex": 0,
+     "explanation": "Bu ikkita alohida `if`, ikkalasi ham tekshiriladi va ikkalasi ham rost."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 10\nif n > 5:\n    print(\"A\")\nelif n > 8:\n    print(\"B\")",
+     "options": [
+      "Faqat B",
+      "A va B",
+      "Hech narsa",
+      "Faqat A"
+     ],
+     "correctIndex": 3,
+     "explanation": "Bu bitta zanjir. Birinchi shart rost, shuning uchun `elif` tekshirilmaydi."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "`else n < 0:` yozuvi to'g'ri.",
+     "correctIndex": 1,
+     "explanation": "`else` shartsiz yoziladi. Shart kerak bo'lsa `elif` ishlatiladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bitta `if` dan keyin nechta `elif` yozish mumkin?",
+     "options": [
+      "Ko'pi bilan ikkita",
+      "Ko'pi bilan beshta",
+      "Istalgancha",
+      "Faqat bitta"
+     ],
+     "correctIndex": 2,
+     "explanation": "`elif` lar soni cheklanmagan."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 7\nif n > 0:\n    if n % 2 == 0:\n        print(\"Musbat juft\")\n    else:\n        print(\"Musbat toq\")\nelse:\n    print(\"Musbat emas\")",
+     "options": [
+      "Hech narsa",
+      "Musbat toq",
+      "Musbat juft",
+      "Musbat emas"
+     ],
+     "correctIndex": 1,
+     "explanation": "7 > 0 rost, ichki shartda 7 % 2 = 1, demak ichki `else` ishlaydi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "`if–elif` zanjiridagi shartlarning hech biri rost bo'lmaganda bajariladigan kalit so'zni yozing.",
+     "acceptedAnswers": [
+      "else"
+     ],
+     "explanation": "`else` eng oxirida turadi va hech bir shart bajarilmasa ishlaydi."
     }
    ]
   },
   "content": "## Ikki yo'l yetmasa\n\nOldingi darsda `if` va `else` bilan ikki yo'ldan birini tanladik. Lekin ko'pincha yo'llar ko'proq bo'ladi:\n\n- son **musbat**, **manfiy** yoki **nol**;\n- baho **5**, **4**, **3** yoki **2**;\n- svetofor **qizil**, **sariq** yoki **yashil**.\n\nBuning uchun `elif` ishlatiladi. U \"else if\" so'zlarining qisqartmasi, ma'nosi: \"aks holda, agar...\".\n\n## Tuzilishi\n\n```python\nif shart1:\n    # shart1 rost bo'lsa\nelif shart2:\n    # shart1 yolg'on, shart2 rost bo'lsa\nelif shart3:\n    # oldingilar yolg'on, shart3 rost bo'lsa\nelse:\n    # hech biri rost bo'lmasa\n```\n\nQoidalar:\n\n- `elif` lar soni istalgancha bo'lishi mumkin;\n- `else` majburiy emas, lekin bo'lsa — eng oxirida turadi;\n- **faqat bitta** blok bajariladi — birinchi rost chiqqan shartniki.\n\n## Misol 1: musbat, manfiy yoki nol\n\n```python\nn = int(input())\nif n > 0:\n    print(\"Musbat\")\nelif n < 0:\n    print(\"Manfiy\")\nelse:\n    print(\"Nol\")\n```\n\nKompyuter qanday ishlaydi (`n = -4` uchun):\n\n1. `-4 > 0`? Yo'q → keyingisiga o'tamiz.\n2. `-4 < 0`? Ha → `Manfiy` chiqaramiz va **to'xtaymiz**.\n\n## Misol 2: ballni bahoga aylantirish\n\n> Ball (0–100) berilgan. 90 va undan yuqori — 5, 70–89 — 4, 60–69 — 3, qolgani — 2.\n\n```python\nball = int(input())\nif ball >= 90:\n    print(5)\nelif ball >= 70:\n    print(4)\nelif ball >= 60:\n    print(3)\nelse:\n    print(2)\n```\n\nE'tibor bering: ikkinchi shartda `ball >= 70 and ball < 90` deb yozish shart emas. Agar dastur bu qatorga yetib kelgan bo'lsa, birinchi shart yolg'on bo'lgan, ya'ni ball 90 dan kichik ekani allaqachon ma'lum.\n\n## Tartib juda muhim!\n\nXuddi shu masalani shartlar tartibini almashtirib yozamiz:\n\n```python\nball = int(input())\nif ball >= 60:      # ❌ noto'g'ri tartib\n    print(3)\nelif ball >= 70:\n    print(4)\nelif ball >= 90:\n    print(5)\nelse:\n    print(2)\n```\n\n95 kiritsak, nima chiqadi? `95 >= 60` — rost, shuning uchun **3** chiqadi. Qolgan shartlar umuman tekshirilmaydi!\n\n**Qoida:** chegaralar bilan ishlaganda, shartlarni **eng kattasidan** (yoki eng toridan) boshlab yozing.\n\n## if–elif va bir nechta alohida if farqi\n\n```python\nn = 10\nif n > 5:\n    print(\"A\")\nif n > 8:\n    print(\"B\")\n```\n\nBu yerda ikkita **alohida** `if` bor. Ikkalasi ham tekshiriladi va ekranda `A`, keyin `B` chiqadi.\n\n```python\nn = 10\nif n > 5:\n    print(\"A\")\nelif n > 8:\n    print(\"B\")\n```\n\nBu esa bitta zanjir: faqat `A` chiqadi.\n\n## Ichma-ich (nested) if\n\n`if` ichida yana `if` yozish mumkin:\n\n```python\nn = int(input())\nif n > 0:\n    if n % 2 == 0:\n        print(\"Musbat juft son\")\n    else:\n        print(\"Musbat toq son\")\nelse:\n    print(\"Musbat emas\")\n```\n\nPython'da ichki `if` ning bloklari yana 4 ta bo'sh joy bilan, jami 8 ta bilan suriladi. Ichma-ich shartlar foydali, lekin juda chuqurlashib ketsa, kodni o'qish qiyinlashadi. Keyingi darsda ularni ko'pincha `and` bilan soddalashtirishni o'rganamiz.\n\n## Keng tarqalgan xatolar\n\n1. **Shartlar tartibi noto'g'ri** — yuqoridagi baho misolini eslang.\n2. **`elif` o'rniga `else if` yozish** — Python'da to'g'ri yozuv faqat `elif`.\n3. **`else` dan keyin shart yozish:** `else n < 0:` — xato. `else` shartsiz bo'ladi, shart kerak bo'lsa — `elif`.\n4. **Chegaralarni o'tkazib yuborish:** \"70–89\" uchun 70 ham, 89 ham kirishi kerak. Har doim chegaradagi qiymatlarni (69, 70, 89, 90) sinab ko'ring.\n\n## Xulosa\n\n- `if → elif → ... → else` — ko'p yo'ldan birini tanlaydi.\n- Shartlar yuqoridan pastga tekshiriladi, **birinchi rost** chiqqani bajariladi.\n- Chegaralarda shartlar tartibi hal qiluvchi.\n",
-  "exercises": "1. Son berilgan. Musbat bo'lsa `Musbat`, manfiy bo'lsa `Manfiy`, nol bo'lsa `Nol` deb chiqaring.\n2. Harorat berilgan. 0 dan past bo'lsa `Sovuq`, 0–20 oralig'ida `Salqin`, 21–30 oralig'ida `Iliq`, 30 dan yuqori bo'lsa `Issiq` deb chiqaring. Chegaralarni (0, 20, 21, 30, 31) sinab ko'ring.\n3. Ikki son berilgan. Birinchisi katta bo'lsa `>`, kichik bo'lsa `<`, teng bo'lsa `=` belgisini chiqaring.\n4. Hafta kuni raqami (1–7) berilgan. 1–5 bo'lsa `Ish kuni`, 6–7 bo'lsa `Dam olish kuni`, boshqa son bo'lsa `Xato` deb chiqaring."
+  "exercises": "1. Son berilgan. Musbat bo'lsa `Musbat`, manfiy bo'lsa `Manfiy`, nol bo'lsa `Nol` deb chiqaring.\n2. Harorat berilgan. 0 dan past bo'lsa `Sovuq`, 0–20 oralig'ida `Salqin`, 21–30 oralig'ida `Iliq`, 30 dan yuqori bo'lsa `Issiq` deb chiqaring. Chegaralarni (0, 20, 21, 30, 31) sinab ko'ring.\n3. Ikki son berilgan. Birinchisi katta bo'lsa `>`, kichik bo'lsa `<`, teng bo'lsa `=` belgisini chiqaring.\n4. Hafta kuni raqami (1–7) berilgan. 1–5 bo'lsa `Ish kuni`, 6–7 bo'lsa `Dam olish kuni`, boshqa son bo'lsa `Xato` deb chiqaring.\n5. Svetofor rangi matn bo'lib berilgan: `qizil`, `sariq` yoki `yashil`. Mos ravishda `To'xta`, `Tayyorlan`, `Yur` deb chiqaring.\n6. Uchta son berilgan. Eng kattasini `if`, `elif`, `else` bilan toping. Kirish: `4 9 7` → Chiqish: `9`.\n7. Oy raqami (1–12) berilgan. 12, 1, 2 uchun `Qish`, 3–5 uchun `Bahor`, 6–8 uchun `Yoz`, 9–11 uchun `Kuz` deb chiqaring.\n8. Foydalanuvchi yoshi berilgan. 7 dan kichik bo'lsa `Bog'cha`, 7–17 bo'lsa `Maktab`, 18 va undan katta bo'lsa `Kattalar` deb chiqaring. 6, 7, 17, 18 da sinang.\n9. Ikki son va amal belgisi (`+`, `-`, `*`) uch alohida qatorda berilgan. Natijani chiqaring, boshqa belgi kelsa `Xato` deb yozing.\n10. Darsdagi baho dasturida shartlar tartibini ataylab o'zgartiring va 95 uchun nima chiqishini tushuntiring."
  },
  {
   "id": "cp-logical-operators",
@@ -3626,11 +4118,119 @@ export const LESSONS: RawLesson[] = [
       "Yolg'on"
      ],
      "explanation": "3 > 1 rost, not uni teskarisiga aylantiradi — False."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Qaysi holatda `A and B` rost bo'ladi?",
+     "options": [
+      "Faqat ikkalasi ham rost bo'lganda",
+      "Har doim",
+      "Kamida bittasi rost bo'lganda",
+      "Ikkalasi ham yolg'on bo'lganda"
+     ],
+     "correctIndex": 0,
+     "explanation": "`and` ikkala shartni ham talab qiladi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nx = 15\nif x >= 1 and x <= 10:\n    print(\"Oraliqda\")\nelse:\n    print(\"Tashqarida\")",
+     "options": [
+      "Tashqarida",
+      "Oraliqda va Tashqarida",
+      "Hech narsa",
+      "Oraliqda"
+     ],
+     "correctIndex": 0,
+     "explanation": "15 <= 10 yolg'on, shuning uchun `and` natijasi ham yolg'on."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`x` ning 1–10 oralig'idan TASHQARIDA ekanini qaysi shart tekshiradi?",
+     "options": [
+      "`x >= 1 and x <= 10`",
+      "`x < 1 or x > 10`",
+      "`x < 1 and x > 10`",
+      "`x > 1 or x < 10`"
+     ],
+     "correctIndex": 1,
+     "explanation": "Son bir vaqtda 1 dan kichik va 10 dan katta bo'la olmaydi, shuning uchun `or` kerak."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nw = 2\nif w % 2 == 0 and w > 2:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+     "options": [
+      "YES",
+      "2",
+      "Hech narsa",
+      "NO"
+     ],
+     "correctIndex": 3,
+     "explanation": "2 juft, lekin 2 > 2 yolg'on. `and` uchun ikkalasi ham rost bo'lishi kerak."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Qaysi yil kabisa yili EMAS?",
+     "options": [
+      "2000",
+      "2024",
+      "1900",
+      "2004"
+     ],
+     "correctIndex": 2,
+     "explanation": "1900 yil 100 ga bo'linadi, 400 ga esa bo'linmaydi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "`not (n % 3 == 0)` sharti qaysi shart bilan bir xil?",
+     "options": [
+      "`n % 3 == 1`",
+      "`n % 3 != 0`",
+      "`n % 3 == 0`",
+      "`n / 3 == 0`"
+     ],
+     "correctIndex": 1,
+     "explanation": "`not` tenglikni \"teng emas\" ga aylantiradi. `n % 3 == 1` qoldiq 2 holatini o'tkazib yuboradi."
+    },
+    {
+     "id": "q12",
+     "type": "true_false",
+     "prompt": "`kun == 6 or 7` sharti `kun` 3 ga teng bo'lganda ham rost bo'lib qoladi.",
+     "correctIndex": 0,
+     "explanation": "`or 7` qismida taqqoslash yo'q, 7 esa rost deb qabul qilinadi. To'g'risi: `kun == 6 or kun == 7`."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = 4\nb = 9\nprint(a > 5 or b > 5)",
+     "options": [
+      "True",
+      "9",
+      "4",
+      "False"
+     ],
+     "correctIndex": 0,
+     "explanation": "4 > 5 yolg'on, lekin 9 > 5 rost. `or` uchun bittasi yetarli."
+    },
+    {
+     "id": "q14",
+     "type": "short_answer",
+     "prompt": "`5 > 3 and 2 > 4` ning qiymatini yozing (True yoki False).",
+     "acceptedAnswers": [
+      "False",
+      "Yolg'on"
+     ],
+     "explanation": "Birinchisi rost, ikkinchisi yolg'on, demak `and` natijasi yolg'on."
     }
    ]
   },
   "content": "## Bir emas, bir nechta shart\n\nHayotda ko'pincha bir nechta shart birga keladi:\n\n- \"Agar bahom 5 **va** uy vazifam bajarilgan bo'lsa, futbolga boraman.\"\n- \"Agar shanba **yoki** yakshanba bo'lsa, maktab yo'q.\"\n\nDasturlashda buning uchun **mantiqiy amallar** ishlatiladi:\n\n| Ma'nosi | Python | Qachon rost? |\n| --- | --- | --- |\n| va | `and` | **ikkala** shart ham rost bo'lsa |\n| yoki | `or` | **kamida bittasi** rost bo'lsa |\n| emas | `not` | shart **yolg'on** bo'lsa |\n\n## and — \"va\"\n\nIkkala shart ham rost bo'lgandagina natija rost bo'ladi.\n\n| A | B | A and B |\n| --- | --- | --- |\n| rost | rost | **rost** |\n| rost | yolg'on | yolg'on |\n| yolg'on | rost | yolg'on |\n| yolg'on | yolg'on | yolg'on |\n\n**Misol: son 1 dan 10 gacha oraliqdami?**\n\n```python\nx = int(input())\nif x >= 1 and x <= 10:\n    print(\"Oraliqda\")\nelse:\n    print(\"Oraliqdan tashqarida\")\n```\n\nPython'da buni qisqaroq ham yozish mumkin: `if 1 <= x <= 10:`. Ikkala yozuv bir xil ishlaydi.\n\n## or — \"yoki\"\n\nKamida bitta shart rost bo'lsa, natija rost bo'ladi.\n\n| A | B | A or B |\n| --- | --- | --- |\n| rost | rost | **rost** |\n| rost | yolg'on | **rost** |\n| yolg'on | rost | **rost** |\n| yolg'on | yolg'on | yolg'on |\n\n**Misol: dam olish kunimi?** (6 — shanba, 7 — yakshanba)\n\n```python\nkun = int(input())\nif kun == 6 or kun == 7:\n    print(\"Dam olish kuni\")\nelse:\n    print(\"Ish kuni\")\n```\n\n⚠️ **Xato yozuv:** `if kun == 6 or 7:` — bu siz o'ylagandek ishlamaydi! Har bir taqqoslashni to'liq yozing: `kun == 6 or kun == 7`.\n\n## not — \"emas\"\n\n`not` shartni teskarisiga aylantiradi: rostni yolg'onga, yolg'onni rostga.\n\n```python\nn = int(input())\nif not (n % 3 == 0):\n    print(\"3 ga bo'linmaydi\")\n```\n\nKo'pincha `not` o'rniga oddiyroq shart yozish mumkin: `not (n % 3 == 0)` → `n % 3 != 0`. Qaysi biri tushunarliroq bo'lsa, o'shani tanlang.\n\n## Misol: Watermelon masalasi\n\n> Tarvuz og'irligi w berilgan. Uni ikkita **musbat juft** og'irlikdagi bo'lakka bo'lish mumkinmi? Mumkin bo'lsa `YES`, aks holda `NO`.\n\nO'ylab ko'ramiz: ikki juft sonning yig'indisi juft bo'ladi, demak w juft bo'lishi kerak. Lekin `w = 2` bo'lsa, uni faqat 1 + 1 ga bo'lish mumkin, 1 esa toq. Shuning uchun w juft **va** 2 dan katta bo'lishi kerak:\n\n```python\nw = int(input())\nif w % 2 == 0 and w > 2:\n    print(\"YES\")\nelse:\n    print(\"NO\")\n```\n\nBu — Codeforces'dagi haqiqiy masala (4A). Havolasi pastda, \"Manbalar\" bo'limida. Endi uni o'zingiz yuborib ko'ring!\n\n## Misol: kabisa yili\n\n> Yil kabisa bo'ladi, agar u 4 ga bo'linsa va 100 ga bo'linmasa, **yoki** 400 ga bo'linsa.\n\n```python\ny = int(input())\nif (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:\n    print(\"Kabisa\")\nelse:\n    print(\"Kabisa emas\")\n```\n\nTekshiramiz:\n\n- 2024: 4 ga bo'linadi, 100 ga bo'linmaydi → **kabisa**;\n- 1900: 4 ga ham, 100 ga ham bo'linadi, 400 ga bo'linmaydi → **kabisa emas**;\n- 2000: 400 ga bo'linadi → **kabisa**.\n\n**Qavslar** murakkab shartlarni tushunarli qiladi. `and` va `or` aralashganda qavs qo'yishni odat qiling.\n\n## Keng tarqalgan xatolar\n\n1. **`kun == 6 or 7`** — har bir taqqoslashni to'liq yozing.\n2. **`and` o'rniga `or` (yoki aksincha).** Oraliq ichida bo'lishni tekshirish uchun — `and`, oraliqdan tashqarida bo'lishni tekshirish uchun — `x < 1 or x > 10`.\n\n## Xulosa\n\n- `and` — ikkala shart ham rost bo'lishi kerak.\n- `or` — bittasi rost bo'lsa yetarli.\n- `not` — teskarisiga aylantiradi.\n- Murakkab shartlarda qavs ishlating va chegaradagi qiymatlarni sinab ko'ring.\n\n**Tabriklaymiz!** Siz dasturlashning birinchi bosqichini tugatdingiz: endi ma'lumot o'qiy olasiz, hisoblay olasiz va shartlar bilan qaror qabul qila olasiz. Keyingi bosqichda **sikllar**ni (takrorlash) o'rganamiz.\n",
-  "exercises": "1. Son berilgan. U 10 dan 99 gacha (ikki xonali musbat son) bo'lsa `Ha`, aks holda `Yo'q` deb chiqaring.\n2. Son berilgan. U 3 ga **ham**, 5 ga **ham** bo'linsa `FizzBuzz`, faqat 3 ga bo'linsa `Fizz`, faqat 5 ga bo'linsa `Buzz`, hech biriga bo'linmasa sonning o'zini chiqaring.\n3. Yil berilgan. Kabisa yili ekanini aniqlang va 2024, 1900, 2000, 2023 yillarida sinab ko'ring.\n4. Uchta son berilgan. Ular uchburchak tomonlari bo'la oladimi? Har qanday ikki tomon yig'indisi uchinchisidan katta bo'lishi kerak. `YES` yoki `NO` deb chiqaring.\n5. Codeforces 4A \"Watermelon\" masalasiga yechim yuboring."
+  "exercises": "1. Son berilgan. U 10 dan 99 gacha (ikki xonali musbat son) bo'lsa `Ha`, aks holda `Yo'q` deb chiqaring.\n2. Son berilgan. U 3 ga **ham**, 5 ga **ham** bo'linsa `FizzBuzz`, faqat 3 ga bo'linsa `Fizz`, faqat 5 ga bo'linsa `Buzz`, hech biriga bo'linmasa sonning o'zini chiqaring.\n3. Yil berilgan. Kabisa yili ekanini aniqlang va 2024, 1900, 2000, 2023 yillarida sinab ko'ring.\n4. Uchta son berilgan. Ular uchburchak tomonlari bo'la oladimi? Har qanday ikki tomon yig'indisi uchinchisidan katta bo'lishi kerak. `YES` yoki `NO` deb chiqaring.\n5. Codeforces 4A \"Watermelon\" masalasiga yechim yuboring.\n6. Son berilgan. U juft **va** 100 dan kichik bo'lsa `Ha`, aks holda `Yo'q` deb chiqaring. 98, 99, 100 da sinang.\n7. Soat (0–23) berilgan. Do'kon 9 dan 18 gacha ochiq. `Ochiq` yoki `Yopiq` deb chiqaring. 8, 9, 18, 19 da sinang.\n8. Ikki son berilgan. Kamida bittasi nolga teng bo'lsa `Nol bor`, aks holda `Nol yo'q` deb chiqaring.\n9. Uchta son berilgan. Uchalasi ham musbat bo'lsa `YES`, aks holda `NO` deb chiqaring.\n10. Uchta son berilgan. Ulardan kamida ikkitasi teng bo'lsa `YES`, aks holda `NO` deb chiqaring. Kirish: `5 8 5` → Chiqish: `YES`.\n11. Shaxmat taxtasidagi katakning qatori va ustuni (1–8) berilgan. Ikkalasi ham juft yoki ikkalasi ham toq bo'lsa `Qora`, aks holda `Oq` deb chiqaring."
  },
  {
   "id": "cp-lists",
@@ -3746,11 +4346,118 @@ export const LESSONS: RawLesson[] = [
       "27"
      ],
      "explanation": "3 + 8 + 2 + 9 + 5 = 27."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2]\na.append(4)\nprint(len(a))",
+     "options": [
+      "5",
+      "3",
+      "17",
+      "4"
+     ],
+     "correctIndex": 3,
+     "explanation": "`append` oxiriga bitta element qo'shadi: 3 + 1 = 4 ta element."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\na[2] = 7\nprint(*a)",
+     "options": [
+      "7 8 2 9 5",
+      "3 8 7 9 5",
+      "3 8 2 7 9 5",
+      "3 7 2 9 5"
+     ],
+     "correctIndex": 1,
+     "explanation": "`a[2]` uchinchi element, chunki indekslar noldan boshlanadi. 2 o'rniga 7 yoziladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\nprint(max(a) - min(a))",
+     "options": [
+      "9",
+      "2",
+      "11",
+      "7"
+     ],
+     "correctIndex": 3,
+     "explanation": "Eng kattasi 9, eng kichigi 2, ayirmasi 7."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 1, 2]\nb = sorted(a)\nprint(*a)",
+     "options": [
+      "1 2 3",
+      "[3, 1, 2]",
+      "3 1 2",
+      "3 2 1"
+     ],
+     "correctIndex": 2,
+     "explanation": "`sorted(a)` yangi ro'yxat qaytaradi, `a` ning o'zi o'zgarmaydi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\ncnt = 0\nfor x in a:\n    if x % 2 == 0:\n        cnt += 1\nprint(cnt)",
+     "options": [
+      "3",
+      "10",
+      "5",
+      "2"
+     ],
+     "correctIndex": 3,
+     "explanation": "Juft sonlar 8 va 2, demak 2 ta."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "`n` ta elementli ro'yxatda oxirgi elementning indeksi nechaga teng?",
+     "options": [
+      "n - 1",
+      "n + 1",
+      "1",
+      "n"
+     ],
+     "correctIndex": 0,
+     "explanation": "Indekslar 0 dan boshlanadi, shuning uchun oxirgisi `n - 1`."
+    },
+    {
+     "id": "q13",
+     "type": "true_false",
+     "prompt": "`a = a.sort()` yozilgandan keyin `a` tartiblangan ro'yxat bo'lib qoladi.",
+     "correctIndex": 1,
+     "explanation": "`sort()` hech narsa qaytarmaydi, shuning uchun `a` ga `None` yoziladi. Shunchaki `a.sort()` yozing."
+    },
+    {
+     "id": "q14",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [4, 1, 3]\na.sort(reverse=True)\nprint(*a)",
+     "options": [
+      "4 3 1",
+      "3 1 4",
+      "4 1 3",
+      "1 3 4"
+     ],
+     "correctIndex": 0,
+     "explanation": "`reverse=True` kattadan kichikka tartiblaydi."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`a = [10, 20, 30, 40]` bo'lsa, `a[-2]` nechaga teng?",
+     "acceptedAnswers": [
+      "30"
+     ],
+     "explanation": "`a[-1]` oxirgisi (40), `a[-2]` oxiridan ikkinchisi (30)."
     }
    ]
   },
   "content": "## Nega ro'yxat kerak?\n\nSinfdagi beshta o'quvchining bahosini saqlash kerak, deylik. Beshta o'zgaruvchi yozasiz: `a1, a2, a3, a4, a5`. Mingta o'quvchi bo'lsa-chi? Mingta o'zgaruvchi yozasizmi? Albatta yo'q!\n\nBuning uchun Python'da **ro'yxatlar** (`list`) bor. Ro'yxat bir nechta qiymatni **bitta o'zgaruvchida** saqlaydi. Uni bir qator qutilar deb tasavvur qiling: har bir qutida bitta qiymat turadi.\n\n## Ro'yxat yaratish\n\nRo'yxat kvadrat qavs ichida yoziladi, qiymatlar vergul bilan ajratiladi. Qiymatlar tartibi saqlanadi. `len()` funksiyasi ro'yxatdagi elementlar sonini beradi.\n\n```python\na = [3, 8, 2, 9, 5]\nprint(len(a))   # 5\n```\n\n## Indekslar noldan boshlanadi\n\nHar bir qutining o'z raqami bor, uni **indeks** deyiladi. Diqqat: indekslar **noldan** boshlanadi!\n\n| Indeks | 0 | 1 | 2 | 3 | 4 |\n| --- | --- | --- | --- | --- | --- |\n| Qiymat | 3 | 8 | 2 | 9 | 5 |\n\n```python\na = [3, 8, 2, 9, 5]\nprint(a[0])    # 3\nprint(a[1])    # 8\nprint(a[4])    # 5 — oxirgi element\nprint(a[-1])   # 5 — manfiy indeks oxiridan sanaydi\n```\n\n- Oxirgi indeks doim `len(a) - 1` bo'ladi.\n- Python'da `a[-1]` — oxirgi element, `a[-2]` — oxiridan ikkinchisi.\n- Mavjud bo'lmagan indeksni so'rasak, masalan `a[5]`, Python `IndexError` xatosini beradi. Shuning uchun indeks chegaradan chiqmasligiga e'tibor bering.\n\n## Ro'yxatni o'zgartirish va element qo'shish\n\nElementga yangi qiymat berish mumkin. `append()` esa ro'yxat **oxiriga** yangi element qo'shadi.\n\n```python\na = [3, 8, 2, 9, 5]\na[2] = 7          # [3, 8, 7, 9, 5]\na.append(4)       # [3, 8, 7, 9, 5, 4]\nprint(len(a))     # 6\n```\n\n## Competitive programmingdagi eng muhim qator\n\nMasalalarda ko'pincha avval `n` soni, keyingi qatorda esa `n` ta son beriladi:\n\n```\n5\n3 8 2 9 5\n```\n\nPython'da buni shunday o'qiymiz:\n\n```python\nn = int(input())\na = list(map(int, input().split()))\n```\n\nQadamma-qadam:\n\n1. `input()` — `\"3 8 2 9 5\"` degan **satr** qaytaradi.\n2. `.split()` — uni bo'sh joylar bo'yicha bo'ladi: `[\"3\", \"8\", \"2\", \"9\", \"5\"]` (hali matnlar).\n3. `map(int, ...)` — har bir matnni songa aylantiradi.\n4. `list(...)` — natijani ro'yxatga yig'adi: `[3, 8, 2, 9, 5]`.\n\nShu qatorni yod oling, u deyarli har bir masalada kerak bo'ladi!\n\n## Ro'yxat bo'ylab yurish: for sikli\n\n`for x in a` deb yozsak, `x` navbat bilan har bir elementning qiymatini oladi.\n\n**Misol: ro'yxatdagi juft sonlarni sanaymiz.**\n\n```python\nn = int(input())\na = list(map(int, input().split()))\ncnt = 0\nfor x in a:\n    if x % 2 == 0:\n        cnt += 1\nprint(cnt)\n```\n\n`3 8 2 9 5` uchun: 3 toq, 8 juft, 2 juft, 9 va 5 toq. Javob: **2**.\n\nAgar element bilan birga uning **indeksi** ham kerak bo'lsa:\n\n```python\nfor i in range(len(a)):\n    print(i, a[i])\n```\n\n## Tayyor funksiyalar\n\n| Funksiya | Nima qiladi | `[3, 8, 2, 9, 5]` uchun |\n| --- | --- | --- |\n| `sum(a)` | yig'indi | 27 |\n| `max(a)` | eng kattasi | 9 |\n| `min(a)` | eng kichigi | 2 |\n| `sorted(a)` | kichikdan kattaga tartiblash | 2 3 5 8 9 |\n\n**sorted va sort farqi:**\n\n```python\na = [3, 8, 2, 9, 5]\nb = sorted(a)   # b = [2, 3, 5, 8, 9], a o'zgarmaydi\na.sort()        # a ning O'ZI tartiblanadi\na.sort(reverse=True)   # kattadan kichikka: [9, 8, 5, 3, 2]\n```\n\n`sorted()` **yangi** ro'yxat qaytaradi, `a.sort()` esa ro'yxatning **o'zini** o'zgartiradi. Teskari tartib kerak bo'lsa, `reverse=True` yoziladi.\n\n## Javobni to'g'ri chiqarish\n\n`print(a)` deb yozsak, ekranga kvadrat qavslar va vergullar bilan chiqadi: `[2, 3, 5, 8, 9]`. Masalalarda esa sonlar odatda **bo'sh joy bilan** chiqarilishi kerak: `2 3 5 8 9`. Buning uchun yulduzcha ishlatamiz:\n\n```python\nprint(*a)   # 2 3 5 8 9\n```\n\nYulduzcha ro'yxatni alohida sonlarga yoyadi.\n\n## Keng tarqalgan xatolar\n\n1. **Indeksni 1 dan boshlash.** Birinchi element — `a[0]`, oxirgisi — `a[len(a) - 1]`.\n2. **`input().split()` ni songa aylantirmaslik.** Natija matnlar bo'ladi: `\"10\" + \"2\"` = `\"102\"`. `map(int, ...)` ni unutmang.\n3. **`print(a)` bilan javob chiqarish.** Tekshiruvchi tizim `[1, 2, 3]` ni qabul qilmaydi, `print(*a)` yozing.\n4. **`a = a.sort()`.** `sort()` hech narsa qaytarmaydi, natijada `a` `None` bo'lib qoladi. Yoki `a.sort()`, yoki `a = sorted(a)` yozing.\n\n## Xulosa\n\n- Ro'yxat ko'p qiymatni bitta o'zgaruvchida saqlaydi, uzunligi — `len(a)`.\n- Indekslar **noldan** boshlanadi, `a[-1]` — oxirgi element.\n- `a.append(x)` — oxiriga qo'shish, `a[i] = x` — o'zgartirish.\n- Kiritish: `a = list(map(int, input().split()))`.\n- `sum`, `max`, `min`, `sorted` — tayyor yordamchilar, chiqarish uchun `print(*a)`.\n",
-  "exercises": "1. `n` va `n` ta son berilgan. Ularning yig'indisini va o'rta arifmetigini chiqaring.\n2. `n` ta son berilgan. Eng katta va eng kichik son orasidagi farqni chiqaring.\n3. `n` ta son berilgan. Ularni teskari tartibda (oxiridan boshiga) chiqaring.\n4. `n` ta son berilgan. Nechta son manfiy ekanini sanang.\n5. `n` ta son berilgan. Ularni kichikdan kattaga tartiblab, bo'sh joy bilan chiqaring."
+  "exercises": "1. `n` va `n` ta son berilgan. Ularning yig'indisini va o'rta arifmetigini chiqaring.\n2. `n` ta son berilgan. Eng katta va eng kichik son orasidagi farqni chiqaring.\n3. `n` ta son berilgan. Ularni teskari tartibda (oxiridan boshiga) chiqaring.\n4. `n` ta son berilgan. Nechta son manfiy ekanini sanang.\n5. `n` ta son berilgan. Ularni kichikdan kattaga tartiblab, bo'sh joy bilan chiqaring.\n6. `n` ta son berilgan. Eng katta sonning **indeksini** chiqaring (birinchi uchragani). Kirish: `5` va `3 8 2 9 5` → Chiqish: `3`.\n7. `n` ta son berilgan. Faqat juft sonlarni bitta qatorda chiqaring. Kirish: `5` va `3 8 2 9 4` → Chiqish: `8 2 4`.\n8. `n` ta son va alohida qatorda `x` berilgan. `x` ro'yxatda necha marta uchrashini sanang.\n9. `n` ta son berilgan. Har birini 2 ga ko'paytirib, yangi ro'yxat tuzing va chiqaring. Kirish: `3` va `1 5 7` → Chiqish: `2 10 14`.\n10. `n` ta son berilgan. O'rta arifmetikdan katta bo'lgan sonlar nechta? Kirish: `4` va `1 2 3 10` → Chiqish: `1`.\n11. Ro'yxatning birinchi va oxirgi elementini almashtirib chiqaring. Kirish: `4` va `1 2 3 4` → Chiqish: `4 2 3 1`.\n12. `n` ta son berilgan. Kattadan kichikka tartiblab, eng katta uchtasini chiqaring. Kirish: `5` va `3 8 2 9 5` → Chiqish: `9 8 5`."
  },
  {
   "id": "cp-loops",
@@ -3874,11 +4581,119 @@ export const LESSONS: RawLesson[] = [
       "break"
      ],
      "explanation": "`break` siklni shu zahoti tugatadi; `continue` esa faqat joriy qadamni o'tkazib yuboradi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nfor i in range(5, 0, -1):\n    print(i, end=\" \")",
+     "options": [
+      "1 2 3 4 5",
+      "5 4 3 2 1 0",
+      "5 4 3 2 1",
+      "4 3 2 1 0"
+     ],
+     "correctIndex": 2,
+     "explanation": "Qadam -1, 0 ning o'zi kirmaydi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nx = 1\nwhile x < 20:\n    x *= 3\nprint(x)",
+     "options": [
+      "9",
+      "27",
+      "20",
+      "18"
+     ],
+     "correctIndex": 1,
+     "explanation": "x: 1, 3, 9, 27. 27 < 20 yolg'on, sikl to'xtaydi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "1 dan n gacha (n ham kiradi) yurish uchun qaysi yozuv to'g'ri?",
+     "options": [
+      "`range(1, n + 1)`",
+      "`range(n)`",
+      "`range(1, n)`",
+      "`range(0, n)`"
+     ],
+     "correctIndex": 0,
+     "explanation": "`range` ning oxirgi chegarasi kirmaydi, shuning uchun `n + 1` yoziladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nk = 0\nfor i in range(3):\n    for j in range(4):\n        k += 1\nprint(k)",
+     "options": [
+      "7",
+      "4",
+      "12",
+      "3"
+     ],
+     "correctIndex": 2,
+     "explanation": "Tashqi siklning har bir qadamida ichki sikl 4 marta ishlaydi: 3 · 4 = 12."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 472\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)",
+     "options": [
+      "3",
+      "13",
+      "472",
+      "274"
+     ],
+     "correctIndex": 1,
+     "explanation": "Raqamlar yig'indisi: 2 + 7 + 4 = 13."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "Foydalanuvchi 0 kiritguncha sonlarni o'qish kerak. Qaysi sikl qulay?",
+     "options": [
+      "Sikl kerak emas",
+      "`for`, chunki takrorlanishlar soni ma'lum",
+      "`while`, chunki necha marta takrorlanishi oldindan noma'lum",
+      "Ichma-ich ikkita `for`"
+     ],
+     "correctIndex": 2,
+     "explanation": "Takrorlanishlar soni noma'lum bo'lsa `while` qulay."
+    },
+    {
+     "id": "q13",
+     "type": "true_false",
+     "prompt": "`continue` siklni butunlay tugatadi.",
+     "correctIndex": 1,
+     "explanation": "`continue` faqat joriy qadamni o'tkazib yuboradi. Siklni `break` tugatadi."
+    },
+    {
+     "id": "q14",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\nfor harf in \"olma\":\n    print(harf, end=\"-\")",
+     "options": [
+      "o-l-m-a-",
+      "o l m a",
+      "olma-",
+      "o-l-m-a"
+     ],
+     "correctIndex": 0,
+     "explanation": "Har bir qadamda bitta harf va undan keyin `-` chiqadi, oxirgisidan keyin ham."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`for i in range(2, 11, 3)` sikli necha marta takrorlanadi?",
+     "acceptedAnswers": [
+      "3",
+      "uch"
+     ],
+     "explanation": "i = 2, 5, 8. Keyingisi 11 bo'lardi, u kirmaydi."
     }
    ]
   },
   "content": "## Nega sikl kerak?\n\nEkranga 1 dan 100 gacha sonlarni chiqarish kerak, deylik. 100 ta `print` yozish mumkin, lekin bu noqulay va xatoga moyil. **Sikl** — bir xil amallarni ko'p marta takrorlash usuli:\n\n```python\nfor i in range(1, 101):\n    print(i)\n```\n\nIkki qator — va 100 ta son ekranda. Siklning har bir takrorlanishi **iteratsiya** deyiladi.\n\nPython'da ikki asosiy sikl bor:\n\n| Sikl | Qachon ishlatiladi |\n| --- | --- |\n| `for` | takrorlanishlar soni **oldindan ma'lum** bo'lsa |\n| `while` | biror **shart** bajarilguncha takrorlash kerak bo'lsa |\n\n## for va range()\n\n```python\nfor i in range(5):\n    print(i)\n```\n\nNatija: `0 1 2 3 4` (har biri alohida qatorda). E'tibor bering:\n\n- `range(5)` **0 dan** boshlanadi;\n- **5 ning o'zi kirmaydi** — bu eng ko'p uchraydigan chalkashlik;\n- har bir qadamda `i` navbatdagi qiymatni oladi va sikl ichidagi kod bajariladi;\n- qator oxirida **ikki nuqta** `:`, sikl ichidagi kod **4 ta bo'sh joy** bilan suriladi.\n\n### range() ning uch ko'rinishi\n\n| Yozuv | Ma'nosi | Natija |\n| --- | --- | --- |\n| `range(5)` | 0 dan 5 gacha (5 kirmaydi) | 0, 1, 2, 3, 4 |\n| `range(1, 6)` | 1 dan 6 gacha | 1, 2, 3, 4, 5 |\n| `range(0, 10, 2)` | qadam 2 | 0, 2, 4, 6, 8 |\n| `range(5, 0, -1)` | teskari sanash | 5, 4, 3, 2, 1 |\n\n**Eslab qoling:** 1 dan n gacha yurish uchun `range(1, n + 1)` yoziladi.\n\n## Satr va ro'yxat bo'ylab for\n\n`for` faqat sonlar bilan emas, har qanday ketma-ketlik bilan ishlaydi:\n\n```python\nfor harf in \"salom\":\n    print(harf)\n```\n\nHar bir qadamda bitta harf olinadi: `s`, `a`, `l`, `o`, `m`.\n\n```python\nsonlar = [3, 8, 2]\nfor x in sonlar:\n    print(x * 10)\n```\n\nNatija: `30`, `80`, `20`.\n\n## Misol: 1 dan n gacha yig'indi\n\n```python\nn = int(input())\ns = 0\nfor i in range(1, n + 1):\n    s += i\nprint(s)\n```\n\n`n = 5` uchun `s` ning o'zgarishi:\n\n| i | s |\n| --- | --- |\n| 1 | 1 |\n| 2 | 3 |\n| 3 | 6 |\n| 4 | 10 |\n| 5 | 15 |\n\nJavob: **15**.\n\n## Masalalarda n ta sonni o'qish\n\nKo'p masalalarda avval `n`, keyin har biri alohida qatorda `n` ta son beriladi:\n\n```python\nn = int(input())\nfor _ in range(n):\n    x = int(input())\n    # x bilan kerakli ishni bajaramiz\n```\n\nBu yerdagi pastki chiziq `_` — \"bu o'zgaruvchi bizga kerak emas\" degan kelishuv: biz faqat `n` marta takrorlashni xohlaymiz.\n\n> Agar sonlar **bitta qatorda** bo'sh joy bilan berilsa, ularni bir martada o'qish qulayroq: `a = list(map(int, input().split()))`.\n\n## Ichma-ich sikllar\n\nSikl ichida yana sikl yozish mumkin. Masalan, 3×3 karra jadvali:\n\n```python\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()\n```\n\nNatija:\n\n```\n1 2 3\n2 4 6\n3 6 9\n```\n\nTashqi siklning **har bir** qadamida ichki sikl **to'liq** bajariladi. Shuning uchun ichki amal 3 × 3 = **9 marta** ishlaydi. Ichma-ich sikllar ishni tez ko'paytiradi: n = 100 000 bo'lsa, n × n = 10 milliard amal — bu vaqt chegarasiga sig'maydi.\n\n## while sikli\n\n`while` — \"toki ... ekan\". Sikl shart **rost** bo'lgan paytgacha ishlaydi:\n\n```python\nx = 1\nwhile x < 100:\n    x *= 2\nprint(x)\n```\n\n`x` ning qiymatlari: 1, 2, 4, 8, 16, 32, 64, **128**. 128 < 100 yolg'on bo'lgani uchun sikl to'xtaydi va `128` chiqadi.\n\n`if` shartni **bir marta**, `while` esa **qayta-qayta** tekshiradi.\n\n### Cheksiz sikl xavfi\n\n```python\nx = 1\nwhile x < 100:\n    print(x)      # ❌ x hech qachon o'zgarmaydi!\n```\n\n`x` o'zgarmagani uchun shart doim rost — sikl **hech qachon tugamaydi**. Masalada bunday dastur vaqt chegarasidan oshib ketadi (TLE). Har bir `while` ichida shartni oxir-oqibat yolg'on qiladigan amal bo'lishi **shart**.\n\n## Klassik misol: raqamlar yig'indisi\n\n```python\nn = int(input())\ns = 0\nwhile n > 0:\n    s += n % 10     # oxirgi raqamni qo'shamiz\n    n //= 10        # oxirgi raqamni olib tashlaymiz\nprint(s)\n```\n\n`n = 472` uchun:\n\n| Qadam | n % 10 | s | n // 10 |\n| --- | --- | --- | --- |\n| 1 | 2 | 2 | 47 |\n| 2 | 7 | 9 | 4 |\n| 3 | 4 | 13 | 0 |\n\nJavob: **13**. Bu yerda `while` qulay, chunki sonda nechta raqam borligini oldindan bilmaymiz.\n\n## break va continue\n\n- `break` — siklni **darhol to'xtatadi**;\n- `continue` — **joriy qadamni** o'tkazib, keyingisiga o'tadi.\n\n```python\nfor i in range(1, 11):\n    if i == 8:\n        break\n    if i % 3 == 0:\n        continue\n    print(i)\n```\n\nNatija: `1 2 4 5 7`. 3 va 6 uchga bo'linadi — `continue` ularni o'tkazib yuboradi. 8 ga yetganda `break` siklni tugatadi, 9 va 10 umuman tekshirilmaydi.\n\n## for yoki while?\n\n| Vaziyat | Tanlov |\n| --- | --- |\n| n marta takrorlash, 1 dan n gacha yurish | `for` |\n| ro'yxat yoki satr elementlari bo'ylab yurish | `for` |\n| son 0 bo'lguncha, shart buzilguncha | `while` |\n| takrorlanishlar soni noma'lum | `while` |\n\nAslida ikkalasi bilan ham bir xil ishni qilish mumkin, lekin to'g'ri tanlov kodni sodda va tushunarli qiladi.\n\n## Keng tarqalgan xatolar\n\n1. **`range(1, n)` yozib, n ni tushirib qoldirish** — 1 dan n gacha uchun `range(1, n + 1)`.\n2. **Ikki nuqta `:` yoki chekinishni unutish** — sikl tanasi 4 ta bo'sh joy bilan surilishi shart.\n3. **while ichida shartni o'zgartirmaslik** — cheksiz sikl.\n4. **Yig'indi o'zgaruvchisini sikl ichida nolga tenglash** — `s = 0` sikldan **oldin** yoziladi, aks holda har qadamda qaytadan nol bo'ladi.\n5. **Keraksiz ichma-ich sikl** — avval amallar sonini hisoblab ko'ring (n × n).\n\n## Xulosa\n\n- `for` — sanab takrorlaydi, `range(start, stop, step)` bilan juda qulay; `stop` kirmaydi.\n- `while` — shart rost bo'lguncha takrorlaydi; shartni o'zgartirishni unutmang.\n- `break` siklni to'xtatadi, `continue` qadamni o'tkazib yuboradi.\n",
-  "exercises": "1. n berilgan. 1 dan n gacha bo'lgan barcha sonlarni bitta qatorda bo'sh joy bilan chiqaring.\n2. n berilgan. n dan 1 gacha teskari tartibda sanab chiqaring (`range` ning manfiy qadamidan foydalaning).\n3. n berilgan. 1 dan n gacha bo'lgan **juft** sonlar yig'indisini toping. Sinov: n = 10 → 30.\n4. Avval n, keyin n ta son (har biri alohida qatorda) berilgan. Ular orasidagi eng katta sonni chiqaring.\n5. Butun son berilgan. Uning nechta raqamdan iborat ekanini `while` yordamida toping. Sinov: 472 → 3. (0 uchun javob 1 bo'lishi kerak — buni alohida tekshiring.)\n6. n berilgan. n×n o'lchamdagi karra jadvalini chiqaring.\n7. Sonlar ketma-ket kiritiladi. 0 kiritilganda to'xtang va shu paytgacha kiritilgan sonlar yig'indisini chiqaring (`while` va `break`)."
+  "exercises": "1. n berilgan. 1 dan n gacha bo'lgan barcha sonlarni bitta qatorda bo'sh joy bilan chiqaring.\n2. n berilgan. n dan 1 gacha teskari tartibda sanab chiqaring (`range` ning manfiy qadamidan foydalaning).\n3. n berilgan. 1 dan n gacha bo'lgan **juft** sonlar yig'indisini toping. Sinov: n = 10 → 30.\n4. Avval n, keyin n ta son (har biri alohida qatorda) berilgan. Ular orasidagi eng katta sonni chiqaring.\n5. Butun son berilgan. Uning nechta raqamdan iborat ekanini `while` yordamida toping. Sinov: 472 → 3. (0 uchun javob 1 bo'lishi kerak — buni alohida tekshiring.)\n6. n berilgan. n×n o'lchamdagi karra jadvalini chiqaring.\n7. Sonlar ketma-ket kiritiladi. 0 kiritilganda to'xtang va shu paytgacha kiritilgan sonlar yig'indisini chiqaring (`while` va `break`).\n8. n berilgan. n! (faktorial) ni sikl bilan hisoblang: 1 · 2 · ... · n. Sinov: n = 5 → 120.\n9. n berilgan. Ekranga n qatorli uchburchak chizing: birinchi qatorda 1 ta `*`, oxirgisida n ta `*`.\n10. a va b berilgan (a ≤ b). a dan b gacha 7 ga bo'linadigan sonlar nechta? Sinov: 1 va 30 → 4.\n11. Butun son berilgan. Raqamlarini teskari tartibda yozing (`while`, `% 10`, `// 10`). Sinov: 472 → 274.\n12. Bankka 1000 so'm qo'yildi, har yili u 2 baravar ko'payadi. Necha yilda 50000 so'mdan oshadi? `while` bilan toping (javob: 6)."
  },
  {
   "id": "at-what-is-algorithm",
@@ -3994,11 +4809,79 @@ export const LESSONS: RawLesson[] = [
       "5050"
      ],
      "explanation": "100 · 101 / 2 = 5050."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Algoritmda \"kirish\" nima?",
+     "options": [
+      "Dasturdagi xato",
+      "Birinchi yozilgan izoh",
+      "Boshlang'ich ma'lumot",
+      "Oxirgi natija"
+     ],
+     "correctIndex": 2,
+     "explanation": "Kirish algoritmga beriladigan boshlang'ich ma'lumot, chiqish esa natija."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Qaysi ko'rsatma algoritm qadami sifatida yetarlicha aniq?",
+     "options": [
+      "Ozroq kuting",
+      "Yetarlicha aralashtiring",
+      "Suvga biroz tuz soling",
+      "Suvga 1 choy qoshiq tuz soling"
+     ],
+     "correctIndex": 3,
+     "explanation": "Aniqlik xossasi: qadam ikki xil tushunilmasligi kerak. \"Biroz\", \"ozroq\" aniq emas."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\nmx = a[0]\nfor x in a:\n    if x > mx:\n        mx = x\nprint(mx)",
+     "options": [
+      "3",
+      "5",
+      "27",
+      "9"
+     ],
+     "correctIndex": 3,
+     "explanation": "Kod eng katta sonni topadi: 3, keyin 8, keyin 9."
+    },
+    {
+     "id": "q10",
+     "type": "true_false",
+     "prompt": "Bitta masalani turli algoritmlar bilan yechish mumkin va ularning tezligi har xil bo'lishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "Masalan, 1 dan n gacha yig'indini sikl bilan ham, formula bilan ham topish mumkin, formula ancha tez."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Nega `n * (n + 1) // 2` formulasi katta n uchun sikldan yaxshiroq?",
+     "options": [
+      "Kamroq harf yoziladi",
+      "Faqat juft n uchun ishlaydi",
+      "Natijasi aniqroq chiqadi",
+      "Amallar soni n ga bog'liq emas"
+     ],
+     "correctIndex": 3,
+     "explanation": "Sikl n ta qo'shish bajaradi, formula esa doim bir nechta amal."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "1 dan 10 gacha sonlar yig'indisi n·(n+1)/2 formulasi bo'yicha nechaga teng?",
+     "acceptedAnswers": [
+      "55"
+     ],
+     "explanation": "10 · 11 / 2 = 55."
     }
    ]
   },
   "content": "## Har kuni bajaradigan algoritmingiz\n\nErtalab choy damlaysizmi? Demak, siz algoritm bajarasiz:\n\n1. Suvni qaynatamiz.\n2. Choynakka choy solamiz.\n3. Ustiga qaynoq suv quyamiz.\n4. Besh daqiqa kutamiz.\n5. Piyolaga quyamiz.\n\n**Algoritm** — biror masalani yechish uchun **aniq** va **ketma-ket** bajariladigan qadamlar to'plami.\n\n## So'zning tarixi\n\n\"Algoritm\" so'zi yurtdoshimiz — IX asrda yashagan buyuk olim **Muhammad ibn Muso al-Xorazmiy** nomidan kelib chiqqan. Uning hisob-kitob haqidagi asari lotin tiliga tarjima qilinganda muallif ismi **\"Algoritmi\"** deb yozilgan. Vaqt o'tib bu so'z aniq qoidalar asosida hisoblash usulini anglatadigan bo'ldi va bugun butun dunyoda **algorithm / algoritm** deb ishlatiladi.\n\n## Tartib nega muhim?\n\nChoy misolida 5-qadamni birinchi bajarsak-chi? Choynak hali bo'sh — piyolaga hech narsa quyilmaydi. Demak, algoritmda nafaqat **qadamlar**, balki ularning **tartibi** ham muhim.\n\n## Kirish va chiqish\n\nHar qanday algoritm quyidagicha ishlaydi:\n\n```\nKirish  →  Algoritm  →  Chiqish\n```\n\n- **Kirish** — boshlang'ich ma'lumot (masalan, sonlar ro'yxati);\n- **Chiqish** — natija (masalan, eng katta son).\n\nMasala shartini o'qiganda birinchi navbatda shuni aniqlang: menga **nima beriladi** va **nima topishim** kerak?\n\n## Yaxshi algoritmning 4 xossasi\n\n| Xossa | Ma'nosi |\n| --- | --- |\n| **Aniqlik** | har bir qadam tushunarli, ikki xil talqin qilinmaydi |\n| **Ketma-ketlik** | qadamlar belgilangan tartibda bajariladi |\n| **Cheklilik** | algoritm chekli qadamdan keyin albatta tugaydi |\n| **Natijaviylik** | oxirida aniq javob olinadi |\n\n\"Biroz tuz qo'shing\" — aniq emas. \"1 choy qoshiq tuz qo'shing\" — aniq.\n\n## Kompyuter misoli: eng katta sonni topish\n\nSonlar berilgan: **3, 8, 2, 9, 5**. Eng kattasini qanday topamiz?\n\n**Algoritm (psevdokod):**\n\n1. Birinchi sonni \"eng katta\" deb eslab qolamiz.\n2. Qolgan har bir son uchun: agar u eslab qolganimizdan katta bo'lsa — yangisini eslab qolamiz.\n3. Oxirida eslab qolingan son — javob.\n\nQadamma-qadam:\n\n| Son | Taqqoslash | Eng katta |\n| --- | --- | --- |\n| 3 | birinchi son | 3 |\n| 8 | 8 > 3 — yangilaymiz | 8 |\n| 2 | 2 < 8 — o'tkazamiz | 8 |\n| 9 | 9 > 8 — yangilaymiz | 9 |\n| 5 | 5 < 9 — o'tkazamiz | 9 |\n\nJavob: **9**.\n\n### Python'da\n\n```python\na = [3, 8, 2, 9, 5]\nmx = a[0]\nfor x in a:\n    if x > mx:\n        mx = x\nprint(mx)\n```\n\nPsevdokoddagi har bir qadam kodda bitta-ikkita qatorga aylandi. Avval algoritmni so'z bilan aniq tuzib olsangiz, kod yozish ancha osonlashadi.\n\n## Tezlik nega muhim?\n\nBitta masalani bir necha xil algoritm bilan yechish mumkin — lekin ularning tezligi har xil.\n\n**Masala:** 1 dan n gacha sonlar yig'indisini toping.\n\n**1-usul — bitta-bittalab qo'shish:**\n\n```python\ns = 0\nfor i in range(1, n + 1):\n    s += i\n```\n\nBu n ta qo'shish amali. n = 1 000 000 000 bo'lsa, milliard amal — Python'da bu bir necha daqiqa davom etadi.\n\n**2-usul — formula:**\n\n```python\ns = n * (n + 1) // 2\n```\n\nBitta ifoda — natija **bir zumda**. n = 100 uchun: 100 · 101 / 2 = **5050**.\n\nCompetitive programmingda har bir masalaning **vaqt chegarasi** bor (ko'pincha 1 soniya). Shuning uchun to'g'ri javob beradigan algoritmning o'zi yetmaydi — u **yetarlicha tez** ham bo'lishi kerak. Javobni bermay vaqt tugasa, natija **TLE** (Time Limit Exceeded) bo'ladi.\n\n## Xulosa\n\n- Algoritm — natijaga olib boradigan aniq qadamlar ketma-ketligi.\n- So'z al-Xorazmiy nomidan kelib chiqqan.\n- Qadamlar tartibi muhim; yaxshi algoritm aniq, ketma-ket, chekli va natijali bo'ladi.\n- Kod yozishdan oldin algoritmni so'z bilan (psevdokodda) tuzib oling.\n- Bir masalaning turli yechimlari bor — tezrog'ini izlang.\n",
-  "exercises": "1. Kundalik hayotingizdan bitta jarayonni (masalan, maktabga borish, tuxum qovurish) 5–7 qadamli algoritm qilib yozing. Har bir qadam aniqmi?\n2. Sonlar ro'yxatining **eng kichigini** topish algoritmini psevdokodda yozing, so'ng Python'da amalga oshiring.\n3. n ta son berilgan. Ularning nechtasi musbat ekanini topadigan algoritmni avval so'z bilan, keyin kodda yozing.\n4. 1 dan n gacha sonlar yig'indisini ikkala usulda hisoblang va n = 10, 100, 1000 uchun natijalar bir xil chiqishini tekshiring.\n5. O'ylab ko'ring: 1 dan n gacha **juft** sonlar yig'indisini sikl ishlatmasdan, formula bilan qanday topish mumkin?"
+  "exercises": "1. Kundalik hayotingizdan bitta jarayonni (masalan, maktabga borish, tuxum qovurish) 5–7 qadamli algoritm qilib yozing. Har bir qadam aniqmi?\n2. Sonlar ro'yxatining **eng kichigini** topish algoritmini psevdokodda yozing, so'ng Python'da amalga oshiring.\n3. n ta son berilgan. Ularning nechtasi musbat ekanini topadigan algoritmni avval so'z bilan, keyin kodda yozing.\n4. 1 dan n gacha sonlar yig'indisini ikkala usulda hisoblang va n = 10, 100, 1000 uchun natijalar bir xil chiqishini tekshiring.\n5. O'ylab ko'ring: 1 dan n gacha **juft** sonlar yig'indisini sikl ishlatmasdan, formula bilan qanday topish mumkin?\n6. Quyidagi qadamlarni to'g'ri tartibga soling: *natijani chiqarish, sonlarni qo'shish, ikki sonni o'qish*.\n7. 3, 8, 2, 9, 5 sonlari uchun eng **kichik** sonni topish jadvalini darsdagidek qo'lda to'ldiring.\n8. Ro'yxatda berilgan `x` son bor yoki yo'qligini topadigan algoritmni so'z bilan, keyin kodda yozing.\n9. Ikki sonni kichikdan kattaga tartiblab chiqaradigan algoritmni psevdokodda yozing. Nechta taqqoslash kerak bo'ladi?\n10. Quyidagi ko'rsatmalarni aniqroq qilib qayta yozing: \"Biroz kuting\", \"Ko'proq mashq qiling\", \"Uzoqroqqa boring\"."
  },
  {
   "id": "cs-what-is-computer",
@@ -4093,11 +4976,66 @@ export const LESSONS: RawLesson[] = [
       "input"
      ],
      "explanation": "Input — kirish, output — chiqish. Bu so'zlar dasturlashda juda ko'p ishlatiladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Suratning galereyaga yozilishi kompyuter ishining qaysi bosqichi?",
+     "options": [
+      "Kirish",
+      "Saqlash",
+      "Chiqish",
+      "Qayta ishlash"
+     ],
+     "correctIndex": 1,
+     "explanation": "Ma'lumot keyin ham kerak bo'lishi uchun xotiraga yoziladi, bu saqlash bosqichi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Quyidagilardan qaysi biri kirish (input) bosqichiga misol bo'ladi?",
+     "options": [
+      "Karnaydan ovoz chiqishi",
+      "Printerdan qog'oz chiqishi",
+      "Mikrofonga gapirish",
+      "Ekranda rasm ko'rinishi"
+     ],
+     "correctIndex": 2,
+     "explanation": "Mikrofon orqali kompyuterga ma'lumot beriladi. Qolganlari chiqish."
+    },
+    {
+     "id": "q8",
+     "type": "true_false",
+     "prompt": "Computer Science va dasturlash bir xil narsa.",
+     "correctIndex": 1,
+     "explanation": "Dasturlash Computer Science ning faqat bir qismi. Bu fan ma'lumotlarni saqlash, uzatish va himoya qilishni ham o'rganadi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Dasturda xato bo'lsa, kompyuter nima qiladi?",
+     "options": [
+      "Xato buyruqni ham aynan bajaradi",
+      "Foydalanuvchidan maslahat so'raydi",
+      "Ishlashdan bosh tortadi",
+      "Xatoni o'zi tuzatadi"
+     ],
+     "correctIndex": 0,
+     "explanation": "Kompyuter o'zi o'ylamaydi. U dasturda nima yozilgan bo'lsa, shuni bajaradi."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "Ingliz tilida \"chiqish\" (natija chiqarish) so'zi qanday yoziladi?",
+     "acceptedAnswers": [
+      "output"
+     ],
+     "explanation": "Output: chiqish, input: kirish."
     }
    ]
   },
   "content": "## Kompyuter nima?\n\n**Kompyuter** — ma'lumotni qabul qiladigan, uni dastur bo'yicha qayta ishlaydigan, saqlaydigan va natija chiqaradigan elektron qurilma.\n\n\"Kompyuter\" desak, ko'z oldimizga monitor va klaviatura keladi. Lekin atrofimizda kompyuterlar juda ko'p:\n\n- smartfon va planshet;\n- noutbuk va stol kompyuteri;\n- aqlli soat;\n- o'yin pristavkasi;\n- bankomat, kassa apparati;\n- hatto zamonaviy kir yuvish mashinasi va avtomobil ichida ham kichik kompyuterlar bor.\n\nUlarning hammasi bir xil printsip asosida ishlaydi.\n\n## Kompyuter ishining to'rt bosqichi\n\nHar qanday kompyuter quyidagi sxemada ishlaydi:\n\n```text\n  KIRISH   →   QAYTA ISHLASH   →   CHIQISH\n (Input)       (Processing)        (Output)\n                    ↕\n                SAQLASH\n               (Storage)\n```\n\n### 1. Kirish (Input)\n\nKompyuterga ma'lumot beriladi: klaviaturada yozish, sichqonchani bosish, ekranga tegish, mikrofonga gapirish, kamera bilan suratga olish.\n\n### 2. Qayta ishlash (Processing)\n\nKompyuter ma'lumot ustida amal bajaradi: hisoblaydi, solishtiradi, saralaydi. Bu ishni **protsessor** qiladi, u haqida keyingi darslarda gaplashamiz.\n\n### 3. Saqlash (Storage)\n\nMa'lumot keyinroq ham kerak bo'lsa, xotiraga yoziladi: suratlar, hujjatlar, o'yindagi natijalar.\n\n### 4. Chiqish (Output)\n\nNatija bizga ko'rsatiladi: ekranda tasvir, karnaydan ovoz, printerdan qog'oz.\n\n## Misol: telefonda surat olish\n\n| Bosqich | Nima bo'ladi |\n| --- | --- |\n| Kirish | Kamera yorug'likni qabul qiladi, siz tugmani bosasiz |\n| Qayta ishlash | Telefon rasmni tiniqlashtiradi, ranglarni to'g'rilaydi |\n| Saqlash | Surat galereyaga yoziladi |\n| Chiqish | Surat ekranda ko'rinadi |\n\n## Kompyuter \"aqlli\"mi?\n\nKompyuter bir soniyada milliardlab amal bajaradi. Lekin u **o'zi o'ylamaydi**: faqat odamlar yozgan buyruqlarni — **dasturlarni** — bajaradi.\n\nMasalan, kalkulyator ilovasi 2 + 3 = 5 ekanini \"bilmaydi\". Unga \"ikki sonni qo'sh\" degan buyruq yozilgan, xolos. Agar dasturda xato bo'lsa, kompyuter xatoni ham juda tez va aniq bajaradi!\n\nShuning uchun kompyuterning kuchi — dasturni yozgan odamning bilimiga bog'liq.\n\n## Computer Science nima?\n\n**Computer Science (kompyuter fanlari, informatika)** — kompyuterlar va ular yordamida masalalarni hal qilishni o'rganadigan fan. U quyidagi savollarga javob izlaydi:\n\n- Kompyuter ichida nima bor va u qanday ishlaydi?\n- Ma'lumotni qanday saqlash va uzatish mumkin?\n- Masalani qanday qilib eng tez yechish mumkin?\n- Kompyuterlar internet orqali qanday \"gaplashadi\"?\n- Ma'lumotlarni qanday himoya qilish kerak?\n\nComputer Science faqat dasturlash emas. Dasturlash uning bir qismi, xuddi matematikada hisoblash faqat bir qism bo'lganidek.\n\n## Xulosa\n\n- Kompyuter ma'lumotni qabul qiladi, qayta ishlaydi, saqlaydi va natija chiqaradi.\n- Telefon, aqlli soat, bankomat — ham kompyuter.\n- Kompyuter o'zi o'ylamaydi, faqat dastur buyruqlarini bajaradi.\n- Computer Science — kompyuterlar va ular yordamida masala yechish haqidagi fan.\n",
-  "exercises": "1. Uyingizdagi kamida 5 ta qurilmani yozing, ichida kompyuter bor deb o'ylaysizmi? Nega?\n2. Bankomatdan pul yechish jarayonini kirish, qayta ishlash, saqlash va chiqish bosqichlariga ajrating.\n3. Telefoningizda xabar yuborishda qaysi qismlar kirish, qaysilari chiqish vazifasini bajaradi?\n4. **O'ylab ko'ring:** nima uchun \"kompyuter xato qildi\" deyish har doim ham to'g'ri emas?"
+  "exercises": "1. Uyingizdagi kamida 5 ta qurilmani yozing, ichida kompyuter bor deb o'ylaysizmi? Nega?\n2. Bankomatdan pul yechish jarayonini kirish, qayta ishlash, saqlash va chiqish bosqichlariga ajrating.\n3. Telefoningizda xabar yuborishda qaysi qismlar kirish, qaysilari chiqish vazifasini bajaradi?\n4. **O'ylab ko'ring:** nima uchun \"kompyuter xato qildi\" deyish har doim ham to'g'ri emas?\n5. Musiqa tinglash jarayonini kirish, qayta ishlash, saqlash va chiqish bosqichlariga ajratib jadval tuzing.\n6. Quyidagilarni kirish yoki chiqishga ajrating: klaviaturada yozish, printerdan qog'oz chiqishi, ekranga tegish, karnay ovozi, kamera.\n7. O'yin o'ynayotganda to'rt bosqichning har biriga bittadan misol yozing.\n8. Kalkulyator 7 × 8 ni hisoblaganda har bir bosqichda nima bo'lishini yozing.\n9. Ko'chada yoki do'konda ko'rgan 3 ta qurilmani yozing, ularning ichida kompyuter bor. Ular qanday ma'lumot qabul qiladi?\n10. Computer Science javob izlaydigan savollardan qaysi biri sizga eng qiziq? Sababini 2–3 gapda yozing."
  },
  {
   "id": "cs-hardware-software",
@@ -4189,11 +5127,66 @@ export const LESSONS: RawLesson[] = [
       "software"
      ],
      "explanation": "Software — dasturiy ta'minot, hardware — apparat ta'minoti."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Quyidagilardan qaysi biri amaliy dastur?",
+     "options": [
+      "Telegram",
+      "Android",
+      "Linux",
+      "Protsessor"
+     ],
+     "correctIndex": 0,
+     "explanation": "Telegram aniq bir ishni, xabar almashishni bajaradi. Linux va Android operatsion tizim, protsessor esa qurilma."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Kompyuter qismlarini bir-biriga bog'laydigan plata qanday ataladi?",
+     "options": [
+      "Proyektor",
+      "Ona plata (motherboard)",
+      "Operativ xotira (RAM)",
+      "Operatsion tizim"
+     ],
+     "correctIndex": 1,
+     "explanation": "Protsessor, RAM va doimiy xotira ona plata orqali bog'lanadi."
+    },
+    {
+     "id": "q8",
+     "type": "true_false",
+     "prompt": "Skaner chiqish (output) qurilmasi hisoblanadi.",
+     "correctIndex": 1,
+     "explanation": "Skaner qog'ozdagi hujjatni kompyuterga o'tkazadi, demak u kirish qurilmasi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Klaviaturada harf bosilganda signalni qabul qilib, ochiq dasturga uzatadigan qism qaysi?",
+     "options": [
+      "Karnay",
+      "Monitor",
+      "Operatsion tizim",
+      "Printer"
+     ],
+     "correctIndex": 2,
+     "explanation": "Klaviatura signal yuboradi, operatsion tizim uni ochiq dasturga uzatadi, monitor esa harfni ko'rsatadi."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "Apparat ta'minoti (qurilmalar) ingliz tilida qanday ataladi? (bitta so'z)",
+     "acceptedAnswers": [
+      "hardware"
+     ],
+     "explanation": "Hardware: qurilmalar, software: dasturlar."
     }
    ]
   },
   "content": "## Ikki asosiy qism\n\nHar qanday kompyuter ikki qismdan iborat:\n\n| | Hardware (apparat ta'minoti) | Software (dasturiy ta'minot) |\n| --- | --- | --- |\n| Nima? | Fizik qurilmalar | Dasturlar va ma'lumotlar |\n| Ushlash mumkinmi? | Ha | Yo'q |\n| Misollar | Klaviatura, ekran, protsessor | Windows, Telegram, o'yinlar |\n| Buzilsa | Ta'mirlash yoki almashtirish kerak | Qayta o'rnatish yoki yangilash mumkin |\n\nOddiy o'xshatish: **hardware — tana, software — fikr**. Yoki: **hardware — pianino, software — notalar**. Pianinosiz notalar ovoz chiqarmaydi, notasiz pianino esa kuy chalmaydi.\n\n## Hardware: qurilmalar\n\n### Kirish qurilmalari (Input devices)\n\nKompyuterga ma'lumot kiritadi:\n\n- klaviatura — matn yozish;\n- sichqoncha va sensorli panel (touchpad) — ko'rsatish va bosish;\n- mikrofon — ovoz;\n- kamera — tasvir;\n- skaner — qog'ozdagi hujjatni kompyuterga o'tkazish.\n\n### Chiqish qurilmalari (Output devices)\n\nNatijani ko'rsatadi:\n\n- monitor (ekran) — tasvir;\n- karnay va quloqchin — ovoz;\n- printer — qog'ozga chop etish;\n- proyektor — tasvirni katta devorga tushirish.\n\n### Ham kirish, ham chiqish\n\nBa'zi qurilmalar ikkala vazifani bajaradi. Masalan, **sensorli ekran** tasvirni ko'rsatadi va barmoq tegishini sezadi.\n\n### Ichki qurilmalar\n\nKompyuter korpusi ichida eng muhim qismlar joylashgan: **protsessor (CPU)**, **operativ xotira (RAM)**, **doimiy xotira** (qattiq disk yoki SSD) va ularni bog'laydigan **ona plata (motherboard)**. Ular haqida keyingi darsda batafsil gaplashamiz.\n\n## Software: dasturlar\n\nDasturlar ikki katta guruhga bo'linadi.\n\n### 1. Tizim dasturlari\n\nKompyuterning o'zini boshqaradi. Eng asosiysi — **operatsion tizim**:\n\n- kompyuterlarda: Windows, macOS, Linux;\n- telefonlarda: Android, iOS.\n\nOperatsion tizimsiz kompyuter yoqiladi, lekin siz u bilan deyarli hech narsa qila olmaysiz.\n\n### 2. Amaliy dasturlar (ilovalar)\n\nFoydalanuvchining aniq bir ishini bajaradi:\n\n- brauzerlar (Chrome, Firefox) — internet sahifalarini ochish;\n- messenjerlar (Telegram) — xabar almashish;\n- matn muharrirlari (Word, Google Docs) — hujjat yozish;\n- o'yinlar, musiqa va video dasturlari.\n\nTelefondagi \"ilova\" (app) so'zi ham amaliy dastur degani.\n\n## Ular qanday birga ishlaydi?\n\nSiz klaviaturada `A` harfini bossangiz:\n\n1. **Hardware (klaviatura)** bosilgan tugma haqida signal yuboradi.\n2. **Software (operatsion tizim)** signalni qabul qilib, uni ochiq dasturga uzatadi.\n3. **Software (matn muharriri)** harfni hujjatga qo'shadi.\n4. **Hardware (monitor)** `A` harfini ekranda ko'rsatadi.\n\nBitta oddiy harf uchun ham apparat va dastur birga ishlaydi.\n\n## Xulosa\n\n- Hardware — qo'l bilan ushlash mumkin bo'lgan qurilmalar, software — dasturlar.\n- Kirish qurilmalari ma'lumot kiritadi, chiqish qurilmalari natijani ko'rsatadi.\n- Tizim dasturlari (operatsion tizim) kompyuterni boshqaradi, amaliy dasturlar aniq ishni bajaradi.\n- Hardware va software bir-birisiz ishlay olmaydi.\n",
-  "exercises": "1. Xonangizdagi texnikani ko'rib chiqing va 5 ta kirish hamda 5 ta chiqish qurilmasini yozing.\n2. Telefoningizdagi 5 ta ilovani yozing va ular nima ish bajarishini bir gapda tushuntiring.\n3. Quyidagilarni hardware va software ga ajrating: monitor, YouTube ilovasi, Android, quloqchin, Chrome, protsessor, kalkulyator ilovasi.\n4. **O'ylab ko'ring:** \"Telefonim sekin ishlayapti\" — bu hardware muammosimi yoki software? Ikkala variantga misol keltiring."
+  "exercises": "1. Xonangizdagi texnikani ko'rib chiqing va 5 ta kirish hamda 5 ta chiqish qurilmasini yozing.\n2. Telefoningizdagi 5 ta ilovani yozing va ular nima ish bajarishini bir gapda tushuntiring.\n3. Quyidagilarni hardware va software ga ajrating: monitor, YouTube ilovasi, Android, quloqchin, Chrome, protsessor, kalkulyator ilovasi.\n4. **O'ylab ko'ring:** \"Telefonim sekin ishlayapti\" — bu hardware muammosimi yoki software? Ikkala variantga misol keltiring.\n5. Quyidagilarni tizim dasturi va amaliy dasturga ajrating: Windows, Chrome, iOS, Word, Linux, Telegram.\n6. Ham kirish, ham chiqish vazifasini bajaradigan qurilmaga misol toping va sababini tushuntiring.\n7. \"Hardware pianino, software notalar\" o'xshatishiga o'xshash yana bitta o'xshatish o'ylab toping.\n8. Videoqo'ng'iroq paytida qaysi kirish va qaysi chiqish qurilmalari ishlashini yozing.\n9. Siz sichqonchani bosganingizda ilova ochilishigacha nima bo'lishini 4 qadamda yozing.\n10. Qurilma buzilsa va dastur buzilsa, nima qilish kerak? Har biriga bitta misol bilan solishtiring."
  },
  {
   "id": "cs-cpu-ram-storage",
@@ -4286,11 +5279,92 @@ export const LESSONS: RawLesson[] = [
       "RAM"
      ],
      "explanation": "RAM — Random Access Memory, ya'ni operativ (tezkor) xotira."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Protsessor tezligi qaysi birlikda o'lchanadi?",
+     "options": [
+      "Gigagerts (GHz)",
+      "Gigabayt (GB)",
+      "Mbit/s",
+      "Megapiksel (MP)"
+     ],
+     "correctIndex": 0,
+     "explanation": "GHz tezlikni, GB esa xotira hajmini bildiradi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "4 yadroli protsessor oshxona o'xshatishida nimani bildiradi?",
+     "options": [
+      "4 ta muzlatgich",
+      "4 ta retsept",
+      "4 ta ish stoli",
+      "Ishlayotgan 4 ta oshpaz"
+     ],
+     "correctIndex": 3,
+     "explanation": "Har bir yadroni alohida oshpaz deb tasavvur qilish mumkin."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "SSD ning HDD dan asosiy afzalligi qaysi?",
+     "options": [
+      "Bir xil hajmda arzonroq",
+      "Ichida magnit disk aylanadi",
+      "Ancha tez ishlaydi",
+      "Tok o'chsa tozalanadi"
+     ],
+     "correctIndex": 2,
+     "explanation": "SSD da harakatlanuvchi qism yo'q va u HDD dan ancha tez. Narxi esa odatda qimmatroq."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Hujjatni saqlash (Save) uni RAM dan doimiy xotiraga yozish degani.",
+     "correctIndex": 0,
+     "explanation": "Ochiq hujjat RAM da turadi. Saqlagandan keyin u doimiy xotirada qoladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bir vaqtda juda ko'p dastur ochilsa va RAM yetmasa nima bo'ladi?",
+     "options": [
+      "Suratlar o'chib ketadi",
+      "Protsessor yadrolari ko'payadi",
+      "Ekran kattalashadi",
+      "Kompyuter sekinlashadi"
+     ],
+     "correctIndex": 3,
+     "explanation": "Ish stoli to'lib ketgandek bo'ladi: kompyuter sekinroq ishlaydi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "\"CPU: 8 yadro, 3.2 GHz · RAM: 8 GB · SSD: 512 GB\" yozuvida fayllar uchun joy qaysi?",
+     "options": [
+      "512 GB",
+      "3.2 GHz",
+      "8 GB",
+      "8 yadro"
+     ],
+     "correctIndex": 0,
+     "explanation": "SSD doimiy xotira, fayllar va dasturlar shu yerda saqlanadi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Markaziy protsessorning inglizcha qisqartmasini yozing (3 harf).",
+     "acceptedAnswers": [
+      "CPU"
+     ],
+     "explanation": "CPU: Central Processing Unit, markaziy protsessor."
     }
    ]
   },
   "content": "## Oshxona o'xshatishi\n\nKompyuter ichidagi uchta asosiy qismni tushunish uchun oshxonani tasavvur qiling:\n\n| Oshxonada | Kompyuterda | Vazifasi |\n| --- | --- | --- |\n| Oshpaz | **Protsessor (CPU)** | Ishni bajaradi |\n| Ish stoli | **Operativ xotira (RAM)** | Hozir kerakli narsalar turadi |\n| Muzlatgich va shkaf | **Doimiy xotira (SSD/HDD)** | Hamma narsa uzoq saqlanadi |\n| Retsept | **Dastur** | Nima qilishni aytadi |\n\nOvqat tayyorlash uchun oshpaz kerakli mahsulotlarni shkafdan olib, stolga qo'yadi va ular bilan ishlaydi. Kompyuter ham xuddi shunday: dasturni doimiy xotiradan RAM ga yuklaydi va protsessor u bilan ishlaydi.\n\n## Protsessor (CPU) — \"miya\"\n\n**CPU (Central Processing Unit)** — markaziy protsessor. U:\n\n- dastur buyruqlarini birma-bir bajaradi;\n- hisoblaydi (qo'shish, ko'paytirish, solishtirish);\n- boshqa qismlar ishini boshqaradi.\n\nZamonaviy protsessor bir soniyada **milliardlab** oddiy amal bajaradi. Uning tezligi **gigagerts (GHz)** da o'lchanadi.\n\nKo'pchilik protsessorlarda bir nechta **yadro** (core) bor. Har bir yadroni alohida oshpaz deb tasavvur qiling: 4 yadroli protsessor — bir vaqtda ishlaydigan 4 ta oshpaz.\n\n## Operativ xotira (RAM) — \"ish stoli\"\n\n**RAM (Random Access Memory)** — tezkor, lekin **vaqtinchalik** xotira. Unda hozir ochiq turgan narsalar saqlanadi: ishga tushirilgan dasturlar, ochiq hujjatlar, brauzerdagi sahifalar.\n\nRAM ning ikki muhim xususiyati:\n\n1. **Juda tez.** Protsessor undan ma'lumotni darhol oladi.\n2. **Tok o'chsa, tozalanadi.** Kompyuter o'chirilsa yoki tok uzilsa, RAM dagi hamma narsa yo'qoladi.\n\nShuning uchun hujjat ustida ishlaganda vaqti-vaqti bilan **Saqlash (Save)** tugmasini bosish kerak. Saqlash — hujjatni RAM dan doimiy xotiraga yozish degani.\n\n**RAM qancha ko'p bo'lsa, stol shuncha katta.** Bir vaqtning o'zida ko'p dastur ochsangiz va RAM yetmasa, kompyuter sekinlashadi: oshpazning stoli to'lib ketgandek.\n\n## Doimiy xotira — \"shkaf\"\n\nDoimiy xotirada ma'lumot kompyuter o'chganda ham **saqlanib qoladi**: operatsion tizim, o'rnatilgan dasturlar, suratlar, hujjatlar, videolar.\n\nIkki asosiy turi bor:\n\n| | HDD (qattiq disk) | SSD |\n| --- | --- | --- |\n| Qanday ishlaydi | Ichida aylanadigan magnit disklar bor | Harakatlanuvchi qismlari yo'q, mikrosxemalar |\n| Tezligi | Sekinroq | Ancha tez |\n| Narxi | Bir xil hajm uchun arzonroq | Qimmatroq |\n| Zarbaga chidamlilik | Pastroq | Yuqoriroq |\n\nTelefonlardagi xotira ham SSD ga o'xshash mikrosxemalardan iborat.\n\n## RAM va doimiy xotira farqi\n\n| | RAM | Doimiy xotira (SSD/HDD) |\n| --- | --- | --- |\n| Tezligi | Juda tez | Sekinroq |\n| Tok o'chsa | Ma'lumot yo'qoladi | Ma'lumot saqlanadi |\n| Odatiy hajmi | Bir necha GB | Yuzlab GB va undan ko'p |\n| Nima saqlanadi | Hozir ochiq narsalar | Hamma fayl va dasturlar |\n\n## Kompyuter xususiyatlarini o'qish\n\nDo'konda shunday yozuvni ko'rasiz: **\"CPU: 8 yadro, 3.2 GHz · RAM: 8 GB · SSD: 512 GB\"**.\n\n- **8 yadro, 3.2 GHz** — protsessorda 8 ta \"oshpaz\" bor, ular juda tez ishlaydi;\n- **RAM: 8 GB** — ish stoli hajmi;\n- **SSD: 512 GB** — shkaf hajmi, ya'ni fayllar uchun joy.\n\nGB (gigabayt) nima ekanini keyingi darslarning birida — \"Bit va bayt\" mavzusida batafsil o'rganamiz.\n\n## Xulosa\n\n- **CPU** — buyruqlarni bajaradi va hisoblaydi.\n- **RAM** — tez, lekin vaqtinchalik xotira: hozir ochiq narsalar uchun.\n- **SSD/HDD** — doimiy xotira: fayllar va dasturlar kompyuter o'chganda ham saqlanadi.\n- Hujjatni saqlash — uni RAM dan doimiy xotiraga yozish.\n",
-  "exercises": "1. O'z kompyuteringiz yoki telefoningiz sozlamalaridan RAM va xotira hajmini toping (telefonda: Sozlamalar → Telefon haqida).\n2. Nima uchun tok to'satdan o'chsa, saqlanmagan hujjat yo'qoladi? O'z so'zlaringiz bilan tushuntiring.\n3. Oshxona o'xshatishini o'zingizcha boshqa narsaga almashtiring. Masalan: kutubxona, maktab yoki ustaxona.\n4. Ikki noutbuk bor: biri \"RAM 4 GB, HDD 1 TB\", ikkinchisi \"RAM 16 GB, SSD 512 GB\". Qaysi biri tezroq ishlashi mumkin va nima uchun?"
+  "exercises": "1. O'z kompyuteringiz yoki telefoningiz sozlamalaridan RAM va xotira hajmini toping (telefonda: Sozlamalar → Telefon haqida).\n2. Nima uchun tok to'satdan o'chsa, saqlanmagan hujjat yo'qoladi? O'z so'zlaringiz bilan tushuntiring.\n3. Oshxona o'xshatishini o'zingizcha boshqa narsaga almashtiring. Masalan: kutubxona, maktab yoki ustaxona.\n4. Ikki noutbuk bor: biri \"RAM 4 GB, HDD 1 TB\", ikkinchisi \"RAM 16 GB, SSD 512 GB\". Qaysi biri tezroq ishlashi mumkin va nima uchun?\n5. RAM va doimiy xotirani 4 ta belgi bo'yicha solishtiruvchi jadval tuzing: tezligi, hajmi, tok o'chganda nima bo'lishi, nima saqlanishi.\n6. Dasturni ochganingizda u qayerdan qayerga yuklanadi? Jarayonni 3 qadamda yozing.\n7. Internetdagi do'kondan bitta noutbukni tanlang va uning CPU, RAM, SSD ko'rsatkichlarini yozib, har birini tushuntiring.\n8. Quyidagilar qayerda turadi: ochiq brauzer sahifasi, kechagi surat, o'rnatilgan o'yin, hozir yozayotgan, lekin saqlanmagan matn?\n9. Do'stingiz surat va video saqlash uchun noutbuk olmoqchi. Unga qaysi ko'rsatkich muhimroq va nega?\n10. HDD va SSD dan har birining bitta afzalligi va bitta kamchiligini yozing."
  },
  {
   "id": "cs-operating-system",
@@ -4383,11 +5457,94 @@ export const LESSONS: RawLesson[] = [
       ".py"
      ],
      "explanation": "Python fayllari `.py` bilan tugaydi, masalan `salom.py`."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "`surat.jpg` faylining kengaytmasi qaysi?",
+     "options": [
+      "surat.",
+      ".jpg",
+      "jpg.surat",
+      "surat"
+     ],
+     "correctIndex": 1,
+     "explanation": "Kengaytma nuqtadan keyingi qism, u fayl turini bildiradi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Notanish odamdan `sovga.exe` fayli keldi. Nima qilish to'g'ri?",
+     "options": [
+      "Do'stlarga yuborish",
+      "Nomini o'zgartirib ochish",
+      "Ochib, nima ekanini ko'rish",
+      "Ochmaslik va o'chirib tashlash"
+     ],
+     "correctIndex": 3,
+     "explanation": "`.exe` ishga tushiriladigan dastur. Notanish manbadan kelgani qurilmangizga zarar yetkazishi mumkin."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Fayl yo'li (path) nima?",
+     "options": [
+      "Faylni ochadigan dastur",
+      "Fayl yaratilgan sana",
+      "Faylning hajmi",
+      "Faylning to'liq manzili"
+     ],
+     "correctIndex": 3,
+     "explanation": "Yo'l papkadan papkaga o'tib, faylgacha olib boradi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Smartfonlarda ishlatiladigan operatsion tizimlar qatori qaysi?",
+     "options": [
+      "Android va iOS",
+      "Windows va Word",
+      "Chrome va Firefox",
+      "macOS va Telegram"
+     ],
+     "correctIndex": 0,
+     "explanation": "Android va iOS telefonlar uchun operatsion tizimlar."
+    },
+    {
+     "id": "q10",
+     "type": "true_false",
+     "prompt": "Android uchun tayyorlangan ilovani iPhone'ga to'g'ridan-to'g'ri o'rnatish mumkin.",
+     "correctIndex": 1,
+     "explanation": "Dastur har bir operatsion tizim uchun alohida tayyorlanadi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi fayl nomlaridan qaysi biri eng ma'noli?",
+     "options": [
+      "yangi.docx",
+      "hujjat1.docx",
+      "aaa.docx",
+      "fizika_referat_2026.docx"
+     ],
+     "correctIndex": 3,
+     "explanation": "Ma'noli nom faylni keyin tez topishga yordam beradi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Papkalarning ichma-ich joylashgan tuzilmasi nima deb ataladi? (bitta so'z)",
+     "acceptedAnswers": [
+      "daraxt",
+      "tree",
+      "daraxtsimon"
+     ],
+     "explanation": "Eng yuqori papka ildiz, ichidagilar esa shoxlarga o'xshaydi, shuning uchun u daraxt deyiladi."
     }
    ]
   },
   "content": "## Operatsion tizim nima?\n\n**Operatsion tizim (OT)** — kompyuterni yoqqaningizdan keyin birinchi ishga tushadigan va butun kompyuterni boshqaradigan asosiy dastur.\n\nUni **maktab direktori** deb tasavvur qiling. Direktor o'zi dars bermaydi, lekin u bo'lmasa, maktab ishlamaydi: kim qaysi xonada dars o'tishi, qachon tanaffus bo'lishi, kim nimaga mas'ulligi — hammasini u tartibga soladi.\n\nOperatsion tizim ham:\n\n- **protsessor vaqtini** dasturlar o'rtasida taqsimlaydi;\n- **xotirani** boshqaradi: qaysi dasturga qancha RAM berishni hal qiladi;\n- **fayllarni** saqlaydi va tartibda ushlaydi;\n- **qurilmalar** bilan ishlaydi: klaviatura, ekran, printer, Wi-Fi;\n- foydalanuvchiga qulay **interfeys** beradi: oynalar, ikonkalar, menyular.\n\n## Mashhur operatsion tizimlar\n\n| Qurilma | Operatsion tizimlar |\n| --- | --- |\n| Kompyuter va noutbuk | Windows, macOS, Linux |\n| Smartfon va planshet | Android, iOS (iPadOS) |\n| Serverlar (internet saytlari ishlaydigan kompyuterlar) | Ko'pincha Linux |\n\nBir xil dastur turli operatsion tizimlar uchun alohida tayyorlanadi. Shuning uchun Android ilovasini iPhone'ga to'g'ridan-to'g'ri o'rnatib bo'lmaydi.\n\n## Fayl nima?\n\n**Fayl** — doimiy xotirada saqlanadigan, nomga ega bo'lgan ma'lumot bo'lagi. Har bir surat, qo'shiq, hujjat va dastur — alohida fayl.\n\nFayl nomi odatda ikki qismdan iborat:\n\n```text\nuy_vazifasi.docx\n└────┬────┘ └┬─┘\n    nom    kengaytma\n```\n\n**Kengaytma** — nuqtadan keyingi qism. U faylda qanday ma'lumot borligini va uni qaysi dastur ochishini bildiradi.\n\n| Kengaytma | Turi | Misol |\n| --- | --- | --- |\n| `.txt` | Oddiy matn | `eslatma.txt` |\n| `.docx` | Word hujjati | `referat.docx` |\n| `.pdf` | PDF hujjat | `kitob.pdf` |\n| `.jpg`, `.png` | Rasm | `surat.jpg` |\n| `.mp3` | Audio | `qo'shiq.mp3` |\n| `.mp4` | Video | `dars.mp4` |\n| `.py` | Python dasturi | `salom.py` |\n| `.exe` | Windows dasturi (ishga tushiriladigan) | `setup.exe` |\n\n⚠️ **Xavfsizlik maslahati:** notanish odamlardan kelgan `.exe` yoki Android'dagi `.apk` fayllarni ochmang. Ular kompyuter yoki telefoningizga zarar yetkazishi mumkin.\n\n## Papka nima?\n\n**Papka (folder, katalog)** — fayllarni guruhlab saqlash uchun \"quti\". Papka ichida fayllar va boshqa papkalar bo'lishi mumkin.\n\n```text\nHujjatlar/\n├── Maktab/\n│   ├── Matematika/\n│   │   └── uy_vazifasi.docx\n│   └── Informatika/\n│       └── salom.py\n└── Suratlar/\n    └── sayohat.jpg\n```\n\nBunday ichma-ich tuzilma **daraxt** deb ataladi: eng yuqori papka — ildiz, ichidagilar — shoxlar.\n\n## Fayl yo'li (path)\n\nFaylning to'liq manzili **yo'l (path)** deyiladi:\n\n- Windows'da: `C:\\Users\\Ali\\Hujjatlar\\Maktab\\Informatika\\salom.py`\n- macOS va Linux'da: `/home/ali/Hujjatlar/Maktab/Informatika/salom.py`\n\nYo'l — papkadan papkaga o'tib, faylgacha yetib boradigan \"manzil\". Xuddi \"Toshkent shahri, Chilonzor tumani, 5-uy\" kabi.\n\n## Tartib nima uchun muhim?\n\nFayllar ko'payib ketganda kerakli faylni topish qiyinlashadi. Yaxshi odatlar:\n\n- har bir fan yoki loyiha uchun alohida papka oching;\n- fayllarga **ma'noli nom** bering: `hujjat1.docx` emas, `fizika_referat_2026.docx`;\n- muhim fayllarning **zaxira nusxasini** saqlang: fleshkada yoki bulutli xotirada.\n\n## Xulosa\n\n- Operatsion tizim — kompyuterni boshqaradigan asosiy dastur: Windows, macOS, Linux, Android, iOS.\n- Fayl — nomlangan ma'lumot, kengaytmasi uning turini bildiradi.\n- Papka — fayllarni guruhlaydigan quti, papkalar ichma-ich joylashadi.\n- Yo'l (path) — faylning to'liq manzili.\n",
-  "exercises": "1. Kompyuteringiz yoki telefoningizda qaysi operatsion tizim o'rnatilganini aniqlang.\n2. Kompyuteringizda `Informatika` nomli papka yarating, ichida `Darslar` papkasini oching va unga `birinchi_dars.txt` faylini saqlang. Shu faylning to'liq yo'lini yozing.\n3. Kompyuteringiz yoki telefoningizdan turli kengaytmali 5 ta fayl toping va ular qanday fayl ekanini yozing.\n4. **O'ylab ko'ring:** nima uchun operatsion tizim bir vaqtda ochilgan ko'p dasturlarga protsessor vaqtini bo'lib berishi kerak?"
+  "exercises": "1. Kompyuteringiz yoki telefoningizda qaysi operatsion tizim o'rnatilganini aniqlang.\n2. Kompyuteringizda `Informatika` nomli papka yarating, ichida `Darslar` papkasini oching va unga `birinchi_dars.txt` faylini saqlang. Shu faylning to'liq yo'lini yozing.\n3. Kompyuteringiz yoki telefoningizdan turli kengaytmali 5 ta fayl toping va ular qanday fayl ekanini yozing.\n4. **O'ylab ko'ring:** nima uchun operatsion tizim bir vaqtda ochilgan ko'p dasturlarga protsessor vaqtini bo'lib berishi kerak?\n5. Quyidagi kengaytmalar qaysi turga tegishli: `.pdf`, `.mp4`, `.png`, `.txt`, `.py`, `.mp3`?\n6. Maktab fanlaringiz uchun papkalar daraxtini qog'ozda chizing: kamida 3 ta fan va har birida 2 ta papka bo'lsin.\n7. `C:\\Users\\Ali\\Hujjatlar\\Maktab\\Informatika\\salom.py` yo'lidagi fayl nomini, kengaytmasini va u turgan papkani yozing.\n8. Kompyuteringizdagi nomi tushunarsiz 3 ta faylga ma'noli nom bering.\n9. Operatsion tizimning 5 ta vazifasini yozing va har biriga bitta misol keltiring.\n10. Muhim 3 ta faylingizning zaxira nusxasini boshqa joyga saqlang. Qayerga va nega o'sha yerga saqlaganingizni yozing."
  },
  {
   "id": "cs-bits-bytes",
@@ -4481,11 +5638,93 @@ export const LESSONS: RawLesson[] = [
       "to'rt"
      ],
      "explanation": "00, 01, 10, 11 — jami 4 ta. Har bir yangi bit kombinatsiyalar sonini 2 baravar oshiradi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "3 ta bit bilan nechta turli kombinatsiya hosil bo'ladi?",
+     "options": [
+      "3",
+      "9",
+      "6",
+      "8"
+     ],
+     "correctIndex": 3,
+     "explanation": "Har bir yangi bit sonini 2 baravar oshiradi: 2 · 2 · 2 = 8."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bitta bayt nechta turli qiymatni ifodalay oladi?",
+     "options": [
+      "1024",
+      "100",
+      "256",
+      "8"
+     ],
+     "correctIndex": 2,
+     "explanation": "8 ta bit: 2 ning 8-darajasi, ya'ni 256."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Rasmni tashkil qiladigan eng mayda nuqta nima deb ataladi?",
+     "options": [
+      "Piksel",
+      "Kadr",
+      "Yadro",
+      "Bayt"
+     ],
+     "correctIndex": 0,
+     "explanation": "Rasm piksellardan iborat, har bir piksel rangi sonlar bilan yoziladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Internet tezligi 80 Mbit/s. Bu soniyasiga taxminan necha megabayt?",
+     "options": [
+      "640 MB",
+      "8 MB",
+      "80 MB",
+      "10 MB"
+     ],
+     "correctIndex": 3,
+     "explanation": "1 bayt = 8 bit, shuning uchun 80 / 8 = 10 MB."
+    },
+    {
+     "id": "q10",
+     "type": "true_false",
+     "prompt": "Internet tezligi odatda bitlarda, fayl hajmi esa baytlarda o'lchanadi.",
+     "correctIndex": 0,
+     "explanation": "Tezlik Mbit/s da, fayl hajmi MB da yoziladi. Farqi 8 baravar."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Butun dunyo alifbolari va emojilarni kodlash standarti qaysi?",
+     "options": [
+      "Gigabayt",
+      "Wi-Fi",
+      "Unicode",
+      "Piksel"
+     ],
+     "correctIndex": 2,
+     "explanation": "ASCII asosan lotin harflari uchun, Unicode esa barcha tillar uchun."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "2 baytda nechta bit bor? (son bilan yozing)",
+     "acceptedAnswers": [
+      "16",
+      "o'n olti"
+     ],
+     "explanation": "1 bayt = 8 bit, 2 bayt = 16 bit."
     }
    ]
   },
   "content": "## Kompyuter faqat ikkita \"so'z\"ni biladi\n\nKompyuter ichida milliardlab mitti elektron kalitlar bor. Har bir kalit faqat ikki holatda bo'ladi:\n\n- tok **bor** → **1**;\n- tok **yo'q** → **0**.\n\nXuddi xonadagi chiroq kabi: yoqilgan yoki o'chirilgan, uchinchi holat yo'q.\n\nShuning uchun kompyuter barcha ma'lumotni faqat **0** va **1** yordamida saqlaydi. Bu **ikkilik (binar) tizim** deyiladi.\n\n## Bit — eng kichik bo'lak\n\n**Bit** (ingl. *binary digit* — ikkilik raqam) — ma'lumotning eng kichik birligi. Bitta bit **0** yoki **1** bo'ladi.\n\nBitta bit bilan faqat ikki narsani farqlash mumkin: \"ha/yo'q\", \"yoqilgan/o'chirilgan\". Lekin bitlarni birlashtirsak, imkoniyatlar tez ko'payadi:\n\n| Bitlar soni | Kombinatsiyalar | Soni |\n| --- | --- | --- |\n| 1 | 0, 1 | 2 |\n| 2 | 00, 01, 10, 11 | 4 |\n| 3 | 000, 001, …, 111 | 8 |\n| 8 | 00000000 … 11111111 | 256 |\n\nHar bir yangi bit kombinatsiyalar sonini **ikki baravar** oshiradi.\n\n## Bayt — 8 bit\n\n**1 bayt = 8 bit.** Masalan: `01001000`.\n\nBitta bayt 256 xil qiymatni ifodalay oladi. Bu bitta lotin harfini saqlash uchun yetarli.\n\n## Matn qanday saqlanadi?\n\nHar bir belgiga maxsus **son** biriktirilgan. Bu jadval **kodlash** (encoding) deyiladi. Masalan, keng tarqalgan ASCII jadvalida:\n\n| Belgi | Son | Ikkilik ko'rinishi |\n| --- | --- | --- |\n| `A` | 65 | `01000001` |\n| `B` | 66 | `01000010` |\n| `a` | 97 | `01100001` |\n\nDemak, `Salom` so'zi kompyuterda 5 ta baytdan iborat sonlar ketma-ketligi bo'lib saqlanadi.\n\nBugungi kunda butun dunyo tillari, jumladan o'zbek, rus, xitoy alifbolari va hatto emojilar ham **Unicode** standarti yordamida kodlanadi. Ba'zi belgilar uchun bir nechta bayt kerak bo'ladi.\n\n## Rasm va ovoz qanday saqlanadi?\n\n**Rasm** — juda ko'p mayda nuqtalardan iborat. Ular **piksel** deb ataladi. Har bir pikselning rangi sonlar bilan yoziladi: qancha qizil, qancha yashil, qancha ko'k. Sonlar esa — bitlar.\n\n**Ovoz** — havo tebranishi. Kompyuter uni bir soniyada minglab marta o'lchaydi va har bir o'lchovni son sifatida yozadi.\n\n**Video** — ketma-ket ko'rsatiladigan rasmlar va ovoz.\n\nXulosa: kompyuterda **hamma narsa sonlar**, sonlar esa **0 va 1** lar.\n\n## O'lchov birliklari\n\nMa'lumot ko'p bo'lgani uchun kattaroq birliklar ishlatiladi:\n\n| Birlik | Taxminiy hajm | Misol |\n| --- | --- | --- |\n| 1 bayt (B) | 8 bit | bitta lotin harfi |\n| 1 kilobayt (KB) | ~1 000 bayt | qisqa matnli fayl |\n| 1 megabayt (MB) | ~1 000 KB | bitta telefon surati: bir necha MB |\n| 1 gigabayt (GB) | ~1 000 MB | uzun film: bir necha GB |\n| 1 terabayt (TB) | ~1 000 GB | yuzlab filmlar |\n\n**1000 mi yoki 1024 mi?** Ikkalasi ham uchraydi. Kompyuter ikkilik tizimda ishlagani uchun ko'pincha 1 KB = 1024 bayt deb hisoblanadi. Disk ishlab chiqaruvchilari esa odatda 1000 dan foydalanadi. Shuning uchun \"512 GB\" lik disk kompyuterda biroz kamroq ko'rinishi mumkin. Boshlang'ich darajada \"taxminan 1000\" deb eslab qolish yetarli.\n\n## Bit va bayt: tezlik va hajm\n\nInternet tezligi odatda **bit**larda o'lchanadi: **Mbit/s** (megabit/soniya). Fayl hajmi esa **bayt**larda: **MB**.\n\n1 bayt = 8 bit bo'lgani uchun **100 Mbit/s** tezlik soniyasiga taxminan **12,5 MB** ma'lumot degani.\n\n## Xulosa\n\n- Kompyuter barcha ma'lumotni 0 va 1 lar bilan saqlaydi.\n- Bit — 0 yoki 1; bayt — 8 bit.\n- Matn, rasm, ovoz va video — hammasi sonlarga, sonlar esa bitlarga aylanadi.\n- Birliklar: bayt → KB → MB → GB → TB, har biri oldingisidan taxminan 1000 marta katta.\n",
-  "exercises": "1. 3 ta bit bilan qancha kombinatsiya hosil bo'ladi? Ularning hammasini yozib chiqing.\n2. Telefoningizdagi bitta surat va bitta video hajmini toping. Ular necha MB?\n3. Telefon xotirangiz 64 GB. Har bir surat taxminan 4 MB bo'lsa, taxminan nechta surat sig'adi? (1 GB ≈ 1000 MB deb hisoblang.)\n4. Internet tezligi 80 Mbit/s. 100 MB lik faylni yuklab olish taxminan necha soniya davom etadi?"
+  "exercises": "1. 3 ta bit bilan qancha kombinatsiya hosil bo'ladi? Ularning hammasini yozib chiqing.\n2. Telefoningizdagi bitta surat va bitta video hajmini toping. Ular necha MB?\n3. Telefon xotirangiz 64 GB. Har bir surat taxminan 4 MB bo'lsa, taxminan nechta surat sig'adi? (1 GB ≈ 1000 MB deb hisoblang.)\n4. Internet tezligi 80 Mbit/s. 100 MB lik faylni yuklab olish taxminan necha soniya davom etadi?\n5. Quyidagilarni kichigidan kattasiga tartiblang: 1 GB, 500 KB, 1 TB, 20 MB, 8 bit.\n6. `Salom` so'zi ASCII bo'yicha necha bayt va necha bit joy egallaydi?\n7. 4 ta bit bilan nechta kombinatsiya hosil bo'ladi? Avval hisoblang, keyin yozib tekshiring (javob: 16).\n8. Fleshka hajmi 32 GB. Har biri 2 GB lik filmlardan taxminan nechta sig'adi (javob: 16)?\n9. `A` harfi 65, `B` harfi 66 soni bilan kodlanadi. `D` va `F` harflarining sonini toping (javob: 68 va 70).\n10. 512 GB lik disk kompyuterda nega biroz kamroq ko'rinishini o'z so'zlaringiz bilan tushuntiring."
  },
  {
   "id": "cs-internet-basics",
@@ -4579,11 +5818,93 @@ export const LESSONS: RawLesson[] = [
       "browser"
      ],
      "explanation": "Brauzer (Chrome, Firefox, Safari, Edge) — saytlarni ochib ko'rsatadigan dastur."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Restoran o'xshatishida server nimaga to'g'ri keladi?",
+     "options": [
+      "Menyu",
+      "Mijoz",
+      "Ofitsiant",
+      "Oshxona"
+     ],
+     "correctIndex": 3,
+     "explanation": "Mijoz buyurtma beradi, oshxona (server) tayyorlaydi, ofitsiant (tarmoq) yetkazadi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`https://www.example.com/darslar/internet` manzilida domen qaysi?",
+     "options": [
+      "https",
+      "darslar",
+      "www.example.com",
+      "/darslar/internet"
+     ],
+     "correctIndex": 2,
+     "explanation": "https protokol, www.example.com domen, /darslar/internet sahifa yo'li."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`https` dagi `s` harfi nimani bildiradi?",
+     "options": [
+      "Server O'zbekistonda ekanini",
+      "Sayt tez ishlashini",
+      "Ma'lumot shifrlangan holda uzatilishini",
+      "Sayt yangi ekanini"
+     ],
+     "correctIndex": 2,
+     "explanation": "`s` secure, ya'ni xavfsiz degani."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Internet va Web bir xil narsa.",
+     "correctIndex": 1,
+     "explanation": "Internet kompyuterlarni bog'laydigan tarmoq. Web esa internet orqali ochiladigan saytlar va sahifalar."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Ma'lumot internetda qanday ko'rinishda yuboriladi?",
+     "options": [
+      "Kichik bo'laklarga, paketlarga bo'linib",
+      "Faqat rasm ko'rinishida",
+      "Bitta katta fayl bo'lib",
+      "Qog'ozda"
+     ],
+     "correctIndex": 0,
+     "explanation": "Har bir paketda qayerdan va qayerga ketayotgani yozilgan bo'ladi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Sayt ochilganda brauzer birinchi bo'lib nima qiladi?",
+     "options": [
+      "Kompyuterni o'chiradi",
+      "DNS dan saytning IP manzilini so'raydi",
+      "Sahifani chizadi",
+      "Serverga rasm yuboradi"
+     ],
+     "correctIndex": 1,
+     "explanation": "Avval nomga mos IP manzil topiladi, keyin serverga so'rov yuboriladi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Sayt nomi, masalan `wikipedia.org`, nima deb ataladi? (bitta so'z)",
+     "acceptedAnswers": [
+      "domen",
+      "domain"
+     ],
+     "explanation": "Domen: IP manzil o'rniga ishlatiladigan qulay nom."
     }
    ]
   },
   "content": "## Tarmoq nima?\n\nIkki yoki undan ko'p kompyuter bir-biri bilan ma'lumot almasha olsa, ular **tarmoq** hosil qiladi. Masalan, uyingizdagi telefon, noutbuk va televizor bitta Wi-Fi routerga ulangan bo'lsa, bu kichik uy tarmog'i.\n\n**Internet** esa butun dunyodagi millionlab shunday tarmoqlarni bir-biriga bog'lagan ulkan tarmoq — **tarmoqlar tarmog'i**.\n\nInternet \"havoda\" emas. Uning asosi — yer ostidan va hatto okean tubidan o'tgan juda ko'p **kabellar**, ma'lumotni yo'naltiruvchi qurilmalar va kuchli kompyuterlar.\n\n## Server va mijoz\n\nInternetdagi kompyuterlar ikki rolda bo'ladi:\n\n| | Mijoz (client) | Server |\n| --- | --- | --- |\n| Kim? | Sizning telefoningiz yoki kompyuteringiz | Maxsus kuchli kompyuter |\n| Nima qiladi? | So'rov yuboradi | So'rovga javob beradi |\n| Misol | \"Menga YouTube sahifasini ko'rsat\" | Sahifa va videoni yuboradi |\n\nO'xshatish: **restoran**. Siz — mijoz, buyurtma berasiz. Oshxona — server, buyurtmani tayyorlab, sizga yuboradi. Ofitsiant — tarmoq, buyurtma va taomni yetkazadi.\n\nServerlar odatda kecha-kunduz to'xtovsiz ishlaydi va **ma'lumot markazlari** (data center) deb ataladigan katta binolarda turadi.\n\n## IP manzil — kompyuterning \"uy manzili\"\n\nPochta xatini yetkazish uchun uy manzili kerak. Internetda ham har bir qurilmaning manzili bor. U **IP manzil** deyiladi.\n\nIP manzil sonlardan iborat, masalan:\n\n```text\n142.250.185.78\n```\n\nMa'lumot internetda kichik bo'laklarga — **paketlar**ga bo'lib yuboriladi. Har bir paketda qayerdan va qayerga ketayotgani yozilgan bo'ladi, xuddi konvertdagi manzildek.\n\n## Domen va DNS — internetning \"telefon kitobi\"\n\nSonlarni eslab qolish qiyin. Shuning uchun saytlarga **domen** deb ataladigan qulay nomlar beriladi: `google.com`, `wikipedia.org`, `neurovortexedu.com`.\n\nLekin kompyuterlar o'zaro IP manzillar orqali gaplashadi. Nomni IP manzilga aylantirish uchun **DNS** (Domain Name System) ishlatiladi. U telefon kitobi kabi ishlaydi: siz ismni bilasiz, kitob raqamni topib beradi.\n\n## URL — sahifaning to'liq manzili\n\nBrauzerning manzil qatoriga yoziladigan matn **URL** deyiladi:\n\n```text\nhttps://www.example.com/darslar/internet\n└─┬─┘   └──────┬──────┘ └───────┬──────┘\nprotokol     domen         sahifa yo'li\n```\n\n- **https** — ma'lumot qanday qoida (protokol) bilan uzatilishi. `s` harfi **xavfsiz** (secure) degani: ma'lumot shifrlangan holda uzatiladi.\n- **domen** — sayt nomi.\n- **yo'l** — sayt ichidagi aniq sahifa.\n\n## Sayt ochilganda nima bo'ladi?\n\nBrauzerga `example.com` deb yozib, Enter bossangiz:\n\n1. **Brauzer DNS dan so'raydi:** \"example.com ning IP manzili qanday?\"\n2. **DNS javob beradi:** \"Mana bu manzil\".\n3. **Brauzer serverga so'rov yuboradi:** \"Bosh sahifani yubor\".\n4. **Server javob beradi:** sahifaning matni, rasmlari va boshqa fayllarini yuboradi.\n5. **Brauzer sahifani chizadi:** siz ekranda tayyor saytni ko'rasiz.\n\nBularning hammasi odatda **bir soniyadan kamroq** vaqtda bo'ladi.\n\n## Internet va Web — bir narsami?\n\nYo'q:\n\n- **Internet** — kompyuterlarni bog'laydigan tarmoq, ya'ni \"yo'llar\".\n- **Web (World Wide Web)** — internet orqali ochiladigan saytlar va sahifalar, ya'ni yo'llar bo'ylab yuradigan \"mashinalardan\" biri.\n\nInternet orqali saytlardan tashqari elektron pochta, messenjerlar, onlayn o'yinlar va video qo'ng'iroqlar ham ishlaydi.\n\n## Xavfsizlik bo'yicha uchta oddiy qoida\n\n1. Parol yoki karta ma'lumotini kiritishdan oldin manzil `https://` bilan boshlanishini va domen to'g'ri yozilganini tekshiring.\n2. Notanish havolalarni bosmang, ayniqsa \"sovrin yutdingiz\" kabi xabarlarda.\n3. Hech kimga parolingizni va SMS orqali kelgan kodni aytmang.\n\n## Xulosa\n\n- Internet — dunyo bo'ylab tarmoqlarni bog'lagan ulkan tarmoq.\n- Mijoz so'rov yuboradi, server javob beradi.\n- IP manzil — qurilmaning manzili, DNS esa sayt nomini IP manzilga aylantiradi.\n- URL — sahifaning to'liq manzili, `https` — xavfsiz ulanish.\n",
-  "exercises": "1. Uyingizdagi internetga ulangan qurilmalarni sanab chiqing. Ular qanday ulangan: Wi-Fi orqalimi yoki kabel orqalimi?\n2. Restoran o'xshatishidagi mijoz, oshxona va ofitsiant internetda nimalarga mos kelishini o'z so'zlaringiz bilan tushuntiring.\n3. Ushbu sahifaning URL manzilini ko'ring va undagi protokol, domen va yo'lni ajrating.\n4. Sayt ochilish jarayonini 5 qadamda do'stingizga yoki oila a'zongizga tushuntirib bering."
+  "exercises": "1. Uyingizdagi internetga ulangan qurilmalarni sanab chiqing. Ular qanday ulangan: Wi-Fi orqalimi yoki kabel orqalimi?\n2. Restoran o'xshatishidagi mijoz, oshxona va ofitsiant internetda nimalarga mos kelishini o'z so'zlaringiz bilan tushuntiring.\n3. Ushbu sahifaning URL manzilini ko'ring va undagi protokol, domen va yo'lni ajrating.\n4. Sayt ochilish jarayonini 5 qadamda do'stingizga yoki oila a'zongizga tushuntirib bering.\n5. `https://uz.wikipedia.org/wiki/Internet` manzilidan protokol, domen va yo'lni ajratib yozing.\n6. Sayt ochilishining 5 bosqichini chizma ko'rinishida tasvirlang: brauzer, DNS va server orasida strelkalar bo'lsin.\n7. Internet orqali ishlaydigan, lekin sayt bo'lmagan 3 ta xizmatni yozing.\n8. Sizga \"Sovrin yutdingiz, havolani bosing\" degan xabar keldi. Xavfsizlik qoidalariga ko'ra nima qilasiz? 3 qadam yozing.\n9. Hozir ishlatayotgan brauzeringiz nomini va yana 3 ta brauzerni yozing.\n10. Domen nomi bo'lmaganida saytlardan foydalanish qanday bo'lar edi? 2–3 gapda yozing."
  },
  {
   "id": "en-alphabet",
@@ -4680,11 +6001,66 @@ export const LESSONS: RawLesson[] = [
       "z"
      ],
      "explanation": "Oxirgi harf — Z. Britaniyada [zed], Amerikada [zi] deb aytiladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "`G` harfi alifboda qanday nomlanadi?",
+     "options": [
+      "[ji]",
+      "[jey]",
+      "[gi]",
+      "[ey]"
+     ],
+     "correctIndex": 0,
+     "explanation": "G harfi [ji], J harfi esa [jey] deb nomlanadi. Bu ikkisi ko'p adashtiriladi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`write` so'zida qaysi harf o'qilmaydi?",
+     "options": [
+      "t",
+      "r",
+      "i",
+      "w"
+     ],
+     "correctIndex": 3,
+     "explanation": "`write` [rayt] deb o'qiladi, w eshitilmaydi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Ismingiz qanday yozilishini so'rash uchun qaysi savol beriladi?",
+     "options": [
+      "How are you?",
+      "How do you spell your name?",
+      "How old are you?",
+      "Where are you from?"
+     ],
+     "correctIndex": 1,
+     "explanation": "spell: harflab aytmoq. Javobda ism harfma-harf aytiladi."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "`th` harflari bilan yoziladigan tovushda tilning uchi tishlar orasiga qo'yiladi.",
+     "correctIndex": 0,
+     "explanation": "`think`, `this` so'zlarida shunday. Uni [s] yoki [z] deb aytmaslikka harakat qiling."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "[dabl-yu] deb nomlanadigan harfni yozing.",
+     "acceptedAnswers": [
+      "W"
+     ],
+     "explanation": "W harfi [dabl-yu] deyiladi."
     }
    ]
   },
   "content": "## Ingliz alifbosi\n\nIngliz tilida **26 ta harf** bor. Har bir harfning **bosh** (katta) va **kichik** shakli mavjud.\n\nQuyidagi jadvalda harfning taxminiy o'qilishi o'zbek harflari bilan berilgan. Bu yaqinlashtirilgan yozuv: aniq talaffuzni eshitish uchun pastdagi lug'at havolasidan foydalaning.\n\n| Harf | Nomi | Harf | Nomi |\n| --- | --- | --- | --- |\n| A a | [ey] | N n | [en] |\n| B b | [bi] | O o | [ou] |\n| C c | [si] | P p | [pi] |\n| D d | [di] | Q q | [kyu] |\n| E e | [i] | R r | [a(r)] |\n| F f | [ef] | S s | [es] |\n| G g | [ji] | T t | [ti] |\n| H h | [eych] | U u | [yu] |\n| I i | [ay] | V v | [vi] |\n| J j | [jey] | W w | [dabl-yu] |\n| K k | [key] | X x | [eks] |\n| L l | [el] | Y y | [vay] |\n| M m | [em] | Z z | [zed] / [zi] |\n\n**Z** harfi Britaniya inglizchasida [zed], Amerika inglizchasida [zi] deb aytiladi. Ikkalasi ham to'g'ri.\n\n## Unli va undosh harflar\n\n- **Unli harflar (vowels):** **A, E, I, O, U** — 5 ta. **Y** harfi ba'zi so'zlarda unli tovush beradi: `my` [may], `happy` [hepi].\n- **Undosh harflar (consonants):** qolgan barcha harflar: B, C, D, F, G va hokazo.\n\nBu farq keyingi mavzularda, masalan `a` va `an` ni tanlashda kerak bo'ladi.\n\n## Harf nomi va tovush — bir narsa emas!\n\nHarfning alifbodagi **nomi** va so'z ichidagi **tovushi** ko'pincha farq qiladi:\n\n| Harf | Nomi | So'z ichida | Misol |\n| --- | --- | --- | --- |\n| A | [ey] | [e] | `cat` [ket] — mushuk |\n| C | [si] | [k] | `cup` [kap] — finjon |\n| G | [ji] | [g] | `go` [gou] — bormoq |\n| I | [ay] | [i] | `sit` [sit] — o'tirmoq |\n\nShuning uchun ingliz tilida **yozilishi va o'qilishi har doim ham mos kelmaydi**:\n\n- `knife` [nayf] — pichoq: **k** o'qilmaydi;\n- `write` [rayt] — yozmoq: **w** o'qilmaydi;\n- `hour` [aua] — soat: **h** o'qilmaydi.\n\n**Maslahat:** yangi so'zni o'rganganda uning talaffuzini darhol lug'atdan eshiting. Cambridge Dictionary'da har bir so'z yonida karnay belgisi bor.\n\n## O'zbek tilida yo'q tovushlar\n\nBa'zi ingliz tovushlari o'zbek tilida yo'q. Ularga alohida e'tibor bering:\n\n- **th** — ikki xil tovush. Tilning uchi tishlar orasiga qo'yiladi: `think` (o'ylamoq), `this` (bu). [s] yoki [z] deb aytmaslikka harakat qiling.\n- **w** — lablar dumaloqlanib, [u] ga o'xshab boshlanadi: `water` (suv), `window` (deraza). O'zbekcha [v] dan farq qiladi.\n- **r** — o'zbekchadagidek \"titratib\" aytilmaydi, yumshoqroq. Britaniya inglizchasida so'z oxirida ko'pincha umuman eshitilmaydi: `car` [ka:].\n\n## Harflab aytish (spelling)\n\nIngliz tilida tez-tez so'raladigan savol: *\"How do you spell your name?\"* — \"Ismingiz qanday yoziladi?\"\n\nJavobda ismingizni harfma-harf aytasiz:\n\n> — What's your name?\n>\n> — Aziz.\n>\n> — How do you spell it?\n>\n> — **A – Z – I – Z.** [ey – zed – ay – zed]\n\nBu ko'nikma telefonda gaplashganda, ro'yxatdan o'tganda va imtihonlarda juda kerak bo'ladi.\n\n## Xulosa\n\n- Ingliz alifbosida 26 harf bor, ularning har biri bosh va kichik shaklga ega.\n- Unlilar: A, E, I, O, U (ba'zan Y), qolganlari undosh.\n- Harfning nomi va so'z ichidagi tovushi ko'pincha farq qiladi.\n- So'zlar har doim yozilganidek o'qilmaydi, shuning uchun talaffuzni lug'atdan tekshiring.\n",
-  "exercises": "1. Alifboni A dan Z gacha ovoz chiqarib uch marta ayting. Keyin Z dan A gacha teskari tartibda aytib ko'ring.\n2. Ismingiz, familiyangiz va shahringiz nomini inglizcha harflab ayting. Masalan: *T – A – S – H – K – E – N – T*.\n3. Quyidagi so'zlarda qaysi harf o'qilmaydi: `knife`, `write`, `hour`, `know`? Cambridge Dictionary'da tekshiring.\n4. `think`, `this`, `water`, `window` so'zlarini lug'atda eshiting va 5 martadan takrorlang."
+  "exercises": "1. Alifboni A dan Z gacha ovoz chiqarib uch marta ayting. Keyin Z dan A gacha teskari tartibda aytib ko'ring.\n2. Ismingiz, familiyangiz va shahringiz nomini inglizcha harflab ayting. Masalan: *T – A – S – H – K – E – N – T*.\n3. Quyidagi so'zlarda qaysi harf o'qilmaydi: `knife`, `write`, `hour`, `know`? Cambridge Dictionary'da tekshiring.\n4. `think`, `this`, `water`, `window` so'zlarini lug'atda eshiting va 5 martadan takrorlang.\n5. Quyidagi harflarning nomini yozing: A, E, I, G, J, H, Y, W.\n6. Alifbodagi unli harflarni ajratib yozing: M, A, T, O, E, K, U, S, I.\n7. Inglizcha harflab ayting: BOOK, SCHOOL, WINDOW, JACKET.\n8. `cat` dagi a, `cup` dagi c, `go` dagi g va `sit` dagi i: har birining alifbodagi nomini va so'zdagi tovushini yozing.\n9. Do'stingiz sizga 5 ta ismni harflab aytsin, siz ularni eshitib yozing. Keyin almashing.\n10. Cambridge Dictionary'dan o'qilmaydigan harfi bor yana 3 ta so'z toping va yozib oling."
  },
  {
   "id": "en-greetings",
@@ -4782,11 +6158,66 @@ export const LESSONS: RawLesson[] = [
       "nice to meet you"
      ],
      "explanation": "Nice to meet you — birinchi marta tanishganda aytiladi. Javob: Nice to meet you too."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Soat 15:00 da o'qituvchingizni ko'rdingiz. Nima deysiz?",
+     "options": [
+      "See you!",
+      "Good night!",
+      "Good morning!",
+      "Good afternoon!"
+     ],
+     "correctIndex": 3,
+     "explanation": "Tushdan keyin Good afternoon deyiladi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`Where are you from?` savoliga mos javob qaysi?",
+     "options": [
+      "I'm 15.",
+      "I'm a student.",
+      "I'm fine, thanks.",
+      "I'm from Uzbekistan."
+     ],
+     "correctIndex": 3,
+     "explanation": "Savol \"Qayerdansiz?\" degani."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Kimdir sizga `Nice to meet you!` dedi. Qanday javob berasiz?",
+     "options": [
+      "Not bad.",
+      "Good night!",
+      "Nice to meet you too!",
+      "I'm 14 years old."
+     ],
+     "correctIndex": 2,
+     "explanation": "too: \"men ham\" ma'nosini beradi."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "`See you tomorrow!` xayrlashganda aytiladi.",
+     "correctIndex": 0,
+     "explanation": "Ma'nosi: \"Ertagacha!\""
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "Bo'sh joyni to'ldiring: I ___ in Samarkand. (\"yashayman\")",
+     "acceptedAnswers": [
+      "live"
+     ],
+     "explanation": "I live in Samarkand: Men Samarqandda yashayman."
     }
    ]
   },
   "content": "## Salomlashish\n\n### Norasmiy (do'stlar, tengdoshlar bilan)\n\n| Inglizcha | O'qilishi | Ma'nosi |\n| --- | --- | --- |\n| Hi! | [hay] | Salom! |\n| Hello! | [helou] | Salom! (biroz rasmiyroq ham bo'ladi) |\n| Hey! | [hey] | Hey! Salom! (juda norasmiy) |\n\n### Kunning vaqtiga qarab (rasmiyroq)\n\n| Inglizcha | Qachon? | Ma'nosi |\n| --- | --- | --- |\n| Good morning! | ertalabdan tushgacha | Xayrli tong! |\n| Good afternoon! | tushdan keyin | Xayrli kun! |\n| Good evening! | kechqurun | Xayrli kech! |\n\n⚠️ **Good night!** — salomlashish emas. U \"Xayrli tun\" degani va **xayrlashganda** yoki uxlashdan oldin aytiladi.\n\n## Hol-ahvol so'rash\n\n> **A:** Hi! How are you? *(Salom! Qalaysiz?)*\n>\n> **B:** I'm fine, thank you. And you? *(Yaxshi, rahmat. O'zingiz-chi?)*\n>\n> **A:** I'm good, thanks. *(Yaxshi, rahmat.)*\n\nBoshqa javob variantlari:\n\n- **I'm great!** — Juda yaxshi!\n- **Not bad.** — Yomon emas.\n- **I'm OK.** — Yaxshi, normal.\n- **I'm tired.** — Charchadim.\n\nNorasmiy savol: **How's it going?** — \"Ishlar qalay?\"\n\n## O'zini tanishtirish\n\n| Nima aytamiz | Inglizcha | Ma'nosi |\n| --- | --- | --- |\n| Ism | **My name is** Aziz. / **I'm** Aziz. | Mening ismim Aziz. |\n| Yosh | **I'm** 15 (years old). | Men 15 yoshdaman. |\n| Qayerdan | **I'm from** Uzbekistan. | Men O'zbekistondanman. |\n| Yashash joyi | **I live in** Samarkand. | Men Samarqandda yashayman. |\n| O'qish | **I'm a student.** | Men o'quvchiman (talabaman). |\n| Qiziqish | **I like** football. | Men futbolni yaxshi ko'raman. |\n\n⚠️ **Eng ko'p uchraydigan xato:** `I have 15 years` — **noto'g'ri**. O'zbek tilida \"15 yoshim bor\" deymiz, lekin ingliz tilida yosh `to be` fe'li bilan aytiladi: **I am 15**.\n\n## Savol berish\n\n| Savol | Ma'nosi | Javob |\n| --- | --- | --- |\n| What's your name? | Ismingiz nima? | My name is Laylo. |\n| How old are you? | Necha yoshdasiz? | I'm 16. |\n| Where are you from? | Qayerdansiz? | I'm from Uzbekistan. |\n| Where do you live? | Qayerda yashaysiz? | I live in Bukhara. |\n\n`What's` — bu `What is` ning qisqa shakli. `I'm` esa `I am` ning qisqa shakli. Og'zaki nutqda qisqa shakllar juda ko'p ishlatiladi.\n\n## Tanishish va xayrlashish\n\n> **A:** Hi, I'm Aziz. What's your name?\n>\n> **B:** I'm Laylo. Nice to meet you!\n>\n> **A:** Nice to meet you too!\n\n**Nice to meet you** — \"Tanishganimdan xursandman\". Javob: **Nice to meet you too** — \"Men ham\".\n\nXayrlashish:\n\n| Inglizcha | Ma'nosi |\n| --- | --- |\n| Goodbye! / Bye! | Xayr! |\n| See you! / See you later! | Ko'rishguncha! |\n| See you tomorrow! | Ertagacha! |\n| Have a nice day! | Kuningiz yaxshi o'tsin! |\n\n## Namuna: o'zingizni tanishtiring\n\n> Hello! My name is Jasur. I'm 14 years old. I'm from Uzbekistan. I live in Namangan. I'm a student. I like football and computers. Nice to meet you!\n\n## Xulosa\n\n- Salomlashish: Hi / Hello, rasmiyroq — Good morning / afternoon / evening.\n- Good night — faqat xayrlashganda.\n- Tanishtirish: My name is…, I'm … years old, I'm from…, I live in…\n- Yosh `to be` bilan aytiladi: **I am 15**, `I have 15 years` emas.\n",
-  "exercises": "1. Yuqoridagi namunaga o'xshab, o'zingiz haqingizda 5–6 gapdan iborat tanishtiruv yozing va ovoz chiqarib o'qing.\n2. Soat 8:00, 14:00 va 19:00 da qanday salomlashasiz? Har biri uchun bitta ibora yozing.\n3. Do'stingiz yoki oila a'zongiz bilan juftlikda mashq qiling: bir-biringizdan ism, yosh va shaharni inglizcha so'rang.\n4. Xatolarni toping va tuzating: `I have 13 years.`, `Good night! How are you?` (ertalab uchrashganda), `My name Aziz.`"
+  "exercises": "1. Yuqoridagi namunaga o'xshab, o'zingiz haqingizda 5–6 gapdan iborat tanishtiruv yozing va ovoz chiqarib o'qing.\n2. Soat 8:00, 14:00 va 19:00 da qanday salomlashasiz? Har biri uchun bitta ibora yozing.\n3. Do'stingiz yoki oila a'zongiz bilan juftlikda mashq qiling: bir-biringizdan ism, yosh va shaharni inglizcha so'rang.\n4. Xatolarni toping va tuzating: `I have 13 years.`, `Good night! How are you?` (ertalab uchrashganda), `My name Aziz.`\n5. Ikki o'quvchi birinchi marta tanishadigan 6 qatorli suhbat yozing.\n6. Savollarga o'zingiz haqingizda javob yozing: What's your name? How old are you? Where are you from? Where do you live?\n7. `How are you?` savoliga 4 xil javob yozing va har birining ma'nosini ayting.\n8. Qisqa shaklda yozing: *I am from Uzbekistan. What is your name? I am a student.*\n9. Ingliz tiliga tarjima qiling: *Salom! Mening ismim Laylo. Men 14 yoshdaman. Men Buxorodanman. Ko'rishguncha!*\n10. Quyidagilarni salomlashish va xayrlashishga ajrating: *Hello, Bye, Good evening, See you later, Hi, Good night, Good morning, Have a nice day.*"
  },
  {
   "id": "en-pronouns",
@@ -4879,11 +6310,92 @@ export const LESSONS: RawLesson[] = [
       "we"
      ],
      "explanation": "We — biz. Masalan: We are students."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "`My friends and I` o'rniga qaysi olmosh ishlatiladi?",
+     "options": [
+      "they",
+      "you",
+      "he",
+      "we"
+     ],
+     "correctIndex": 3,
+     "explanation": "Ichida men ham bor, shuning uchun we (biz)."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Aziz has a car. ___ car is new.",
+     "options": [
+      "He",
+      "Her",
+      "His",
+      "Its"
+     ],
+     "correctIndex": 2,
+     "explanation": "Aziz erkak kishi: he → his."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: The books are on the table. ___ are new.",
+     "options": [
+      "It",
+      "We",
+      "They",
+      "Its"
+     ],
+     "correctIndex": 2,
+     "explanation": "Ko'plikdagi narsalar uchun ham they ishlatiladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gap to'g'ri?",
+     "options": [
+      "Aziz is 15.",
+      "He Aziz is 15.",
+      "Aziz he is 15.",
+      "Aziz she is 15."
+     ],
+     "correctIndex": 0,
+     "explanation": "Ism va olmosh birga ishlatilmaydi: yo ism, yo olmosh."
+    },
+    {
+     "id": "q10",
+     "type": "true_false",
+     "prompt": "Ingliz tilida \"sen\" va \"siz\" uchun ikki xil olmosh bor.",
+     "correctIndex": 1,
+     "explanation": "Ikkalasi uchun ham you ishlatiladi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "`its` va `it's` haqida qaysi gap to'g'ri?",
+     "options": [
+      "`it's` bu `it is` ning qisqa shakli",
+      "Ikkalasi bir xil so'z",
+      "`its` bu `it is` ning qisqa shakli",
+      "`it's` \"uning\" degan egalik olmoshi"
+     ],
+     "correctIndex": 0,
+     "explanation": "its: uning (narsaning), it's: it is."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Bo'sh joyni to'ldiring: They love ___ house. (\"ularning\")",
+     "acceptedAnswers": [
+      "their"
+     ],
+     "explanation": "they → their: their house."
     }
    ]
   },
   "content": "## Olmosh nima?\n\n**Olmosh (pronoun)** — ot o'rnida ishlatiladigan so'z. Ismni qayta-qayta takrorlamaslik uchun kerak:\n\n> Aziz is my friend. **Aziz** is 15. → Aziz is my friend. **He** is 15.\n\n## Kishilik olmoshlari\n\n| O'zbekcha | Inglizcha | O'qilishi | Misol |\n| --- | --- | --- | --- |\n| men | **I** | [ay] | I am a student. |\n| sen / siz | **you** | [yu] | You are my friend. |\n| u (erkak) | **he** | [hi] | He is a teacher. |\n| u (ayol) | **she** | [shi] | She is a doctor. |\n| u (narsa, hayvon) | **it** | [it] | It is a cat. |\n| biz | **we** | [vi] | We are classmates. |\n| siz (ko'plik) | **you** | [yu] | You are students. |\n| ular | **they** | [dey] | They are at home. |\n\n## O'zbek tilidan farqlari\n\n### 1. \"U\" uchun uchta so'z\n\nO'zbek tilida \"u\" hamma uchun bir xil. Ingliz tilida esa kim yoki nima haqida gapirayotganingizga qarab tanlanadi:\n\n- **he** — erkak yoki o'g'il bola: *my father, my brother, Aziz* → **he**;\n- **she** — ayol yoki qiz bola: *my mother, my sister, Laylo* → **she**;\n- **it** — narsa, hayvon, joy: *a book, a phone, the city* → **it**.\n\n> My sister is 10. **She** is a student.\n>\n> I have a phone. **It** is new.\n\nUy hayvonlari haqida egalari ko'pincha *he* yoki *she* deydi, lekin umumiy holatda hayvon uchun **it** ishlatiladi.\n\n### 2. \"You\" — ham \"sen\", ham \"siz\"\n\nIngliz tilida \"sen\" va \"siz\" farqi yo'q. Do'stingizga ham, o'qituvchingizga ham, bir kishiga ham, ko'p kishiga ham **you** deysiz. Hurmat ohang va so'z tanlash orqali bildiriladi, masalan: *please*, *thank you*.\n\n### 3. \"I\" har doim bosh harf bilan\n\n> Ali and **I** are friends. *(Ali va men do'stmiz.)*\n\nGapning o'rtasida ham `i` emas, **I** deb yoziladi.\n\n### 4. \"They\" — odamlar uchun ham, narsalar uchun ham\n\n> My friends are here. **They** are happy.\n>\n> The books are on the table. **They** are new.\n\n## Egalik olmoshlari: \"mening\", \"sening\"...\n\nNarsa kimga tegishli ekanini aytish uchun:\n\n| Kishilik | Egalik | Ma'nosi | Misol |\n| --- | --- | --- | --- |\n| I | **my** | mening | my book |\n| you | **your** | sening / sizning | your phone |\n| he | **his** | uning (erkak) | his car |\n| she | **her** | uning (ayol) | her bag |\n| it | **its** | uning (narsa) | its color |\n| we | **our** | bizning | our school |\n| they | **their** | ularning | their house |\n\n> This is **my** brother. **His** name is Bobur.\n>\n> That is **my** sister. **Her** name is Malika.\n\n⚠️ `its` (uning) va `it's` (= it is, u … dir) — boshqa-boshqa so'zlar. Apostrof bilan yozilgani — qisqartma.\n\n## Keng tarqalgan xatolar\n\n1. **Ayol kishi uchun he:** `My mother, he is a teacher` → **She** is a teacher.\n2. **Narsa uchun he/she:** `My phone, he is new` → **It** is new.\n3. **Kichik i:** `my friend and i` → my friend and **I**.\n4. **Ism va olmoshni birga ishlatish:** `Aziz he is 15` → **Aziz is 15** yoki **He is 15**.\n5. **his/her ni adashtirish:** egasining jinsiga qarang: Laylo → **her** bag, Aziz → **his** bag.\n\n## Xulosa\n\n- I, you, he, she, it, we, they — 7 ta asosiy kishilik olmoshi.\n- he — erkak, she — ayol, it — narsa yoki hayvon.\n- you — \"sen\" ham, \"siz\" ham.\n- Egalik: my, your, his, her, its, our, their.\n",
-  "exercises": "1. Ismlar o'rniga olmosh qo'ying: *Aziz* is tall. *Malika* is kind. *The cat* is black. *My parents* are at work. *Ali and I* are friends.\n2. Oilangiz a'zolari haqida 5 ta gap yozing va olmoshlardan foydalaning. Masalan: *This is my father. His name is… He is…*\n3. To'g'ri egalik olmoshini qo'ying: I have a dog. ___ name is Rex. / Laylo has a phone. ___ phone is new. / We love ___ school.\n4. Xatolarni toping: `My sister he is a student.` `this is i.` `The book, she is interesting.`"
+  "exercises": "1. Ismlar o'rniga olmosh qo'ying: *Aziz* is tall. *Malika* is kind. *The cat* is black. *My parents* are at work. *Ali and I* are friends.\n2. Oilangiz a'zolari haqida 5 ta gap yozing va olmoshlardan foydalaning. Masalan: *This is my father. His name is… He is…*\n3. To'g'ri egalik olmoshini qo'ying: I have a dog. ___ name is Rex. / Laylo has a phone. ___ phone is new. / We love ___ school.\n4. Xatolarni toping: `My sister he is a student.` `this is i.` `The book, she is interesting.`\n5. Olmoshlar juftligini to'ldiring: I → my, you → ___, he → ___, she → ___, it → ___, we → ___, they → ___.\n6. he, she yoki it ni tanlang: *my brother, the phone, Malika, the city, my teacher Mr Karimov, a dog*.\n7. Ismlarni olmosh bilan almashtirib matnni qayta yozing: *Laylo is my friend. Laylo is 15. Laylo likes books. Laylo and Aziz are classmates.*\n8. Sinfdoshlaringizning 5 ta narsasi haqida yozing: *This is Ali. His bag is black.*\n9. Ingliz tiliga tarjima qiling: *bizning maktab, uning (qiz) telefoni, ularning uyi, mening kitobim, uning (o'g'il) ukasi.*\n10. Nuqtalar o'rniga its yoki it's qo'ying: ___ a cat. ___ name is Mosh. ___ cold today. The phone and ___ color."
  },
  {
   "id": "en-to-be",
@@ -4984,11 +6496,92 @@ export const LESSONS: RawLesson[] = [
       "theyre"
      ],
      "explanation": "They are → They're. Xuddi shunday: I am → I'm, he is → he's, we are → we're."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: I ___ from Uzbekistan.",
+     "options": [
+      "are",
+      "am",
+      "is",
+      "be"
+     ],
+     "correctIndex": 1,
+     "explanation": "I bilan faqat am ishlatiladi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Aziz and Laylo ___ at school.",
+     "options": [
+      "be",
+      "are",
+      "am",
+      "is"
+     ],
+     "correctIndex": 1,
+     "explanation": "Ikki kishi: they, shuning uchun are."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`He is at home.` gapining inkor shakli qaysi?",
+     "options": [
+      "He isn't at home.",
+      "He not is at home.",
+      "He don't at home.",
+      "He amn't at home."
+     ],
+     "correctIndex": 0,
+     "explanation": "is + not = isn't."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`Are they happy?` savoliga to'g'ri qisqa javob qaysi?",
+     "options": [
+      "Yes, they are.",
+      "Yes, they're.",
+      "Yes, are they.",
+      "Yes, they is."
+     ],
+     "correctIndex": 0,
+     "explanation": "Ijobiy qisqa javobda qisqa shakl ishlatilmaydi."
+    },
+    {
+     "id": "q10",
+     "type": "true_false",
+     "prompt": "`I student.` gapi ingliz tilida to'g'ri.",
+     "correctIndex": 1,
+     "explanation": "Fe'l tushib qolgan. To'g'risi: I am a student."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: ___ is your sister? — She's 9.",
+     "options": [
+      "How old",
+      "Who",
+      "What",
+      "Where"
+     ],
+     "correctIndex": 0,
+     "explanation": "Javob yosh haqida, demak savol How old (necha yoshda)."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Bo'sh joyni to'ldiring: The weather ___ nice today. (am, is yoki are)",
+     "acceptedAnswers": [
+      "is"
+     ],
+     "explanation": "weather birlikda (it), shuning uchun is."
     }
    ]
   },
   "content": "## \"To be\" nima?\n\n**To be** — \"bo'lmoq\" ma'nosidagi fe'l. O'zbek tilida biz uni ko'pincha qo'shimcha bilan ifodalaymiz:\n\n- Men o'quvchi**man**.\n- U shifokor.\n- Biz do'st**miz**.\n\nIngliz tilida esa bunday gaplarda **alohida so'z** kerak: **am**, **is** yoki **are**.\n\n> Men o'quvchiman. → I **am** a student.\n>\n> U shifokor. → She **is** a doctor.\n>\n> Biz do'stmiz. → We **are** friends.\n\n⚠️ Ingliz tilida gapda fe'l bo'lishi **shart**. `I student` yoki `She doctor` deb bo'lmaydi.\n\n## Qaysi biri qachon?\n\n| Olmosh | To be | Qisqa shakli |\n| --- | --- | --- |\n| I | **am** | I'm |\n| he / she / it | **is** | he's / she's / it's |\n| you / we / they | **are** | you're / we're / they're |\n\nEslab qolish oson:\n\n- **I** → faqat **am**;\n- **bitta** kishi yoki narsa (he, she, it) → **is**;\n- **you** va **ko'plik** (we, they) → **are**.\n\nIsm bo'lsa ham shu qoida: *Aziz **is** 15.* (Aziz = he), *Aziz and Laylo **are** friends.* (= they)\n\n## Tasdiq gaplar\n\n> I **am** from Uzbekistan.\n>\n> My mother **is** a teacher.\n>\n> The weather **is** nice today.\n>\n> My friends **are** at school.\n\nTo be yordamida nimalarni aytamiz:\n\n- **kim/nima ekanini:** I am a student.\n- **yoshni:** He is 12.\n- **qayerdan ekanini:** We are from Tashkent.\n- **qayerdaligini:** The book is on the table.\n- **holat va sifatni:** I am tired. She is happy. It is cold.\n\n## Inkor gaplar\n\nInkor qilish uchun to be dan keyin **not** qo'shiladi:\n\n| To'liq shakl | Qisqa shakl |\n| --- | --- |\n| I am **not** tired. | I'm not tired. |\n| He is **not** at home. | He isn't at home. / He's not at home. |\n| They are **not** students. | They aren't students. / They're not students. |\n\n⚠️ `amn't` degan shakl yo'q. **I'm not** deyiladi.\n\n## So'roq gaplar\n\nSo'roq gapda **to be olmoshdan oldinga** chiqadi:\n\n| Tasdiq | So'roq |\n| --- | --- |\n| You **are** ready. | **Are** you ready? |\n| She **is** a doctor. | **Is** she a doctor? |\n| They **are** at home. | **Are** they at home? |\n\n### Qisqa javoblar\n\n| Savol | Ha | Yo'q |\n| --- | --- | --- |\n| Are you a student? | Yes, I **am**. | No, I'**m not**. |\n| Is he your brother? | Yes, he **is**. | No, he **isn't**. |\n| Are they happy? | Yes, they **are**. | No, they **aren't**. |\n\nIjobiy qisqa javobda qisqa shakl ishlatilmaydi: `Yes, I'm.` — **xato**, to'g'risi **Yes, I am.**\n\n## So'roq so'zlar bilan\n\n> **Where** are you from? — I'm from Uzbekistan.\n>\n> **How old** is your sister? — She's 9.\n>\n> **What** is your name? — My name is Dilnoza.\n>\n> **Who** is he? — He's my teacher.\n\n## Keng tarqalgan xatolar\n\n1. **Fe'lni tushirib qoldirish:** `I student.` → I **am** a student.\n2. **Noto'g'ri shakl:** `He are tall.` → He **is** tall. `I is happy.` → I **am** happy.\n3. **Inkorda do ishlatish:** `I don't tired.` → I **am not** tired.\n4. **So'roqda tartibni almashtirmaslik:** `You are ready?` → **Are you** ready? Og'zaki nutqda ohang bilan so'rash mumkin, lekin yozuvda tartibni almashtiring.\n5. **Yoshda have ishlatish:** `I have 14 years.` → I **am** 14.\n\n## Xulosa\n\n- I → **am**; he / she / it → **is**; you / we / they → **are**.\n- Inkor: **not** to be dan keyin: I am not, she isn't, they aren't.\n- So'roq: to be oldinga chiqadi: Are you…? Is she…?\n- Qisqa javob: Yes, I am. / No, I'm not.\n",
-  "exercises": "1. am, is yoki are qo'ying: I ___ hungry. My father ___ at work. You ___ late. The cats ___ in the garden. It ___ hot today.\n2. Inkor shaklga o'tkazing: *She is a teacher. We are at home. I am from Russia.*\n3. So'roq gapga aylantiring va qisqa javob bering: *He is your brother. They are students. You are tired.*\n4. O'zingiz va oilangiz haqida to be bilan 6 ta gap yozing: 3 tasi tasdiq, 3 tasi inkor."
+  "exercises": "1. am, is yoki are qo'ying: I ___ hungry. My father ___ at work. You ___ late. The cats ___ in the garden. It ___ hot today.\n2. Inkor shaklga o'tkazing: *She is a teacher. We are at home. I am from Russia.*\n3. So'roq gapga aylantiring va qisqa javob bering: *He is your brother. They are students. You are tired.*\n4. O'zingiz va oilangiz haqida to be bilan 6 ta gap yozing: 3 tasi tasdiq, 3 tasi inkor.\n5. Qisqa shaklda yozing: *I am tired. She is a doctor. They are not at home. We are friends. He is not ready.*\n6. Savollarga qisqa javob bering: Are you a student? Is your city big? Are your friends at school? Is it cold today?\n7. So'zlarni tartiblab gap tuzing: *teacher / is / my mother / a*; *you / are / from / where / ?*; *not / we / tired / are*.\n8. Xatolarni tuzating: `He are tall.` `I is happy.` `You are ready?` `I have 14 years.` `She doctor.`\n9. Ingliz tiliga tarjima qiling: *Men charchaganman. Kitob stolda. Ular talaba emas. Siz tayyormisiz? Bugun havo sovuq.*\n10. Do'stingiz bilan o'yin: u mashhur kasbni o'ylaydi, siz `Are you a ...?` savollari bilan topasiz. Kamida 5 ta savol yozing."
  },
  {
   "id": "en-a-an-plurals",
@@ -5088,11 +6681,118 @@ export const LESSONS: RawLesson[] = [
       "cities"
      ],
      "explanation": "Undosh + y bilan tugasa, y → i bo'ladi va -es qo'shiladi: city → cities."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: We waited for ___ hour.",
+     "options": [
+      "two",
+      "an",
+      "a",
+      "—"
+     ],
+     "correctIndex": 1,
+     "explanation": "hour so'zida h o'qilmaydi, birinchi tovush unli: an hour."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Qaysi birikma to'g'ri?",
+     "options": [
+      "three book",
+      "three a books",
+      "three books",
+      "a three book"
+     ],
+     "correctIndex": 2,
+     "explanation": "Birdan katta sondan keyin ko'plik shakli ishlatiladi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`boy` so'zining ko'pligi qaysi?",
+     "options": [
+      "boy",
+      "boys",
+      "boies",
+      "boyes"
+     ],
+     "correctIndex": 1,
+     "explanation": "Unli + y bo'lsa, oddiy -s qo'shiladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`tooth` so'zining ko'pligi qaysi?",
+     "options": [
+      "teeth",
+      "tooths",
+      "teeths",
+      "toothes"
+     ],
+     "correctIndex": 0,
+     "explanation": "Noto'g'ri ko'plik: tooth → teeth, foot → feet."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gapda xato bor?",
+     "options": [
+      "They are pens.",
+      "It is an orange.",
+      "She is teacher.",
+      "I have a dog."
+     ],
+     "correctIndex": 2,
+     "explanation": "Kasbdan oldin a kerak: She is a teacher."
+    },
+    {
+     "id": "q11",
+     "type": "true_false",
+     "prompt": "`a` yoki `an` ni tanlash so'zning birinchi HARFIGA bog'liq.",
+     "correctIndex": 1,
+     "explanation": "Birinchi TOVUSHGA bog'liq: a university, lekin an hour."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: This is an apple. These ___ apples.",
+     "options": [
+      "a",
+      "are",
+      "is",
+      "am"
+     ],
+     "correctIndex": 1,
+     "explanation": "Ko'plikda are ishlatiladi."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "Qaysi so'zning ko'pligi -es bilan yasaladi?",
+     "options": [
+      "cat",
+      "pen",
+      "watch",
+      "day"
+     ],
+     "correctIndex": 2,
+     "explanation": "-ch bilan tugagan so'zga -es qo'shiladi: watches."
+    },
+    {
+     "id": "q14",
+     "type": "short_answer",
+     "prompt": "`woman` so'zining ko'plik shaklini yozing.",
+     "acceptedAnswers": [
+      "women"
+     ],
+     "explanation": "woman → women, man → men."
     }
    ]
   },
   "content": "## \"Bitta\" — a yoki an\n\nIngliz tilida **bitta** narsa haqida gapirganda, uning oldiga **a** yoki **an** qo'yiladi:\n\n> I have **a** book. *(Mening kitobim bor.)*\n>\n> She is **a** student. *(U talaba.)*\n>\n> It is **an** orange. *(Bu apelsin.)*\n\nO'zbek tilida bunday so'z yo'q, shuning uchun uni tushirib qoldirish — eng ko'p uchraydigan xato: `I am student` emas, **I am a student**.\n\n### Qaysi birini tanlash kerak?\n\nQoida **keyingi so'zning birinchi tovushiga** bog'liq:\n\n- **undosh tovush** bilan boshlansa → **a**: a book, a cat, a dog, a pen;\n- **unli tovush** bilan boshlansa → **an**: an apple, an egg, an orange, an umbrella.\n\n**an** og'izda qulay aytilishi uchun kerak: `a apple` deyish qiyin, `an apple` esa ravon.\n\n### Diqqat: harf emas, TOVUSH muhim!\n\n| So'z | Birinchi harf | Birinchi tovush | To'g'ri |\n| --- | --- | --- | --- |\n| university | u (unli harf) | [yu] — undosh tovush | **a** university |\n| hour | h (undosh harf) | [a] — unli tovush, h o'qilmaydi | **an** hour |\n| uniform | u | [yu] | **a** uniform |\n| umbrella | u | [a] | **an** umbrella |\n\n### A / an qachon ishlatilmaydi?\n\n- **Ko'plikda:** `a books` — xato, **books**.\n- **Ism va shahar nomlari oldidan:** `a Aziz`, `a Tashkent` — xato.\n- **Sanalmaydigan narsalar oldidan:** `a water`, `a bread` — xato. Bu mavzuni keyinroq batafsil o'rganamiz.\n\n## Ko'plik: bir nechta narsa\n\n### 1. Asosiy qoida: -s qo'shiladi\n\n| Birlik | Ko'plik |\n| --- | --- |\n| a book | books |\n| a cat | cats |\n| a pen | pens |\n| a student | students |\n\n### 2. -s, -ss, -sh, -ch, -x bilan tugasa: -es\n\nBunday so'zlarga faqat `-s` qo'shilsa, aytish qiyin bo'ladi. Shuning uchun **-es** qo'shiladi va u alohida bo'g'in bo'lib eshitiladi:\n\n| Birlik | Ko'plik |\n| --- | --- |\n| a bus | buses |\n| a class | classes |\n| a dish | dishes |\n| a watch | watches |\n| a box | boxes |\n\n### 3. Undosh + y bilan tugasa: y → ies\n\n| Birlik | Ko'plik |\n| --- | --- |\n| a city | cities |\n| a baby | babies |\n| a country | countries |\n\nLekin **unli + y** bo'lsa, oddiy -s qo'shiladi: a boy → **boys**, a day → **days**, a key → **keys**.\n\n### 4. Noto'g'ri (irregular) ko'pliklar\n\nBa'zi so'zlar qoidaga bo'ysunmaydi, ularni yodlash kerak:\n\n| Birlik | Ko'plik | Ma'nosi |\n| --- | --- | --- |\n| man | **men** | erkak — erkaklar |\n| woman | **women** | ayol — ayollar |\n| child | **children** | bola — bolalar |\n| person | **people** | odam — odamlar |\n| foot | **feet** | oyoq — oyoqlar |\n| tooth | **teeth** | tish — tishlar |\n| mouse | **mice** | sichqon — sichqonlar |\n\n## Son bilan ishlatish\n\nO'zbek tilida \"uchta kitob\" deymiz, ko'plik qo'shimchasi kerak emas. Ingliz tilida esa birdan katta sondan keyin **ko'plik shakli majburiy**:\n\n> one book → two book**s** → three book**s**\n>\n> one child → five **children**\n\n`three book` — **xato**, to'g'risi **three books**.\n\n## To be bilan birga\n\n> It **is** a pen. → They **are** pens.\n>\n> This **is** an apple. → These **are** apples.\n\n## Keng tarqalgan xatolar\n\n1. **a/an ni tushirib qoldirish:** `She is teacher.` → She is **a** teacher.\n2. **Ko'plikda a:** `a students` → **students**.\n3. **Sondan keyin birlik:** `two cat` → two **cats**.\n4. **Noto'g'ri ko'plik:** `childs`, `mans`, `peoples` → **children**, **men**, **people**.\n5. **Harfga qarab tanlash:** `an university` → **a** university.\n\n## Xulosa\n\n- Bitta narsa: undosh tovushdan oldin **a**, unli tovushdan oldin **an**.\n- Ko'plik: odatda **-s**, -s/-sh/-ch/-x dan keyin **-es**, undosh + y → **-ies**.\n- Noto'g'ri ko'pliklarni yodlang: men, women, children, people, feet, teeth.\n- Birdan katta sondan keyin har doim ko'plik shakli ishlatiladi.\n",
-  "exercises": "1. a yoki an qo'ying: ___ egg, ___ dog, ___ hour, ___ umbrella, ___ university, ___ elephant, ___ car.\n2. Ko'plik shaklini yozing: pen, bus, baby, boy, watch, woman, tooth, country.\n3. Xatolarni tuzating: `I am student.` `I have two brother.` `There are five childs.` `It is a apple.`\n4. Sinfxonangiz yoki xonangizdagi 8 ta narsani sanab, ko'plikda yozing. Masalan: *two windows, ten chairs, one door*."
+  "exercises": "1. a yoki an qo'ying: ___ egg, ___ dog, ___ hour, ___ umbrella, ___ university, ___ elephant, ___ car.\n2. Ko'plik shaklini yozing: pen, bus, baby, boy, watch, woman, tooth, country.\n3. Xatolarni tuzating: `I am student.` `I have two brother.` `There are five childs.` `It is a apple.`\n4. Sinfxonangiz yoki xonangizdagi 8 ta narsani sanab, ko'plikda yozing. Masalan: *two windows, ten chairs, one door*.\n5. Ko'plikdan birlikka o'tkazing va a yoki an qo'ying: *eggs, boxes, cities, children, umbrellas, men*.\n6. To'g'ri variantni tanlang: two (child / children), a (key / keys), five (bus / buses), one (person / people), three (foot / feet).\n7. Gaplarni ko'plikka o'tkazing: *It is a pen. This is an apple. It is a baby.*\n8. -s, -es va -ies guruhlariga ajrating: *class, country, day, dish, cat, baby, box, key, student*.\n9. Ingliz tiliga tarjima qiling: *ikkita ayol, bitta tuxum, beshta shahar, uchta sichqon, bitta universitet*.\n10. Sumkangizda nimalar borligini 6 ta gapda yozing. Masalan: *I have two pens. I have an apple.*"
  },
  {
   "id": "en-present-simple",
@@ -5186,11 +6886,131 @@ export const LESSONS: RawLesson[] = [
       "watches"
      ],
      "explanation": "-ch bilan tugagan fe'llarga -es qo'shiladi: watch → watches."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: My brother ___ at school every day.",
+     "options": [
+      "studys",
+      "study",
+      "studying",
+      "studies"
+     ],
+     "correctIndex": 3,
+     "explanation": "Undosh + y: study → studies (he / she / it)."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: We ___ in Tashkent.",
+     "options": [
+      "lives",
+      "are live",
+      "live",
+      "living"
+     ],
+     "correctIndex": 2,
+     "explanation": "we bilan fe'lning o'zi ishlatiladi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: She ___ two sisters.",
+     "options": [
+      "is have",
+      "haves",
+      "have",
+      "has"
+     ],
+     "correctIndex": 3,
+     "explanation": "have fe'li he / she / it bilan has bo'ladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`They play football.` gapining inkor shakli qaysi?",
+     "options": [
+      "They aren't play football.",
+      "They don't play football.",
+      "They not play football.",
+      "They doesn't play football."
+     ],
+     "correctIndex": 1,
+     "explanation": "they bilan don't ishlatiladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "`Does he work here?` savoliga to'g'ri qisqa javob qaysi?",
+     "options": [
+      "Yes, he do.",
+      "Yes, he is.",
+      "Yes, he does.",
+      "Yes, he works."
+     ],
+     "correctIndex": 2,
+     "explanation": "Does bilan berilgan savolga does bilan javob beriladi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "`always` so'zi qaysi gapda to'g'ri joyda turibdi?",
+     "options": [
+      "I drink tea I always.",
+      "I drink always tea.",
+      "Always drink I tea.",
+      "I always drink tea."
+     ],
+     "correctIndex": 3,
+     "explanation": "Bunday so'zlar odatda fe'ldan oldin turadi."
+    },
+    {
+     "id": "q12",
+     "type": "true_false",
+     "prompt": "`She doesn't likes fish.` gapi to'g'ri.",
+     "correctIndex": 1,
+     "explanation": "doesn't dan keyin fe'lga -s qo'shilmaydi: She doesn't like fish."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gap umumiy haqiqatni bildiradi?",
+     "options": [
+      "I get up at 7.",
+      "She likes music.",
+      "We live in Bukhara.",
+      "The sun rises in the east."
+     ],
+     "correctIndex": 3,
+     "explanation": "Quyoshning sharqdan chiqishi har doim to'g'ri fakt. Qolganlari odat, yoqtirish va doimiy holat."
+    },
+    {
+     "id": "q14",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Where ___ you live?",
+     "options": [
+      "do",
+      "is",
+      "does",
+      "are"
+     ],
+     "correctIndex": 0,
+     "explanation": "you bilan do ishlatiladi."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`go` fe'lining he/she/it shaklini yozing (He ___ to school).",
+     "acceptedAnswers": [
+      "goes"
+     ],
+     "explanation": "-o bilan tugagan fe'lga -es qo'shiladi: go → goes."
     }
    ]
   },
   "content": "## Present Simple qachon ishlatiladi?\n\n**Present Simple** (oddiy hozirgi zamon) quyidagi holatlarda ishlatiladi:\n\n1. **Odatlar va takrorlanadigan ishlar:**\n   > I **get up** at 7 every day. *(Men har kuni soat 7 da turaman.)*\n2. **Doimiy holatlar:**\n   > We **live** in Tashkent. *(Biz Toshkentda yashaymiz.)*\n3. **Umumiy haqiqatlar va faktlar:**\n   > The sun **rises** in the east. *(Quyosh sharqdan chiqadi.)*\n4. **Yoqtirish va fikrlar:**\n   > I **like** pizza. She **loves** music.\n\nO'zbek tilida bu ko'pincha **-aman, -asan, -adi** shakllariga to'g'ri keladi: o'ynayman, o'qiydi, yashaymiz.\n\n## Tasdiq gap\n\n| Olmosh | Fe'l | Misol |\n| --- | --- | --- |\n| I / you / we / they | fe'lning o'zi | I **play** football. |\n| he / she / it | fe'l + **s** | He **plays** football. |\n\nEng muhim qoida: **he, she, it** bilan fe'lga **-s** qo'shiladi.\n\n> I work. You work. We work. They work.\n>\n> He work**s**. She work**s**. It work**s**.\n\nIsm bo'lsa ham: *Aziz play**s** chess.* *My mother cook**s** every day.*\n\n### -s qo'shish qoidalari\n\n| Qoida | Misol |\n| --- | --- |\n| Odatda **-s** | read → read**s**, like → like**s** |\n| -s, -sh, -ch, -x, -o bilan tugasa — **-es** | watch → watch**es**, go → go**es**, do → do**es** |\n| Undosh + y — **y → ies** | study → stud**ies**, fly → fl**ies** |\n| Unli + y — oddiy **-s** | play → play**s** |\n| Noto'g'ri fe'l | have → **has** |\n\n## Inkor gap: don't / doesn't\n\n| Olmosh | Inkor | Misol |\n| --- | --- | --- |\n| I / you / we / they | **don't** + fe'l | I **don't like** fish. |\n| he / she / it | **doesn't** + fe'l | She **doesn't like** fish. |\n\n`don't` = do not, `doesn't` = does not.\n\n⚠️ **doesn't** dan keyin fe'lga **-s qo'shilmaydi**, chunki `-s` allaqachon **does** ga o'tgan:\n\n- ❌ She doesn't like**s** fish.\n- ✅ She doesn't **like** fish.\n\n## So'roq gap: Do / Does\n\n| Olmosh | So'roq | Misol |\n| --- | --- | --- |\n| I / you / we / they | **Do** + olmosh + fe'l? | **Do** you **speak** English? |\n| he / she / it | **Does** + olmosh + fe'l? | **Does** he **speak** English? |\n\nBu yerda ham **Does** bilan fe'lga -s qo'shilmaydi: `Does he speaks?` — xato.\n\n### Qisqa javoblar\n\n| Savol | Ha | Yo'q |\n| --- | --- | --- |\n| Do you like music? | Yes, I **do**. | No, I **don't**. |\n| Does she play chess? | Yes, she **does**. | No, she **doesn't**. |\n| Do they live here? | Yes, they **do**. | No, they **don't**. |\n\n### So'roq so'zlar bilan\n\n> **Where do** you live? — I live in Fergana.\n>\n> **What does** he do? — He is a doctor. *(U nima ish qiladi?)*\n>\n> **When do** you get up? — At 7 o'clock.\n\n## Vaqt so'zlari\n\nPresent Simple bilan ko'pincha quyidagi so'zlar ishlatiladi:\n\n| So'z | Ma'nosi |\n| --- | --- |\n| always | doim |\n| usually | odatda |\n| often | tez-tez |\n| sometimes | ba'zan |\n| never | hech qachon |\n| every day / every week | har kuni / har hafta |\n\nBu so'zlar odatda **fe'ldan oldin** turadi:\n\n> I **always** drink tea in the morning.\n>\n> She **never** eats meat.\n\n## Namuna matn\n\n> My name is Dilshod. I **live** in Samarkand. I **get up** at 6:30 every day. I **go** to school by bus. My sister Madina **studies** at university. She **likes** books and she **reads** a lot. My father **works** in a bank. He **doesn't work** on Sundays. On Sundays we **visit** our grandparents.\n\n## Keng tarqalgan xatolar\n\n1. **-s ni unutish:** `He like football.` → He **likes** football.\n2. **doesn't/does bilan -s:** `She doesn't likes.` → She doesn't **like**. `Does he plays?` → Does he **play**?\n3. **to be va boshqa fe'lni aralashtirish:** `I am play football.` → I **play** football.\n4. **Inkorda not ni o'zi:** `I not like it.` → I **don't** like it.\n5. **have/has:** `She have a cat.` → She **has** a cat.\n\n## Xulosa\n\n- Present Simple — odatlar, doimiy holatlar va faktlar uchun.\n- he / she / it bilan fe'lga **-s** qo'shiladi.\n- Inkor: **don't / doesn't** + fe'l (-s siz).\n- So'roq: **Do / Does** + olmosh + fe'l (-s siz)?\n\n**Tabriklaymiz!** Siz ingliz tilining birinchi poydevorini qo'ydingiz: alifbo, salomlashish, olmoshlar, to be, a/an, ko'plik va Present Simple. Bu bilimlar bilan o'zingiz va kundalik hayotingiz haqida oddiy gaplar tuza olasiz.\n",
-  "exercises": "1. Fe'lni to'g'ri shaklda yozing: She (watch) TV every evening. They (live) in Bukhara. My brother (study) at school. He (have) two sisters. I (go) to the gym on Mondays.\n2. Inkor va so'roq shaklga o'tkazing: *He plays the piano. We like football. She speaks French.*\n3. Kun tartibingiz haqida 8 gapdan iborat matn yozing: qachon turasiz, nima yeysiz, qanday borasiz, nima qilasiz. Kamida 3 ta vaqt so'zidan foydalaning.\n4. Oila a'zolaringizdan biri haqida 5 ta gap yozing. he/she bilan **-s** qo'shishni unutmang!"
+  "exercises": "1. Fe'lni to'g'ri shaklda yozing: She (watch) TV every evening. They (live) in Bukhara. My brother (study) at school. He (have) two sisters. I (go) to the gym on Mondays.\n2. Inkor va so'roq shaklga o'tkazing: *He plays the piano. We like football. She speaks French.*\n3. Kun tartibingiz haqida 8 gapdan iborat matn yozing: qachon turasiz, nima yeysiz, qanday borasiz, nima qilasiz. Kamida 3 ta vaqt so'zidan foydalaning.\n4. Oila a'zolaringizdan biri haqida 5 ta gap yozing. he/she bilan **-s** qo'shishni unutmang!\n5. Fe'llarning he/she/it shaklini yozing: *play, watch, fly, have, do, read, go, wash, carry, buy*.\n6. don't yoki doesn't qo'ying: I ___ eat meat. He ___ speak French. We ___ live here. My cat ___ like milk. They ___ work on Sundays.\n7. Savol tuzing: *(you / like / music)*, *(your father / drive / a car)*, *(they / live / in Bukhara)*, *(where / she / work)*.\n8. Xatolarni tuzating: `He like football.` `I am play chess.` `Does she goes to school?` `I not like tea.` `She have a dog.`\n9. always, usually, often, sometimes, never so'zlarining har biri bilan o'zingiz haqingizda bittadan gap yozing.\n10. Ingliz tiliga tarjima qiling: *U (qiz bola) har kuni kitob o'qiydi. Biz go'sht yemaymiz. Siz ingliz tilida gapirasizmi? Otam bankda ishlaydi.*\n11. Darsdagi namuna matnni do'stingiz haqida, **he** yoki **she** bilan qayta yozing."
  },
  {
   "id": "en-present-continuous",
@@ -5298,11 +7118,105 @@ export const LESSONS: RawLesson[] = [
       "lying"
      ],
      "explanation": "-ie bilan tugagan fe'llarda bu harflar o'rniga y yoziladi: lie → lying, die → dying."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Look! It ___.",
+     "options": [
+      "snows",
+      "are snowing",
+      "snowing",
+      "is snowing"
+     ],
+     "correctIndex": 3,
+     "explanation": "Look! so'zi ish ayni paytda bo'layotganini ko'rsatadi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`run` fe'lining -ing shakli qaysi?",
+     "options": [
+      "runing",
+      "running",
+      "runeing",
+      "runs"
+     ],
+     "correctIndex": 1,
+     "explanation": "Bitta unli va bitta undosh bilan tugagan qisqa fe'lda undosh ikkilanadi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`They are sleeping.` gapining inkor shakli qaysi?",
+     "options": [
+      "They aren't sleeping.",
+      "They don't sleeping.",
+      "They isn't sleeping.",
+      "They not are sleeping."
+     ],
+     "correctIndex": 0,
+     "explanation": "are dan keyin not qo'shiladi: aren't."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: What ___ you doing?",
+     "options": [
+      "does",
+      "are",
+      "is",
+      "do"
+     ],
+     "correctIndex": 1,
+     "explanation": "you bilan are ishlatiladi: What are you doing?"
+    },
+    {
+     "id": "q11",
+     "type": "true_false",
+     "prompt": "`I'm knowing the answer.` gapi to'g'ri.",
+     "correctIndex": 1,
+     "explanation": "know holat fe'li: I know the answer."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gap vaqtinchalik vaziyatni bildiradi?",
+     "options": [
+      "My cousin is living with us at the moment.",
+      "My cousin lives in Bukhara.",
+      "Water boils at 100°C.",
+      "I get up at 7 every day."
+     ],
+     "correctIndex": 0,
+     "explanation": "at the moment: hozircha, vaqtincha."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "\"Men hozir choy ichyapman\" gapining tarjimasi qaysi?",
+     "options": [
+      "I drinking tea now.",
+      "I drink tea now every day.",
+      "I'm drinking tea now.",
+      "I'm drink tea now."
+     ],
+     "correctIndex": 2,
+     "explanation": "Hozir bo'layotgan ish: am + drinking."
+    },
+    {
+     "id": "q14",
+     "type": "short_answer",
+     "prompt": "`write` fe'lining -ing shaklini yozing.",
+     "acceptedAnswers": [
+      "writing"
+     ],
+     "explanation": "Oxiridagi o'qilmaydigan e tushib qoladi: writing."
     }
    ]
   },
   "content": "## Present Continuous nimani bildiradi?\n\n**Present Continuous** (hozirgi davomli zamon) ish ayni paytda davom etayotganini bildiradi. O'zbek tilida unga **qilyapman, o'qiyapman, ketyapman** kabi shakllar to'g'ri keladi.\n\n> I **am doing** my homework. *(Men uy vazifamni qilyapman.)*\n\nIsh boshlangan, lekin hali tugamagan.\n\n## Yasalishi\n\nGap uch qismdan tuziladi: **ega + am / is / are + fe'l-ing**.\n\n| Ega | Yordamchi fe'l | To'liq shakli | Qisqa shakli |\n| --- | --- | --- | --- |\n| I | **am** | I **am** reading. | I**'m** reading. |\n| he / she / it | **is** | She **is** reading. | She**'s** reading. |\n| you / we / they | **are** | They **are** reading. | They**'re** reading. |\n\n## -ing qo'shimchasining yozilishi\n\n| Qoida | Misol |\n| --- | --- |\n| O'qilmaydigan **e** tushib qoladi | write → writ**ing**, make → mak**ing** |\n| Qisqa fe'l bitta unli va bitta undosh bilan tugasa, oxirgi undosh ikkilanadi | run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing |\n| **ie** o'rniga **y** yoziladi | lie → l**y**ing, die → d**y**ing |\n| Boshqa fe'llar o'zgarmaydi | play → play**ing**, study → study**ing** |\n\nOxirgi undosh **w, x, y** bo'lsa, u ikkilanmaydi: snow → snowing, fix → fixing, play → playing.\n\n## Inkor gap\n\nInkor shaklida **am, is, are** dan keyin **not** qo'yiladi.\n\n> I**'m not** sleeping. *(Men uxlamayapman.)*\n>\n> He **isn't** sleeping. *(U uxlamayapti.)*\n>\n> They **aren't** sleeping. *(Ular uxlashmayapti.)*\n\n## So'roq gap\n\nSo'roq shaklida **am, is, are** eganing oldiga chiqadi.\n\n> **Is** she **working**? *(U ishlayaptimi?)*\n>\n> What **are** you **doing**? *(Siz nima qilyapsiz?)*\n\nQisqa javoblar: *Yes, I **am**. No, I**'m not**. Yes, she **is**. No, she **isn't**.*\n\n## Qachon ishlatiladi?\n\n### 1. Ayni hozir bo'layotgan ish\n\n> The baby **is sleeping**. *(Chaqaloq uxlayapti.)*\n>\n> Look, it**'s snowing**. *(Qarang, qor yog'yapti.)*\n\nBu ma'noda ko'pincha **now** (hozir), **at the moment** (ayni paytda), **look** (qarang), **listen** (tinglang) so'zlari uchraydi.\n\n### 2. Vaqtinchalik ish yoki vaziyat\n\n> I**'m reading** a great book this week. *(Bu hafta ajoyib kitob o'qiyapman.)*\n>\n> My cousin **is living** with us at the moment. *(Amakivachcham hozircha biz bilan yashayapti.)*\n\nGapirayotgan paytda kitob qo'lda bo'lmasligi mumkin, lekin o'qish hali tugamagan.\n\n### 3. Asta-sekin o'zgarayotgan vaziyat\n\n> It**'s getting** dark. *(Qorong'i tushyapti.)*\n>\n> My English **is getting** better. *(Ingliz tilim yaxshilanyapti.)*\n\n### 4. Kelajakdagi kelishilgan reja\n\n> I**'m meeting** Aziz tomorrow. *(Ertaga Aziz bilan uchrashaman.)*\n\nBu ma'noda odatda vaqt ko'rsatiladi: **tomorrow, tonight, on Sunday**.\n\n## Present Simple bilan farqi\n\n| Present Simple | Present Continuous |\n| --- | --- |\n| Odat, doimiy holat | Ayni paytdagi ish |\n| I **drink** tea every morning. | I**'m drinking** tea now. |\n| Men har kuni ertalab choy ichaman. | Men hozir choy ichyapman. |\n\n## Holat fe'llari\n\nAyrim fe'llar harakatni emas, holatni bildiradi va odatda davomli zamonda ishlatilmaydi.\n\n| Fe'l | Ma'nosi |\n| --- | --- |\n| know | bilmoq |\n| like | yoqtirmoq |\n| want | xohlamoq |\n| understand | tushunmoq |\n| need | kerak bo'lmoq |\n| believe | ishonmoq |\n\n- ✅ I **know** the answer.\n- ❌ I'm knowing the answer.\n\n## Keng tarqalgan xatolar\n\n1. **Yordamchi fe'lni unutish:** `He running very fast.` → He **is** running very fast.\n2. **Undoshni ikkilantirmaslik:** `They are swiming.` → They are swi**mm**ing.\n3. **-ing ni unutish:** `She is work now.` → She is work**ing** now.\n4. **Holat fe'liga -ing qo'shish:** `I'm wanting some water.` → I **want** some water.\n\n## Xulosa\n\n- Yasalishi: **am / is / are + fe'l-ing**.\n- Inkor: **am / is / are + not + fe'l-ing**. So'roq: **am / is / are + ega + fe'l-ing?**\n- Ishlatilishi: ayni paytdagi ish, vaqtinchalik vaziyat, o'zgarish va kelishilgan reja.\n- **know, like, want, understand, need, believe** odatda davomli zamonda ishlatilmaydi.\n",
-  "exercises": "1. Fe'llarning -ing shaklini yozing: *write, run, play, lie, make, sit, study, swim*.\n2. Qavs ichidagi fe'lni Present Continuous'da yozing: Look! It (snow). They (play) football now. I (not / sleep). My sister (read) a book at the moment. What you (do)?\n3. Ingliz tiliga tarjima qiling: *Ular futbol o'ynashyapti. U (qiz bola) hozir uxlamayapti. Siz nima yeyapsiz? Men bu so'zni tushunaman.*\n4. Present Simple yoki Present Continuous'ni tanlang: I (drink) tea every morning. Be quiet, the baby (sleep). She (know) the answer. We (meet) Aziz tomorrow.\n5. Atrofingizda hozir nimalar bo'layotgani haqida beshta gap yozing. Masalan: *A man is walking.*"
+  "exercises": "1. Fe'llarning -ing shaklini yozing: *write, run, play, lie, make, sit, study, swim*.\n2. Qavs ichidagi fe'lni Present Continuous'da yozing: Look! It (snow). They (play) football now. I (not / sleep). My sister (read) a book at the moment. What you (do)?\n3. Ingliz tiliga tarjima qiling: *Ular futbol o'ynashyapti. U (qiz bola) hozir uxlamayapti. Siz nima yeyapsiz? Men bu so'zni tushunaman.*\n4. Present Simple yoki Present Continuous'ni tanlang: I (drink) tea every morning. Be quiet, the baby (sleep). She (know) the answer. We (meet) Aziz tomorrow.\n5. Atrofingizda hozir nimalar bo'layotgani haqida beshta gap yozing. Masalan: *A man is walking.*\n6. Gaplarni so'roq shaklga o'tkazing: *She is working. They are playing football. You are reading.*\n7. Qisqa javob bering: Are you sitting now? Is it raining? Is your teacher speaking? Are your friends playing?\n8. Xatolarni tuzating: `He running.` `They are swiming.` `She is work now.` `I'm wanting some water.`\n9. Ertangi kun uchun 3 ta kelishilgan rejangizni yozing. Masalan: *I'm meeting Aziz tomorrow.*\n10. Har bir fe'l bilan ikkita gap yozing, biri odat, biri hozir haqida: *read, eat, play*."
  },
  {
   "id": "en-past-simple",
@@ -5411,11 +7325,118 @@ export const LESSONS: RawLesson[] = [
       "bought"
      ],
      "explanation": "buy noto'g'ri fe'l, uning o'tgan zamon shakli yod olinadi: buy → bought."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`go` fe'lining Past Simple shakli qaysi?",
+     "options": [
+      "goed",
+      "gone",
+      "goes",
+      "went"
+     ],
+     "correctIndex": 3,
+     "explanation": "go noto'g'ri fe'l: go → went."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: We ___ to Tashkent in 2020.",
+     "options": [
+      "move",
+      "moving",
+      "were move",
+      "moved"
+     ],
+     "correctIndex": 3,
+     "explanation": "in 2020 tugagan vaqt, demak Past Simple: moved."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`stop` fe'lining Past Simple shakli qaysi?",
+     "options": [
+      "stopped",
+      "stoped",
+      "stopt",
+      "stopping"
+     ],
+     "correctIndex": 0,
+     "explanation": "Qisqa fe'lda oxirgi undosh ikkilanadi: stopped."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Where ___ you go yesterday?",
+     "options": [
+      "did",
+      "were",
+      "do",
+      "was"
+     ],
+     "correctIndex": 0,
+     "explanation": "Past Simple da savol did bilan yasaladi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: I ___ tired last night.",
+     "options": [
+      "am",
+      "did",
+      "were",
+      "was"
+     ],
+     "correctIndex": 3,
+     "explanation": "I bilan was ishlatiladi."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "`I saw him.` gapining inkor shakli qaysi?",
+     "options": [
+      "I didn't see him.",
+      "I not saw him.",
+      "I wasn't see him.",
+      "I didn't saw him."
+     ],
+     "correctIndex": 0,
+     "explanation": "didn't dan keyin fe'l asosiy shaklda: see."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "`ago` so'zi qaysi birikmada to'g'ri ishlatilgan?",
+     "options": [
+      "in two days ago",
+      "two ago days",
+      "ago two days",
+      "two days ago"
+     ],
+     "correctIndex": 3,
+     "explanation": "ago vaqt ifodasidan keyin turadi."
+    },
+    {
+     "id": "q14",
+     "type": "true_false",
+     "prompt": "`worked` so'zi oxirida /t/ tovushi eshitiladi.",
+     "correctIndex": 0,
+     "explanation": "k jarangsiz tovush, undan keyin -ed /t/ deb o'qiladi."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`eat` fe'lining Past Simple shaklini yozing.",
+     "acceptedAnswers": [
+      "ate"
+     ],
+     "explanation": "eat → ate noto'g'ri fe'l, yod olinadi."
     }
    ]
   },
   "content": "## Past Simple nimani bildiradi?\n\n**Past Simple** (oddiy o'tgan zamon) o'tmishda bo'lib, **tugagan** ishni bildiradi.\n\n> I **watched** a film yesterday. *(Kecha men film ko'rdim.)*\n\nIsh ham, uning vaqti ham tugagan.\n\n## Yasalishi\n\nIngliz tilida fe'llar ikki guruhga bo'linadi:\n\n- **to'g'ri fe'llar** (regular verbs): o'tgan zamonda **-ed** qo'shiladi;\n- **noto'g'ri fe'llar** (irregular verbs): o'tgan zamon shakli yod olinadi.\n\nShakl barcha egalar uchun bir xil: I **worked**, he **worked**, they **worked**.\n\n### -ed qo'shimchasining yozilishi\n\n| Qoida | Misol |\n| --- | --- |\n| Odatda **-ed** | work → work**ed**, watch → watch**ed** |\n| **e** bilan tugasa, faqat **-d** | live → live**d** |\n| Undosh + y: **y** o'rniga **i** | study → stud**ied** |\n| Unli + y: o'zgarmaydi | play → play**ed** |\n| Qisqa fe'l bitta unli va bitta undosh bilan tugasa, oxirgi undosh ikkilanadi | stop → sto**pp**ed |\n\n### -ed qo'shimchasining talaffuzi\n\n| Talaffuz | Qachon | Misol |\n| --- | --- | --- |\n| /t/ | jarangsiz tovushdan keyin | worked, watched, stopped, washed |\n| /d/ | jarangli tovushdan keyin | played, lived, moved |\n| /id/ | faqat **t** yoki **d** tovushidan keyin | wanted, needed |\n\n⚠️ *worked* so'zi \"uorkid\" emas, \"uorkt\" kabi o'qiladi: ortiqcha **i** tovushi qo'shilmaydi.\n\n### Eng ko'p ishlatiladigan noto'g'ri fe'llar\n\n| Fe'l | Past Simple | Ma'nosi |\n| --- | --- | --- |\n| go | **went** | bormoq |\n| see | **saw** | ko'rmoq |\n| eat | **ate** | yemoq |\n| buy | **bought** | sotib olmoq |\n| have | **had** | ega bo'lmoq |\n| do | **did** | qilmoq |\n| come | **came** | kelmoq |\n| take | **took** | olmoq |\n| make | **made** | yasamoq |\n| get | **got** | olmoq, erishmoq |\n\n> I **went** to school. *(Men maktabga bordim.)*\n\nKuniga beshtadan yangi fe'l yodlash tavsiya etiladi.\n\n## Inkor gap: didn't\n\n**Ega + didn't + fe'lning asosiy shakli**\n\n> I **didn't watch** TV. *(Men televizor ko'rmadim.)*\n>\n> She **didn't go**. *(U bormadi.)*\n\n⚠️ **didn't** dan keyin fe'l asosiy shaklda turadi:\n\n- ❌ didn't watched, didn't went\n- ✅ didn't **watch**, didn't **go**\n\n## So'roq gap: did\n\n**Did + ega + fe'lning asosiy shakli?**\n\n> **Did** you **see** Malika? *(Siz Malikani ko'rdingizmi?)* — Yes, I **did**. / No, I **didn't**.\n\nSo'roq so'zi **did** dan oldin keladi:\n\n> **Where did** you go? *(Siz qayerga bordingiz?)*\n>\n> **What did** you eat? *(Siz nima yedingiz?)*\n\nUchta shaklni solishtiring:\n\n| Darak | Inkor | So'roq |\n| --- | --- | --- |\n| I watch**ed**. | I **didn't** watch. | **Did** you watch? |\n\n## To be: was va were\n\n| Ega | Shakl | Misol |\n| --- | --- | --- |\n| I / he / she / it | **was** | I **was** tired. *(Men charchagan edim.)* |\n| you / we / they | **were** | They **were** at home. *(Ular uyda edilar.)* |\n\n**To be** bilan **did** ishlatilmaydi:\n\n> I **wasn't** tired. **Were** you at home?\n\n## Qachon ishlatiladi?\n\n### 1. O'tmishda bir marta bo'lib tugagan ish\n\n> We **moved** to Tashkent in 2020. *(Biz 2020-yilda Toshkentga ko'chib keldik.)*\n\n### 2. Ketma-ket bo'lgan ishlar\n\n> I **got up**, **washed** my face and **had** breakfast. *(Men turdim, yuzimni yuvdim va nonushta qildim.)*\n\n### 3. O'tmishdagi odat\n\n> When I **was** little, I **played** outside every day. *(Kichkinaligimda har kuni ko'chada o'ynardim.)*\n\n## Vaqt so'zlari\n\n| So'z | Ma'nosi |\n| --- | --- |\n| yesterday | kecha |\n| last week | o'tgan hafta |\n| in 2020 | 2020-yilda |\n| two days **ago** | ikki kun oldin |\n\n**Ago** vaqt ifodasidan **keyin** qo'yiladi: two days ago.\n\n## Namuna matn\n\n> Last Sunday I **went** to the bazaar with my grandfather. We **bought** a big watermelon. It **was** very heavy. We **didn't walk** home. We **took** a taxi.\n\n*O'tgan yakshanba men bobom bilan bozorga bordim. Biz katta tarvuz sotib oldik. U juda og'ir edi. Biz uyga piyoda qaytmadik. Taksiga o'tirdik.*\n\n## Keng tarqalgan xatolar\n\n1. **didn't dan keyin o'tgan zamon shakli:** `She didn't went to school.` → She didn't **go** to school.\n2. **did dan keyin o'tgan zamon shakli:** `Did you saw the film?` → Did you **see** the film?\n3. **Noto'g'ri fe'lga -ed qo'shish:** `I goed home.` → I **went** home.\n4. **To be bilan did:** `Did you were at home?` → **Were** you at home?\n\n**read** fe'lining yozilishi o'zgarmaydi, lekin o'tgan zamonda \"red\" deb o'qiladi: I **read** a book yesterday.\n\n## Xulosa\n\n- Past Simple o'tmishda tugagan ishni bildiradi.\n- Darak: fe'lning o'tgan zamon shakli (**worked, went**).\n- Inkor: **didn't** + asosiy shakl. So'roq: **Did** + ega + asosiy shakl?\n- To be: **was / were**, did ishlatilmaydi.\n",
-  "exercises": "1. Fe'llarning Past Simple shaklini yozing: *work, live, study, play, stop, go, see, buy, take, make*.\n2. -ed talaffuziga qarab uch guruhga ajrating (/t/, /d/, /id/): *worked, played, wanted, watched, needed, lived, stopped*.\n3. Inkor va so'roq shaklga o'tkazing: *She went to school. They were at home. He bought a phone.*\n4. Ingliz tiliga tarjima qiling: *Kecha men kitob o'qidim. U (o'g'il bola) kelmadi. Siz nima sotib oldingiz? Biz uyda edik.*\n5. Kechagi kuningiz haqida oltita gap yozing. Ulardan kamida bittasi inkor gap bo'lsin."
+  "exercises": "1. Fe'llarning Past Simple shaklini yozing: *work, live, study, play, stop, go, see, buy, take, make*.\n2. -ed talaffuziga qarab uch guruhga ajrating (/t/, /d/, /id/): *worked, played, wanted, watched, needed, lived, stopped*.\n3. Inkor va so'roq shaklga o'tkazing: *She went to school. They were at home. He bought a phone.*\n4. Ingliz tiliga tarjima qiling: *Kecha men kitob o'qidim. U (o'g'il bola) kelmadi. Siz nima sotib oldingiz? Biz uyda edik.*\n5. Kechagi kuningiz haqida oltita gap yozing. Ulardan kamida bittasi inkor gap bo'lsin.\n6. was yoki were qo'ying: I ___ at home. They ___ tired. It ___ cold. You ___ late. Aziz and Laylo ___ at school.\n7. Savol tuzing: *(you / watch / a film / yesterday)*, *(where / she / go)*, *(what / they / eat)*, *(he / be / at home)*.\n8. Xatolarni tuzating: `I goed home.` `She didn't went.` `Did you saw it?` `Did you were at home?` `They was tired.`\n9. Matnni Past Simple'ga o'tkazing: *I get up at 7. I wash my face and have breakfast. I go to school. I see my friends.*\n10. Darsdagi jadvaldan 10 ta noto'g'ri fe'lni yod oling va har biri bilan bittadan gap tuzing.\n11. Vaqt so'zlaridan foydalanib 4 ta gap yozing: *yesterday, last week, in 2024, three days ago*."
  },
  {
   "id": "en-past-continuous",
@@ -5524,11 +7545,79 @@ export const LESSONS: RawLesson[] = [
       "were"
      ],
      "explanation": "they bilan were ishlatiladi: They were sleeping."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: She ___ dinner at seven o'clock last night.",
+     "options": [
+      "cooked at",
+      "is cooking",
+      "was cooking",
+      "were cooking"
+     ],
+     "correctIndex": 2,
+     "explanation": "O'tmishning aniq paytida davom etayotgan ish: she was cooking."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "`They were sleeping.` gapining inkor shakli qaysi?",
+     "options": [
+      "They wasn't sleeping.",
+      "They didn't sleeping.",
+      "They weren't sleeping.",
+      "They not sleeping."
+     ],
+     "correctIndex": 2,
+     "explanation": "were + not = weren't."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: We were playing football when it ___ to rain.",
+     "options": [
+      "was starting",
+      "started",
+      "starting",
+      "starts"
+     ],
+     "correctIndex": 1,
+     "explanation": "Yomg'ir boshlanishi qisqa ish, shuning uchun Past Simple."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Qaysi gapda ikki ish bir vaqtda davom etgan?",
+     "options": [
+      "While my mother was cooking, I was doing my homework.",
+      "When the teacher came in, we stood up.",
+      "I was sleeping when the phone rang.",
+      "I got up and washed my face."
+     ],
+     "correctIndex": 0,
+     "explanation": "Ikkala qismda ham Past Continuous ishlatilgan."
+    },
+    {
+     "id": "q11",
+     "type": "true_false",
+     "prompt": "`when` bog'lovchisidan keyin odatda qisqa ish keladi.",
+     "correctIndex": 0,
+     "explanation": "I was walking home when I met Jasur: uchrashish qisqa ish."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Bo'sh joyni to'ldiring: What ___ you doing at eight o'clock? (bitta so'z)",
+     "acceptedAnswers": [
+      "were"
+     ],
+     "explanation": "you bilan were ishlatiladi."
     }
    ]
   },
   "content": "## Past Continuous nimani bildiradi?\n\n**Past Continuous** (o'tgan davomli zamon) o'tmishning ma'lum bir paytida **davom etayotgan** ishni bildiradi. O'zbek tilida unga **qilayotgan edim, o'qiyotgan edim** kabi shakllar to'g'ri keladi.\n\n> At eight o'clock last night, I **was doing** my homework. *(Kecha kechqurun soat sakkizda men uy vazifamni qilayotgan edim.)*\n\nIsh sakkizdan oldin boshlangan va o'sha paytda davom etayotgan edi.\n\n## Yasalishi\n\n**Ega + was / were + fe'l-ing**\n\n| Ega | Yordamchi fe'l | Misol |\n| --- | --- | --- |\n| I / he / she / it | **was** | I **was reading**. She **was cooking**. |\n| you / we / they | **were** | They **were sleeping**. |\n\n### Inkor gap\n\n> I **wasn't sleeping**. *(Men uxlamayotgan edim.)*\n>\n> They **weren't sleeping**. *(Ular uxlamayotgan edilar.)*\n\n### So'roq gap\n\n**was** yoki **were** eganing oldiga chiqadi.\n\n> **Were** you **sleeping**? *(Siz uxlayotganmidingiz?)* — Yes, I **was**. / No, I **wasn't**.\n>\n> What **were** you **doing** at eight o'clock? *(Siz soat sakkizda nima qilayotgan edingiz?)*\n\n## Qachon ishlatiladi?\n\n### 1. O'tmishning aniq bir paytida davom etayotgan ish\n\n> She **was reading** at five o'clock. *(Soat beshda u kitob o'qiyotgan edi.)*\n\n### 2. Davom etayotgan ish va uni bo'lgan qisqa ish\n\nUzun ish **Past Continuous** da, qisqa ish **Past Simple** da beriladi.\n\n> I **was having** a shower when the phone **rang**. *(Men dush qabul qilayotganimda telefon jiringladi.)*\n>\n> We **were playing** football when it **started** to rain. *(Biz futbol o'ynayotganimizda yomg'ir boshlandi.)*\n\nBuni sxema shaklida tasavvur qiling: uzun chiziq Past Continuous, uning ustidagi nuqta Past Simple.\n\n### 3. Bir vaqtda davom etgan ikki ish\n\n> While my mother **was cooking**, I **was doing** my homework. *(Onam ovqat pishirayotganda, men uy vazifamni qilayotgan edim.)*\n\n### 4. Hikoya boshida vaziyatni tasvirlash\n\n> It **was raining** and the wind **was blowing**. *(Yomg'ir yog'ayotgan va shamol esayotgan edi.)*\n\n## When va while\n\n| Bog'lovchi | Odatda nima oldidan keladi | Misol |\n| --- | --- | --- |\n| **while** | davom etayotgan ish | **While** I was walking home, I met Jasur. |\n| **when** | qisqa ish | I was walking home **when** I met Jasur. |\n\n## Past Simple bilan farqi\n\n| Gap | Ma'nosi |\n| --- | --- |\n| When the teacher came in, we **stood up**. | Avval o'qituvchi kirdi, keyin biz turdik. |\n| When the teacher came in, we **were standing**. | Biz u kirishidan oldin ham tik turgan edik. |\n\nFe'l shakli o'zgarsa, gapning ma'nosi ham o'zgaradi.\n\n## Holat fe'llari\n\n**know, want, like, understand** kabi fe'llar odatda davomli zamonda ishlatilmaydi.\n\n- ✅ I **knew** him. *(Men uni tanir edim.)*\n- ❌ I was knowing him.\n\n## Namuna matn\n\n> Last night I **was sleeping** when I **heard** a strange noise. I **went** to the kitchen. My brother **was looking** for some water.\n\n*Kecha tunda uxlayotganimda g'alati ovoz eshitdim. Oshxonaga bordim. Ukam suv qidirayotgan edi.*\n\n**was sleeping, was looking** davom etayotgan ishlar. **heard, went** esa qisqa, tugagan ishlar.\n\n## Keng tarqalgan xatolar\n\n1. **was va were ni almashtirish:** `We was playing chess.` → We **were** playing chess.\n2. **Qisqa ishni davomli zamonda berish:** `I was watching TV when the light was going out.` → I was watching TV when the light **went out**.\n3. **-ing ni unutish:** `She was read a book.` → She was **reading** a book.\n4. **Holat fe'liga -ing qo'shish:** `I was knowing him.` → I **knew** him.\n\n## Xulosa\n\n- Yasalishi: **was / were + fe'l-ing**.\n- Davom etayotgan uzun ish Past Continuous da, unda bo'lgan qisqa ish Past Simple da beriladi.\n- **while** odatda uzun ish, **when** esa qisqa ish oldidan keladi.\n",
-  "exercises": "1. was yoki were qo'ying: I ___ reading. They ___ playing. She ___ cooking. We ___ watching TV. It ___ raining.\n2. Fe'llarni to'g'ri zamonda yozing: I (have) dinner when the phone (ring). While she (walk) home, she (see) an old friend. They (play) football when it (start) to rain.\n3. Inkor va so'roq shaklga o'tkazing: *He was sleeping. They were listening to music.*\n4. Ingliz tiliga tarjima qiling: *Soat beshda u (qiz bola) kitob o'qiyotgan edi. Ular uxlamayotgan edilar. Men uyga ketayotganimda yomg'ir boshlandi.*\n5. Kecha soat yettida oila a'zolaringiz nima qilayotgani haqida to'rtta gap yozing."
+  "exercises": "1. was yoki were qo'ying: I ___ reading. They ___ playing. She ___ cooking. We ___ watching TV. It ___ raining.\n2. Fe'llarni to'g'ri zamonda yozing: I (have) dinner when the phone (ring). While she (walk) home, she (see) an old friend. They (play) football when it (start) to rain.\n3. Inkor va so'roq shaklga o'tkazing: *He was sleeping. They were listening to music.*\n4. Ingliz tiliga tarjima qiling: *Soat beshda u (qiz bola) kitob o'qiyotgan edi. Ular uxlamayotgan edilar. Men uyga ketayotganimda yomg'ir boshlandi.*\n5. Kecha soat yettida oila a'zolaringiz nima qilayotgani haqida to'rtta gap yozing.\n6. while yoki when qo'ying: I was reading ___ the light went out. ___ we were walking, we saw Aziz. She was sleeping ___ I called.\n7. Xatolarni tuzating: `We was playing chess.` `She was read a book.` `I was knowing him.` `They were sleep.`\n8. Qisqa javob bering: Were you sleeping at ten o'clock last night? Was it raining yesterday evening? Were your friends playing at five?\n9. Ikki gapni bitta gapga birlashtiring: *I was cooking. The phone rang.* / *They were playing. It started to rain.* / *I was walking home. I met my teacher.*\n10. Hikoyaning birinchi 4 gapini yozing. Avval vaziyatni Past Continuous bilan tasvirlang, keyin nima bo'lganini Past Simple bilan ayting."
  },
  {
   "id": "en-present-perfect",
@@ -5637,11 +7726,118 @@ export const LESSONS: RawLesson[] = [
       "written"
      ],
      "explanation": "write, wrote, written."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: She ___ her homework.",
+     "options": [
+      "is finish",
+      "have finished",
+      "has finish",
+      "has finished"
+     ],
+     "correctIndex": 3,
+     "explanation": "she bilan has va fe'lning uchinchi shakli: has finished."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: We have known Aziz ___ five years.",
+     "options": [
+      "ago",
+      "yet",
+      "since",
+      "for"
+     ],
+     "correctIndex": 3,
+     "explanation": "five years davomiylik, shuning uchun for."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "`see` fe'lining uchinchi shakli qaysi?",
+     "options": [
+      "seen",
+      "saw",
+      "sawn",
+      "seed"
+     ],
+     "correctIndex": 0,
+     "explanation": "see, saw, seen."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: Have you ___ eaten sushi?",
+     "options": [
+      "since",
+      "ever",
+      "yet",
+      "ago"
+     ],
+     "correctIndex": 1,
+     "explanation": "ever: \"biror marta, umuman\" degani, tajriba haqidagi savolda ishlatiladi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "`I have lost my keys.` gapidan nima tushuniladi?",
+     "options": [
+      "Kalitlar ertaga yo'qoladi",
+      "Kalitlar hozir ham yo'q",
+      "Kalitlar topilgan",
+      "Kalitlar hech qachon bo'lmagan"
+     ],
+     "correctIndex": 1,
+     "explanation": "Present Perfect hozirgi natijani bildiradi."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "`yet` so'zi qaysi gapda to'g'ri ishlatilgan?",
+     "options": [
+      "Yet I finished have.",
+      "I yet haven't finished.",
+      "I have yet finished it.",
+      "I haven't finished yet."
+     ],
+     "correctIndex": 3,
+     "explanation": "yet inkor va so'roqda, gap oxirida turadi."
+    },
+    {
+     "id": "q13",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: When ___ you go to Bukhara?",
+     "options": [
+      "did",
+      "has",
+      "are",
+      "have"
+     ],
+     "correctIndex": 0,
+     "explanation": "When aniq vaqtni so'raydi, demak Past Simple: did."
+    },
+    {
+     "id": "q14",
+     "type": "true_false",
+     "prompt": "`He has been to London.` gapi u Londonga borib qaytganini bildiradi.",
+     "correctIndex": 0,
+     "explanation": "Hali qaytmagan bo'lsa, has gone deyiladi."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`do` fe'lining uchinchi shaklini yozing.",
+     "acceptedAnswers": [
+      "done"
+     ],
+     "explanation": "do, did, done."
     }
    ]
   },
   "content": "## Present Perfect Simple nimani bildiradi?\n\nO'zbek tilida bu zamonga to'liq mos keladigan yagona shakl yo'q, shuning uchun uning ma'nosini misollar orqali tushunish muhim.\n\n**Present Perfect Simple** o'tmishda bo'lgan, lekin **hozirgi vaqt bilan bog'liq** ishni bildiradi.\n\n> I **have lost** my keys. *(Men kalitlarimni yo'qotib qo'ydim.)*\n\nBu gapda ish qachon bo'lgani emas, uning hozirgi natijasi muhim: hozir kalit yo'q.\n\n## Yasalishi\n\n**Ega + have / has + fe'lning uchinchi shakli**\n\n| Ega | Yordamchi fe'l | To'liq shakli | Qisqa shakli |\n| --- | --- | --- | --- |\n| I / you / we / they | **have** | I **have finished**. | I**'ve** finished. |\n| he / she / it | **has** | She **has finished**. | She**'s** finished. |\n\nBu yerda **she's** shakli **she has** degan ma'noni bildiradi.\n\n### Fe'lning uchinchi shakli\n\nTo'g'ri fe'llarda u **-ed** bilan yasaladi: work, worked, **worked**. Noto'g'ri fe'llarniki yod olinadi:\n\n| 1-shakl | 2-shakl | 3-shakl | Ma'nosi |\n| --- | --- | --- | --- |\n| go | went | **gone** | bormoq |\n| see | saw | **seen** | ko'rmoq |\n| eat | ate | **eaten** | yemoq |\n| do | did | **done** | qilmoq |\n| write | wrote | **written** | yozmoq |\n| be | was / were | **been** | bo'lmoq |\n| lose | lost | **lost** | yo'qotmoq |\n\n### Inkor va so'roq gap\n\n> I **haven't finished**. *(Men tugatmadim.)*\n>\n> She **hasn't called**. *(U qo'ng'iroq qilmadi.)*\n>\n> **Have** you **finished**? *(Siz tugatdingizmi?)* — Yes, I **have**. / No, I **haven't**.\n\n## Qachon ishlatiladi?\n\n### 1. Natijasi hozir sezilib turgan ish\n\n> She **has broken** her arm. *(U qo'lini sindirib olgan. Qo'li hozir ham singan.)*\n>\n> I **have done** my homework. *(Men uy vazifamni bajarib bo'ldim. Vazifa hozir tayyor.)*\n\n### 2. Hayotiy tajriba\n\nBunda ishning aniq vaqti aytilmaydi.\n\n> I **have been** to Samarkand. *(Men Samarqandda bo'lganman.)*\n>\n> **Have** you **ever eaten** sushi? *(Siz hech sushi yeb ko'rganmisiz?)*\n>\n> I **have never seen** the sea. *(Men dengizni hech qachon ko'rmaganman.)*\n\n**never** o'zi inkor ma'nosini beradi, shuning uchun u bilan **not** ishlatilmaydi.\n\n#### Been va gone\n\n| Gap | Ma'nosi |\n| --- | --- |\n| He has **been** to London. | U Londonga borib, qaytib kelgan. |\n| He has **gone** to London. | U Londonga ketgan va hali qaytmagan. |\n\n### 3. O'tmishda boshlanib, hozirgacha davom etayotgan holat\n\n> I **have lived** here for ten years. *(Men bu yerda o'n yildan beri yashayman.)*\n\n| So'z | Nimani bildiradi | Misol |\n| --- | --- | --- |\n| **for** | davomiylik | for ten years, for two hours |\n| **since** | boshlanish vaqti | since 2015, since Monday |\n\n### 4. Just, already, yet\n\n| So'z | Ma'nosi | Misol |\n| --- | --- | --- |\n| **just** | hozirgina | I have **just** eaten. |\n| **already** | allaqachon | I have **already** seen this film. |\n| **yet** | hali (inkor va so'roqda) | I haven't finished **yet**. Have you finished **yet**? |\n\n**just** va **already** odatda have / has dan keyin, **yet** esa gap oxirida turadi.\n\n## Past Simple bilan farqi\n\nIshning o'tmishdagi **aniq vaqti** aytilsa, Present Perfect ishlatilmaydi.\n\n- ❌ I have seen Malika yesterday.\n- ✅ I **saw** Malika **yesterday**.\n\n**yesterday, last week, in 2020, two days ago** kabi so'zlar Past Simple bilan ishlatiladi.\n\n| Gap | Ma'nosi |\n| --- | --- |\n| I **have lost** my keys. | Kalitlar hozir ham yo'q. |\n| I **lost** my keys yesterday. | Bu kecha bo'lgan voqea haqidagi xabar. |\n\n## Namuna suhbat\n\n> — **Have** you ever **been** to Bukhara? *(Siz Buxoroda bo'lganmisiz?)*\n>\n> — Yes, I **have**. *(Ha, bo'lganman.)*\n>\n> — When **did** you **go**? *(Qachon borgansiz?)*\n>\n> — I **went** there last summer. *(O'tgan yozda borganman.)*\n\nBirinchi savol tajriba haqida, shuning uchun Present Perfect ishlatildi. Keyingi savol aniq vaqt haqida, shuning uchun Past Simple ishlatildi.\n\n## Keng tarqalgan xatolar\n\n1. **Hozirgacha davom etayotgan holatga Present Simple:** `I live here since 2015.` → I **have lived** here since 2015.\n2. **Uchinchi shakl o'rniga ikkinchisi:** `She has went home.` → She has **gone** home.\n3. **Aniq o'tgan vaqt bilan Present Perfect:** `I have seen him yesterday.` → I **saw** him yesterday.\n4. **for va since ni almashtirish:** `since ten years` → **for** ten years.\n\n## Xulosa\n\n- Yasalishi: **have / has + fe'lning uchinchi shakli**.\n- Hozirgi natija, hayotiy tajriba va hozirgacha davom etayotgan holatni bildiradi.\n- Aniq o'tgan vaqt aytilsa, **Past Simple** ishlatiladi.\n",
-  "exercises": "1. Fe'llarning uchinchi shaklini yozing: *go, see, eat, do, write, be, lose, work, finish*.\n2. for yoki since qo'ying: ___ Monday, ___ three years, ___ 2018, ___ two hours, ___ last summer.\n3. Present Perfect yoki Past Simple'ni tanlang: I (see) this film yesterday. She (just / eat). We (know) Aziz for five years. They (go) to Bukhara last week.\n4. Ingliz tiliga tarjima qiling: *Men hozirgina non sotib oldim. U (o'g'il bola) hali kelmadi. Biz Azizni besh yildan beri taniymiz. Men kecha film ko'rdim.*\n5. Hayotingizda qilib ko'rgan uchta ish va hech qachon qilmagan uchta ish haqida gap yozing."
+  "exercises": "1. Fe'llarning uchinchi shaklini yozing: *go, see, eat, do, write, be, lose, work, finish*.\n2. for yoki since qo'ying: ___ Monday, ___ three years, ___ 2018, ___ two hours, ___ last summer.\n3. Present Perfect yoki Past Simple'ni tanlang: I (see) this film yesterday. She (just / eat). We (know) Aziz for five years. They (go) to Bukhara last week.\n4. Ingliz tiliga tarjima qiling: *Men hozirgina non sotib oldim. U (o'g'il bola) hali kelmadi. Biz Azizni besh yildan beri taniymiz. Men kecha film ko'rdim.*\n5. Hayotingizda qilib ko'rgan uchta ish va hech qachon qilmagan uchta ish haqida gap yozing.\n6. just, already yoki yet qo'ying: I have ___ eaten (hozirgina). She hasn't called ___. We have ___ seen this film. Have you finished ___?\n7. been yoki gone qo'ying: Aziz isn't here, he has ___ to the shop. I have ___ to Khiva twice. They have ___ home, the room is empty.\n8. Inkor va so'roq shaklga o'tkazing: *She has written a letter. They have arrived. You have done your homework.*\n9. Xatolarni tuzating: `She has went home.` `I live here since 2015.` `I have seen him yesterday.` `since ten years`\n10. Do'stingizga beradigan `Have you ever ...?` bilan boshlanadigan 5 ta savol yozing.\n11. 3 ta gapni juft qilib yozing: avval Present Perfect, keyin Past Simple. Masalan: *I have been to Bukhara. I went there last summer.*"
  },
  {
   "id": "gl-what-is-studying-abroad",
@@ -5745,11 +7941,67 @@ export const LESSONS: RawLesson[] = [
       "Bachelor degree"
      ],
      "explanation": "Bachelor's degree — bakalavr darajasi. Master's degree — magistr darajasi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Ariza topshirishning oxirgi muddati qaysi atama bilan ataladi?",
+     "options": [
+      "Deadline",
+      "Tuition fee",
+      "Foundation year",
+      "Major"
+     ],
+     "correctIndex": 0,
+     "explanation": "Deadline: oxirgi muddat. Tuition fee esa o'qish to'lovi."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "\"Tuition fee\" nima?",
+     "options": [
+      "Kirish imtihoni",
+      "Viza turi",
+      "O'qish uchun to'lov (kontrakt)",
+      "Yotoqxona ijarasi"
+     ],
+     "correctIndex": 2,
+     "explanation": "Tuition fee faqat o'qish to'lovi, yashash xarajatlari alohida."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Xorijda o'qishning qiyinchiliklariga qaysi biri kiradi?",
+     "options": [
+      "Mustaqil hayotga o'rganish",
+      "Yangi til va madaniyatga moslashish",
+      "Xalqaro do'stlar orttirish",
+      "Chet tilini chuqur o'rganish"
+     ],
+     "correctIndex": 1,
+     "explanation": "Moslashish vaqt va sabr talab qiladi. Qolganlari afzalliklar."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "\"Foundation year\" har bir universitetda majburiy.",
+     "correctIndex": 1,
+     "explanation": "Bu ba'zi davlatlardagi tayyorlov yili. U har bir universitetda bo'lmaydi va talablari turlicha."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "\"O'quv yurtiga qabul jarayoni\" ingliz tilida qanday ataladi? (bitta so'z)",
+     "acceptedAnswers": [
+      "admission",
+      "admissions"
+     ],
+     "explanation": "Admission: qabul jarayoni. Application esa arizaning o'zi."
     }
    ]
   },
   "content": "## Xorijda o'qish nima?\n\n**Xorijda o'qish** — o'z davlatingizdan tashqaridagi o'quv yurtida ta'lim olish. Bu universitetda to'liq daraja olish, bir semestrlik almashinuv dasturi yoki qisqa yozgi maktab bo'lishi mumkin.\n\nBu bo'limda asosan **maktabdan keyin xorijiy universitetga kirish**, ya'ni **admission** haqida gaplashamiz.\n\n## Oliy ta'lim bosqichlari\n\n| Bosqich | Inglizcha | Qachon? | Natija |\n| --- | --- | --- | --- |\n| Bakalavriat | Undergraduate | Maktabdan keyin | Bakalavr darajasi (Bachelor's degree) |\n| Magistratura | Graduate / Postgraduate | Bakalavrdan keyin | Magistr darajasi (Master's degree) |\n| Doktorantura | Doctoral | Odatda magistrdan keyin | Fan doktori (PhD) |\n\nHar bir bosqich qancha davom etishi **davlat, universitet va yo'nalishga qarab farq qiladi**. Masalan, bakalavriat ba'zi davlatlarda 3 yil, boshqalarida 4 yil va undan ko'p bo'lishi mumkin. Aniq muddatni har doim tanlagan dasturingizning rasmiy sahifasidan tekshiring.\n\n## Asosiy atamalar lug'ati\n\n| Atama | Ma'nosi |\n| --- | --- |\n| **Admission** | O'quv yurtiga qabul jarayoni |\n| **Abituriyent (applicant)** | Kirish uchun ariza topshirayotgan shaxs |\n| **University** | Universitet — odatda bakalavr, magistr va PhD dasturlariga ega oliy o'quv yurti |\n| **College** | Davlatga qarab turli ma'noda ishlatiladi: AQShda ko'pincha universitet bilan bir xil ma'noda, boshqa joylarda universitet ichidagi bo'linma yoki alohida o'quv yurti |\n| **Major** | Asosiy mutaxassislik: Computer Science, Medicine, Economics |\n| **Program** | Muayyan yo'nalishdagi o'quv dasturi |\n| **Foundation year** | Ba'zi davlatlarda universitetga tayyorlov yili. U har bir universitetda bo'lmaydi va talablari turlicha |\n| **Application** | Ariza: universitetga yuboriladigan hujjatlar to'plami |\n| **Deadline** | Ariza topshirishning oxirgi muddati |\n| **Scholarship** | Grant yoki stipendiya: o'qish xarajatlarini qisman yoki to'liq qoplaydigan yordam |\n| **Tuition fee** | O'qish uchun to'lov (kontrakt) |\n\n## Afzalliklari\n\n- Xalqaro darajadagi ta'lim va tadqiqot imkoniyatlari.\n- Chet tilini kundalik hayotda chuqur o'rganish.\n- Turli davlatlardan kelgan odamlar bilan tanishish va xalqaro tarmoq (networking).\n- Mustaqil hayotga o'rganish: pul, vaqt va o'qishni o'zi boshqarish.\n\n## Qiyinchiliklari (ularni ham bilish kerak)\n\n- **Xarajatlar.** O'qish va yashash ancha qimmat bo'lishi mumkin. Grantlar bor, lekin ular kafolatlanmagan va raqobat yuqori.\n- **Tayyorgarlik vaqti.** Hujjatlar, testlar va arizalar uchun ko'pincha bir-ikki yil oldin tayyorlanishni boshlash kerak.\n- **Moslashish.** Yangi til, iqlim, ovqat va madaniyat. Oiladan uzoqda yashash.\n- **Hujjatlar va qoidalar.** Viza, tibbiy sug'urta, ro'yxatdan o'tish kabi masalalar.\n\nXorijda o'qish — **yagona to'g'ri yo'l emas**. O'zbekistonda ham kuchli universitetlar va xalqaro dasturlar mavjud. Muhimi — o'zingizga mos maqsadni ongli tanlash.\n\n## Muhim tamoyil: talablar har xil\n\nBu kursda biz **aniq talab, ball yoki muddatlarni yozmaymiz**. Sababi:\n\n- talablar har bir davlat, universitet va hatto dasturda farq qiladi;\n- ular har yili o'zgarishi mumkin;\n- eskirgan ma'lumot asosida qaror qabul qilish xavfli.\n\nBiz sizga **qanday o'ylash va qayerdan tekshirishni** o'rgatamiz. Aniq ma'lumotni esa doim **rasmiy manbadan** oling. Bu haqda alohida dars bor.\n\n## Xulosa\n\n- Oliy ta'lim bosqichlari: bakalavriat → magistratura → doktorantura.\n- Admission — qabul jarayoni, application — ariza, deadline — oxirgi muddat.\n- Xorijda o'qishning afzalliklari ham, qiyinchiliklari ham bor.\n- Aniq talablar har xil va o'zgarib turadi, ularni har doim rasmiy saytdan tekshiring.\n",
-  "exercises": "1. Yuqoridagi lug'atdan 10 ta atamani yodlang va har biriga o'z so'zlaringiz bilan izoh yozing.\n2. Sizni qaysi yo'nalish (major) qiziqtiradi? 2–3 ta variantni yozing va nima uchun qiziqtirishini tushuntiring.\n3. Xorijda o'qishning siz uchun eng muhim 3 ta afzalligi va eng katta 3 ta qiyinchiligini yozing.\n4. Oila a'zolaringiz bilan suhbatlashing: ular sizning rejangiz haqida nima deb o'ylashadi?"
+  "exercises": "1. Yuqoridagi lug'atdan 10 ta atamani yodlang va har biriga o'z so'zlaringiz bilan izoh yozing.\n2. Sizni qaysi yo'nalish (major) qiziqtiradi? 2–3 ta variantni yozing va nima uchun qiziqtirishini tushuntiring.\n3. Xorijda o'qishning siz uchun eng muhim 3 ta afzalligi va eng katta 3 ta qiyinchiligini yozing.\n4. Oila a'zolaringiz bilan suhbatlashing: ular sizning rejangiz haqida nima deb o'ylashadi?\n5. Oliy ta'limning uch bosqichini tartib bilan, o'zbekcha va inglizcha nomi bilan yozing.\n6. Quyidagi juftliklarning farqini bir gapdan tushuntiring: admission va application, major va program, tuition fee va scholarship.\n7. Bitta davlatni tanlang va o'sha yerdagi biror universitetda bakalavriat necha yil davom etishini rasmiy saytdan toping. Havola va sanani yozing.\n8. O'zbekistondagi va xorijdagi o'qishni o'zingiz uchun 4 ta belgi bo'yicha solishtiring, masalan til, xarajat, masofa, yo'nalish.\n9. Xorijda o'qiyotgan yoki o'qib kelgan tanishingizga beradigan 5 ta savol tayyorlang.\n10. Nega bu kursda aniq ball va muddatlar yozilmaydi? O'z so'zlaringiz bilan 2–3 gapda tushuntiring."
  },
  {
   "id": "gl-application-roadmap",
@@ -5851,11 +8103,92 @@ export const LESSONS: RawLesson[] = [
       "deadline"
      ],
      "explanation": "Deadline — oxirgi muddat. Undan kechiktirilgan arizalar odatda ko'rib chiqilmaydi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Talabalik vizasiga qachon hujjat topshiriladi?",
+     "options": [
+      "Universitet tanlashdan oldin",
+      "Universitetga qabul qilingandan keyin",
+      "Til testidan oldin",
+      "Birinchi semestrdan keyin"
+     ],
+     "correctIndex": 1,
+     "explanation": "Avval universitetdan qabul javobi kelishi kerak, viza undan keyingi bosqich."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Tavsiyanomani kim yozadi?",
+     "options": [
+      "Sizni biladigan o'qituvchi",
+      "Test markazi",
+      "Abituriyentning o'zi",
+      "Elchixona xodimi"
+     ],
+     "correctIndex": 0,
+     "explanation": "Tavsiyanoma siz haqingizda boshqa odam, odatda o'qituvchi yozadigan xat."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Motivatsion xatda asosan nima haqida yoziladi?",
+     "options": [
+      "Nega shu yo'nalish va universitetni tanlaganingiz haqida",
+      "Chipta va yotoqxona haqida",
+      "Oilangizning daromadi haqida",
+      "Barcha fanlardan olgan baholaringiz haqida"
+     ],
+     "correctIndex": 0,
+     "explanation": "Baholar transkriptda bo'ladi. Motivatsion xat sizning sababingiz va maqsadingizni ko'rsatadi."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Abituriyent odatda faqat bitta universitetga ariza topshirishi kerak.",
+     "correctIndex": 1,
+     "explanation": "Tajribali abituriyentlar odatda bir nechta universitetga topshiradi, chunki har birining qabul ehtimoli har xil."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Universitet arizaga qanday javob berishi mumkin?",
+     "options": [
+      "Faqat qabul yoki grant",
+      "Qabul, rad yoki kutish ro'yxati",
+      "Viza yoki chipta",
+      "Faqat suhbatga taklif"
+     ],
+     "correctIndex": 1,
+     "explanation": "Natija uch xil bo'lishi mumkin. Ba'zi universitetlar suhbat ham o'tkazadi."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Quyidagi bosqichlarning to'g'ri tartibi qaysi?",
+     "options": [
+      "Talablar → viza → maqsad → ariza",
+      "Ariza → maqsad → viza → talablar",
+      "Maqsad → talablar → ariza → viza",
+      "Viza → ariza → maqsad → talablar"
+     ],
+     "correctIndex": 2,
+     "explanation": "Umumiy yo'l: maqsad, tadqiqot, talablar, testlar, ariza, natija, viza, jo'nash."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Yutuqlar, loyihalar va tajriba yoziladigan hujjatning inglizcha qisqartmasini yozing (2 harf).",
+     "acceptedAnswers": [
+      "CV"
+     ],
+     "explanation": "CV da yutuqlar, olimpiadalar, loyihalar va ko'ngillilik yoziladi."
     }
    ]
   },
   "content": "## Umumiy yo'l xaritasi\n\nHar bir davlat va universitetning o'z qoidalari bor. Lekin ko'p hollarda jarayon taxminan quyidagi bosqichlardan iborat:\n\n```text\n1. Maqsad  →  2. Tadqiqot  →  3. Talablarni o'qish  →  4. Testlar\n                                                           ↓\n8. Jo'nash ←  7. Viza  ←  6. Natija  ←  5. Ariza va hujjatlar\n```\n\nKeling, har birini ko'rib chiqamiz.\n\n## 1. Maqsadni aniqlash\n\nO'zingizga savol bering:\n\n- Qaysi yo'nalish qiziqtiradi? (major)\n- Nima uchun xorijda o'qimoqchiman?\n- Qaysi davlatlar menga mos keladi: til, iqlim, madaniyat, masofa jihatidan?\n- Oilam qanday imkoniyatga ega? Grant kerakmi?\n\nBu savollarga aniq javob bo'lmasa ham, ular haqida o'ylashni boshlang. Fikringiz vaqt o'tib o'zgarishi mumkin, bu normal.\n\n## 2. Universitetlarni o'rganish\n\nBir nechta universitet va dasturni tanlab, ular haqida ma'lumot yig'ing:\n\n- dastur qaysi tilda o'qitiladi;\n- o'qish va yashash taxminan qancha turadi;\n- xalqaro talabalar uchun grantlar bormi;\n- qanday hujjatlar va testlar talab qilinadi.\n\nTajribali abituriyentlar odatda bir emas, **bir nechta universitetga** topshiradi: ba'zilari qiyinroq, ba'zilari ehtimoli yuqoriroq.\n\n## 3. Talablarni rasmiy saytdan o'qish\n\nHar bir dasturning rasmiy sahifasida odatda **\"Admission\"**, **\"Entry requirements\"**, **\"How to apply\"** yoki **\"International students\"** bo'limlari bo'ladi. U yerda:\n\n- akademik talablar;\n- til talablari;\n- kerakli hujjatlar;\n- muddatlar (deadlines);\n- ariza to'lovi bor-yo'qligi\n\nyozilgan bo'ladi. Buni qanday to'g'ri o'qishni alohida darsda o'rganamiz.\n\n## 4. Testlar\n\nKo'pincha **til sertifikati** kerak bo'ladi: IELTS, TOEFL, Duolingo English Test yoki boshqasi. Ba'zi universitetlar qo'shimcha testlar so'raydi, masalan SAT yoki o'zining kirish imtihoni. Qaysi test va qancha ball kerakligi har bir dasturda turlicha.\n\n## 5. Ariza va hujjatlar\n\nAriza paketida ko'pincha quyidagilar bo'ladi. Bu umumiy ro'yxat, aniq talab dasturga bog'liq:\n\n| Hujjat | Nima u? |\n| --- | --- |\n| **Attestat / diplom** | Maktabni tugatganlik haqidagi hujjat |\n| **Transkript** | O'qigan fanlar va baholar ro'yxati |\n| **Til sertifikati** | IELTS, TOEFL, DET va boshqalar natijasi |\n| **Motivatsion xat / esse** | Nima uchun aynan shu yo'nalish va universitetni tanlaganingiz haqida yozma ish |\n| **Tavsiyanoma** | O'qituvchingiz yozgan, siz haqingizdagi xat |\n| **CV / faoliyatlar ro'yxati** | Yutuqlar, olimpiadalar, loyihalar, ko'ngillilik |\n| **Pasport** | Xalqaro pasport nusxasi |\n\nKo'p hujjatlar **ingliz tiliga tarjima** qilinishi va ba'zan rasman tasdiqlanishi kerak bo'ladi. Bu ham vaqt oladi.\n\nBugungi kunda arizalar ko'pincha **onlayn** topshiriladi: universitetning o'z portali yoki umumiy tizim orqali.\n\n## 6. Natija\n\nUniversitet arizani ko'rib chiqib, javob beradi: qabul qilindi, rad etildi yoki kutish ro'yxatiga qo'shildi. Ba'zi universitetlar suhbat (interview) ham o'tkazadi. Qabul bilan birga grant haqida ma'lumot ham kelishi mumkin.\n\n## 7. Viza\n\nQabul qilingandan keyin talabalik vizasiga hujjat topshiriladi. Viza talablari har bir davlatning **rasmiy elchixonasi** yoki immigratsiya sayti orqali tekshiriladi.\n\n## 8. Jo'nash\n\nYashash joyi, chipta, tibbiy sug'urta va boshqa tayyorgarliklar.\n\n## Vaqt nima uchun muhim?\n\nBu bosqichlar ko'pincha **bir yildan ko'proq** vaqt oladi. Masalan, til testiga tayyorlanish bir necha oy, esse yozish bir necha hafta davom etishi mumkin. Shuning uchun:\n\n- **erta boshlang**: 9–10-sinfdan ma'lumot yig'ishni boshlash yaxshi;\n- **jadval tuzing**: har bir universitet uchun muddatlarni yozib boring;\n- **zaxira vaqt qoldiring**: hujjat tayyorlash kutilganidan uzoqroq cho'zilishi mumkin.\n\n## Xulosa\n\n- Umumiy yo'l: maqsad → tadqiqot → talablar → testlar → ariza → natija → viza → jo'nash.\n- Odatiy hujjatlar: attestat, transkript, til sertifikati, esse, tavsiyanoma, CV, pasport.\n- Hujjatlar ro'yxati va muddatlar har bir dasturda farq qiladi.\n- Erta boshlang va jadval tuzing.\n",
-  "exercises": "1. Yuqoridagi 8 bosqichni yodingizdan tartib bilan yozing.\n2. O'zingizni qiziqtirgan bitta xorijiy universitet saytiga kiring va \"Admission\" yoki \"How to apply\" bo'limini toping. U yerda qanday hujjatlar so'ralgan? Ro'yxatini yozing va sahifani qaysi sanada ko'rganingizni belgilang.\n3. Hozir qo'lingizda qaysi hujjatlar bor (pasport, baholar, sertifikatlar) va qaysilari hali yo'q? Ro'yxat tuzing.\n4. O'zingiz uchun oddiy jadval tuzing: keyingi 6 oyda admission bo'yicha qaysi ishlarni qilasiz?"
+  "exercises": "1. Yuqoridagi 8 bosqichni yodingizdan tartib bilan yozing.\n2. O'zingizni qiziqtirgan bitta xorijiy universitet saytiga kiring va \"Admission\" yoki \"How to apply\" bo'limini toping. U yerda qanday hujjatlar so'ralgan? Ro'yxatini yozing va sahifani qaysi sanada ko'rganingizni belgilang.\n3. Hozir qo'lingizda qaysi hujjatlar bor (pasport, baholar, sertifikatlar) va qaysilari hali yo'q? Ro'yxat tuzing.\n4. O'zingiz uchun oddiy jadval tuzing: keyingi 6 oyda admission bo'yicha qaysi ishlarni qilasiz?\n5. Ariza paketidagi 7 ta hujjatni yozing va har biri nima uchun kerakligini bir gapda tushuntiring.\n6. Qaysi hujjatlarni tayyorlash uchun boshqa odam yoki tashkilot kerak bo'ladi? Ro'yxat tuzing.\n7. Ikki universitetning hujjatlar ro'yxatini solishtiring: qaysi hujjatlar bir xil, qaysilari farq qiladi? Havola va sanani yozing.\n8. Tavsiyanoma so'ramoqchi bo'lgan o'qituvchingizni tanlang va undan qanday so'rashingizni yozing.\n9. Motivatsion xat uchun uch savolga 2–3 gapdan javob yozing: nega shu soha, nega shu universitet, keyin nima qilmoqchisiz?\n10. Arizaning oxirgi muddati 15-yanvar deb tasavvur qiling. Ortga sanab, qaysi oyda nima qilishingizni yozing."
  },
  {
   "id": "gl-language-certificates",
@@ -5965,11 +8298,66 @@ export const LESSONS: RawLesson[] = [
       "9"
      ],
      "explanation": "IELTS natijasi 0 dan 9 gacha bo'lgan \"band\" shkalasida beriladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Universitetga kirish uchun odatda IELTS ning qaysi turi kerak bo'ladi?",
+     "options": [
+      "IELTS Academic",
+      "IELTS General Training",
+      "IELTS Writing",
+      "IELTS Listening"
+     ],
+     "correctIndex": 0,
+     "explanation": "Odatda Academic turi so'raladi. Aniq talabni universitet saytidan tekshiring."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Duolingo English Test \"adaptiv\" degani nima?",
+     "options": [
+      "Testni faqat markazda topshirish mumkin",
+      "Testda faqat gapirish tekshiriladi",
+      "Savollar hamma uchun bir xil bo'ladi",
+      "Savollar javobingizga qarab qiyinlashadi yoki osonlashadi"
+     ],
+     "correctIndex": 3,
+     "explanation": "Adaptiv testda keyingi savol oldingi javoblaringizga bog'liq."
+    },
+    {
+     "id": "q8",
+     "type": "true_false",
+     "prompt": "Til sertifikatini juda erta olib qo'ysangiz, ariza vaqtida muddati o'tib qolishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "Ko'p muassasalar natijani faqat cheklangan muddat, ko'pincha bir-ikki yil qabul qiladi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "\"Testsiz sertifikat beramiz\" degan taklif nimaning belgisi?",
+     "options": [
+      "Firibgarlik",
+      "Grant dasturi",
+      "Yangi test turi",
+      "Rasmiy chegirma"
+     ],
+     "correctIndex": 0,
+     "explanation": "Rasmiy test faqat rasmiy markazlarda yoki rasmiy platformada topshiriladi."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "\"Tinglab tushunish\" ko'nikmasi inglizcha qanday ataladi?",
+     "acceptedAnswers": [
+      "Listening"
+     ],
+     "explanation": "To'rt ko'nikma: Listening, Reading, Writing, Speaking."
     }
    ]
   },
   "content": "## Nega til sertifikati kerak?\n\nAgar xorijda ingliz tilida o'qimoqchi bo'lsangiz, universitet bir narsaga ishonch hosil qilishi kerak: **siz ma'ruzalarni tushunasiz, kitoblarni o'qiysiz, esse yozasiz va muhokamalarda qatnasha olasiz**.\n\nBuning eng keng tarqalgan isboti — xalqaro **til sertifikati**.\n\n## To'rt ko'nikma\n\nDeyarli barcha jiddiy til testlari to'rt ko'nikmani tekshiradi:\n\n| Ko'nikma | Ma'nosi | Misol topshiriq |\n| --- | --- | --- |\n| **Listening** | Tinglab tushunish | Audio yozuvni tinglab, savollarga javob berish |\n| **Reading** | O'qib tushunish | Matnni o'qib, savollarga javob berish |\n| **Writing** | Yozish | Berilgan mavzuda kichik insho yozish |\n| **Speaking** | Gapirish | Savollarga og'zaki javob berish |\n\nShuning uchun faqat grammatika yoki so'z yodlash yetarli emas: to'rt ko'nikmani ham rivojlantirish kerak.\n\n## Eng mashhur testlar\n\n### IELTS\n\n- Xalqaro miqyosda keng tan olingan testlardan biri.\n- Universitetga kirish uchun odatda **IELTS Academic** turi kerak bo'ladi. **General Training** turi esa boshqa maqsadlarda ishlatiladi. Qaysi biri kerakligini universitet saytidan tekshiring.\n- Natija **0 dan 9 gacha** bo'lgan **band** shkalasida beriladi.\n\n### TOEFL\n\n- AQShdagi ETS tashkiloti tomonidan o'tkaziladi.\n- Universitetlar uchun asosan **TOEFL iBT** varianti ishlatiladi.\n- Format va ballar tizimi vaqti-vaqti bilan yangilanadi, shuning uchun eng so'nggi ma'lumotni ETS rasmiy saytidan oling.\n\n### Duolingo English Test (DET)\n\n- Onlayn, uydan kompyuter orqali topshiriladi.\n- **Adaptiv** test: savollar javoblaringizga qarab qiyinlashadi yoki osonlashadi.\n- Hamma universitetlar ham DET ni qabul qilavermaydi. Buni albatta tekshiring.\n\nBoshqa testlar ham bor, masalan PTE Academic va Cambridge imtihonlari. Ba'zi universitetlar ma'lum shartlarda sertifikatsiz qabul qilishi ham mumkin. Bularning hammasi **har bir universitetning o'z qarori**.\n\n## Qaysi biri kerakligini qanday bilaman?\n\nBuni siz emas, **universitet** belgilaydi. Quyidagicha harakat qiling:\n\n1. Tanlagan dasturingizning rasmiy sahifasini oching.\n2. **\"English language requirements\"** yoki **\"Entry requirements\"** bo'limini toping.\n3. Quyidagilarni yozib oling:\n   - qaysi testlar qabul qilinadi;\n   - umumiy ball va har bir ko'nikma bo'yicha minimal ball;\n   - natija qancha muddat amal qiladi;\n   - sahifani **qaysi sanada** ko'rganingiz.\n4. Bir nechta universitet uchun shunday jadval tuzing va ularni solishtiring.\n\nKo'p muassasalar natijani faqat **cheklangan muddat** davomida, ko'pincha bir-ikki yil, qabul qiladi. Shuning uchun testni juda erta topshirib qo'ysangiz, ariza vaqtida muddati o'tib qolishi mumkin.\n\n## Tayyorgarlikni qayerdan boshlash kerak?\n\n1. **Avval umumiy ingliz tili.** Agar hozir boshlang'ich darajada bo'lsangiz, darhol test strategiyalariga o'tmang. Avval asosni mustahkamlang: bu platformadagi **English** akademiyasi aynan shunga mo'ljallangan.\n2. **Darajangizni biling.** CEFR darajalari (A1, A2, B1, B2, C1, C2) qayerdaligingizni tushunishga yordam beradi.\n3. **Test formati bilan tanishing.** Rasmiy saytlarda bepul namuna topshiriqlar bor.\n4. **Muntazam mashq qiling.** Kuniga oz-ozdan, lekin har kuni.\n\n⚠️ **Ehtiyot bo'ling:** \"kafolatlangan ball\", \"testsiz sertifikat\" yoki \"tayyor javoblar\" va'da qiladigan xizmatlar — firibgarlik belgisi. Rasmiy test faqat rasmiy markazlarda yoki rasmiy platformada topshiriladi.\n\n## Xulosa\n\n- Til sertifikati dars tilini bilishingizni rasmiy isbotlaydi.\n- Testlar to'rt ko'nikmani tekshiradi: Listening, Reading, Writing, Speaking.\n- Mashhur testlar: IELTS, TOEFL, Duolingo English Test va boshqalar.\n- Qaysi test va qancha ball kerakligini **faqat universitetning rasmiy sahifasidan** bilib oling.\n",
-  "exercises": "1. To'rt ko'nikmadan qaysi biri sizda eng kuchli va qaysi biri eng zaif? Har biri uchun bitta sabab yozing.\n2. Bitta xorijiy universitetning \"English language requirements\" sahifasini toping. Qaysi testlar qabul qilinadi? Sahifani ko'rgan sanangizni yozing.\n3. IELTS va Duolingo English Test rasmiy saytlarida namuna topshiriqlarni toping va bittasini sinab ko'ring.\n4. Ingliz tilini o'rganish uchun haftalik reja tuzing: har kuni 20–30 daqiqa, to'rt ko'nikmani navbatma-navbat mashq qiling."
+  "exercises": "1. To'rt ko'nikmadan qaysi biri sizda eng kuchli va qaysi biri eng zaif? Har biri uchun bitta sabab yozing.\n2. Bitta xorijiy universitetning \"English language requirements\" sahifasini toping. Qaysi testlar qabul qilinadi? Sahifani ko'rgan sanangizni yozing.\n3. IELTS va Duolingo English Test rasmiy saytlarida namuna topshiriqlarni toping va bittasini sinab ko'ring.\n4. Ingliz tilini o'rganish uchun haftalik reja tuzing: har kuni 20–30 daqiqa, to'rt ko'nikmani navbatma-navbat mashq qiling.\n5. To'rt ko'nikmaning har biri uchun uyda bajarsa bo'ladigan bittadan mashq yozing.\n6. IELTS, TOEFL va DET ni jadvalda solishtiring: kim o'tkazadi, qayerda topshiriladi, natija shkalasi. Ma'lumotni rasmiy saytlardan oling.\n7. 3 ta universitet DET ni qabul qiladimi? Har biri uchun javob, havola va sanani yozing.\n8. CEFR bo'yicha hozirgi darajangizni taxmin qiling va nega shunday deb o'ylaganingizni yozing.\n9. Internetda \"kafolatlangan ball\" va'da qilgan e'lonni ko'rdingiz. Uning shubhali ekanini ko'rsatadigan 3 ta belgini yozing.\n10. Arizani kelasi yil topshirmoqchisiz. Testni qaysi oyda topshirish qulay? Natijaning amal qilish muddatini ham hisobga olib tushuntiring."
  },
  {
   "id": "gl-what-is-scholarship",
@@ -6070,11 +8458,94 @@ export const LESSONS: RawLesson[] = [
       "grant"
      ],
      "explanation": "Scholarship — grant yoki stipendiya. Ba'zan grant so'zi ham ishlatiladi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Grant va ta'lim kreditining asosiy farqi nima?",
+     "options": [
+      "Ular orasida farq yo'q",
+      "Grant doim foizi bilan qaytariladi",
+      "Kredit faqat xorijliklarga beriladi",
+      "Grant odatda qaytarilmaydi, kredit qaytariladi"
+     ],
+     "correctIndex": 3,
+     "explanation": "Kredit ko'pincha foizi bilan qaytariladi. Grantning ham shartlari bo'lishi mumkin, ularni o'qish kerak."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "O'qish to'lovi va yashash xarajatlarining katta qismini yoki hammasini qoplaydigan grant qanday ataladi?",
+     "options": [
+      "Full ride / fully funded",
+      "Full tuition",
+      "Partial",
+      "Need-based"
+     ],
+     "correctIndex": 0,
+     "explanation": "Full tuition faqat o'qish to'lovini, full ride esa yashash xarajatlarini ham qamrab oladi."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Abituriyentlar ko'pincha qaysi xarajatni hisobga olishni unutadi?",
+     "options": [
+      "Yashash xarajatlari",
+      "Ariza topshirish muddati",
+      "Kontrakt summasi",
+      "O'qish to'lovi"
+     ],
+     "correctIndex": 0,
+     "explanation": "Yashash joyi, ovqat va sug'urta ham katta summa bo'lishi mumkin."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Ba'zi grantlarda baholarni saqlab turish yoki vatanga qaytib ishlash kabi majburiyatlar bo'ladi.",
+     "correctIndex": 0,
+     "explanation": "Shuning uchun grant shartlarini oxirigacha o'qish kerak."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Grant haqidagi e'lonni qayerdan tekshirish kerak?",
+     "options": [
+      "E'lon ostidagi izohlardan",
+      "E'londagi rasm sifatidan",
+      "Kanal obunachilari sonidan",
+      "Grant beruvchining rasmiy saytidan"
+     ],
+     "correctIndex": 3,
+     "explanation": "Faqat rasmiy sayt ishonchli. Izoh va obunachilar sonini soxtalashtirish mumkin."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "O'quvchi olimpiada g'olibi va bahosi yuqori bo'lgani uchun grant oldi. Bu qaysi tur?",
+     "options": [
+      "Loan",
+      "Merit-based",
+      "Full ride",
+      "Need-based"
+     ],
+     "correctIndex": 1,
+     "explanation": "Merit-based yutuqlar asosida beriladi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Moliyaviy ehtiyojga ko'ra beriladigan grant turini yozing (... -based).",
+     "acceptedAnswers": [
+      "need-based",
+      "need",
+      "need based"
+     ],
+     "explanation": "Need-based: oilaning moliyaviy imkoniyati hisobga olinadi."
     }
    ]
   },
   "content": "## Grant nima?\n\n**Grant** (ingl. *scholarship*, ba'zan *grant*) — o'qish xarajatlarini **qisman yoki to'liq** qoplaydigan, odatda **qaytarilmaydigan** moliyaviy yordam.\n\nGrantni kreditdan farqlash kerak:\n\n| | Grant (scholarship) | Ta'lim krediti (loan) |\n| --- | --- | --- |\n| Qaytariladimi? | Odatda yo'q | Ha, ko'pincha foizi bilan |\n| Kim oladi? | Tanlovdan o'tganlar yoki shartga mos kelganlar | Shartlarga mos kelganlar |\n\nBa'zi grantlarning **majburiyatlari** bo'ladi: masalan, ma'lum baholarni saqlab turish yoki o'qishdan keyin vatanga qaytib ishlash. Shuning uchun shartlarni oxirigacha o'qing.\n\n## O'qish xarajatlari nimalardan iborat?\n\nGrantni tushunish uchun avval xarajatlarni bilish kerak:\n\n- **Tuition fee** — o'qish uchun to'lov (kontrakt);\n- **Yashash joyi** — yotoqxona yoki ijara;\n- **Ovqat va kundalik xarajatlar**;\n- **Tibbiy sug'urta**;\n- **Kitoblar va o'quv materiallari**;\n- **Yo'l xarajatlari** — chipta va transport;\n- **Viza va hujjatlar** uchun to'lovlar.\n\nKo'p abituriyentlar faqat o'qish to'lovini hisoblaydi va yashash xarajatlarini unutadi. Aslida yashash xarajatlari ham juda katta bo'lishi mumkin.\n\n## Grant turlari\n\n### Nima asosida beriladi?\n\n| Turi | Inglizcha | Asosi |\n| --- | --- | --- |\n| Iqtidorga ko'ra | **Merit-based** | Baholar, olimpiadalar, iste'dod, yetakchilik, yutuqlar |\n| Ehtiyojga ko'ra | **Need-based** | Oilaning moliyaviy imkoniyati |\n\nBa'zi grantlar ikkalasini ham hisobga oladi.\n\n### Qancha qoplaydi?\n\n| Turi | Odatda nimani anglatadi |\n| --- | --- |\n| **Partial (qisman)** | Xarajatlarning bir qismi, masalan o'qish to'lovining bir qismi |\n| **Full tuition** | O'qish to'lovini to'liq qoplaydi, lekin yashash xarajatlarini emas |\n| **Full ride / fully funded** | O'qish to'lovi va yashash xarajatlarining katta qismini yoki hammasini qoplaydi |\n\n⚠️ Bu atamalarning aniq ma'nosi har bir grantda farq qilishi mumkin. \"Full\" degan so'zni ko'rib xursand bo'lishdan oldin, **aynan nimalar qoplanishini** rasmiy shartlardan o'qing.\n\n### Kim beradi?\n\n- **Universitetlar** — o'z talabalariga;\n- **Davlatlar** — o'z fuqarolariga yoki xorijlik talabalarga. Masalan, O'zbekistonda **El-yurt umidi** jamg'armasi faoliyat yuritadi, tanlov shartlari uning rasmiy saytida e'lon qilinadi;\n- **Xalqaro tashkilotlar va fondlar**;\n- **Kompaniyalar va xayriya tashkilotlari**.\n\n## Grant olish oson emas, lekin imkonsiz ham emas\n\nRostini aytish kerak: yaxshi grantlar uchun **raqobat yuqori**. Grant odatda quyidagilarni ko'rsatgan abituriyentlarga beriladi:\n\n- yuqori va barqaror baholar;\n- yaxshi til darajasi;\n- o'z sohasiga chuqur qiziqish: olimpiadalar, loyihalar, tadqiqotlar;\n- jamiyatga foyda: ko'ngillilik, tashabbuslar;\n- kuchli va samimiy esse.\n\nBularning hammasi **vaqt** talab qiladi. Shuning uchun grant haqida o'ylayotgan bo'lsangiz, tayyorgarlikni erta boshlang.\n\n## Firibgarlikdan ehtiyot bo'ling!\n\nGrant mavzusida firibgarlar ko'p. Quyidagi belgilarni ko'rsangiz, to'xtang:\n\n- 🚩 **\"Grantni kafolatlaymiz\"** — hech kim grantni kafolatlay olmaydi, qarorni faqat grant beruvchi tashkilot qabul qiladi.\n- 🚩 **\"Grant uchun oldindan to'lov qiling\"** — haqiqiy grantlar odatda grant olish uchun pul talab qilmaydi.\n- 🚩 **Rasmiy saytda hech qanday ma'lumot yo'q**, faqat ijtimoiy tarmoqdagi post bor.\n- 🚩 **\"Tezroq qaror qiling, joy kam qoldi!\"** degan bosim.\n- 🚩 Pasport, karta ma'lumotlari yoki parolni noma'lum shaxslarga yuborishni so'rash.\n\n**Qoida:** har qanday grant haqidagi ma'lumotni **grant beruvchining rasmiy saytidan** tekshiring.\n\n## Xulosa\n\n- Grant — odatda qaytarilmaydigan moliyaviy yordam, kredit esa qaytariladi.\n- Merit-based — yutuqlar uchun, need-based — moliyaviy ehtiyojga ko'ra.\n- Partial, full tuition va full ride — har xil darajada qoplaydi, shartlarni o'qing.\n- Grantni hech kim kafolatlay olmaydi. Oldindan pul so'rash — firibgarlik belgisi.\n",
-  "exercises": "1. Xorijda bir yil o'qish uchun qanday xarajatlar bo'lishini ro'yxat qilib yozing (kamida 6 ta band).\n2. Merit-based va need-based grantlar farqini do'stingizga 2–3 gapda tushuntiring.\n3. Bitta universitetning grantlar sahifasini toping: unda qanday grantlar bor va ular nimalarni qoplaydi? Sahifani ko'rgan sanangizni yozing.\n4. Ijtimoiy tarmoqda \"100% grant kafolati\" degan e'lonni ko'rdingiz. Uning ishonchli yoki ishonchsiz ekanini qanday tekshirasiz? Qadamlarni yozing."
+  "exercises": "1. Xorijda bir yil o'qish uchun qanday xarajatlar bo'lishini ro'yxat qilib yozing (kamida 6 ta band).\n2. Merit-based va need-based grantlar farqini do'stingizga 2–3 gapda tushuntiring.\n3. Bitta universitetning grantlar sahifasini toping: unda qanday grantlar bor va ular nimalarni qoplaydi? Sahifani ko'rgan sanangizni yozing.\n4. Ijtimoiy tarmoqda \"100% grant kafolati\" degan e'lonni ko'rdingiz. Uning ishonchli yoki ishonchsiz ekanini qanday tekshirasiz? Qadamlarni yozing.\n5. Partial, full tuition va full ride grantlarini jadvalda solishtiring: har biri nimani qoplaydi?\n6. O'zingizning merit-based grant uchun kuchli tomonlaringizni yozing. Qaysi birini kuchaytirish kerak?\n7. El-yurt umidi jamg'armasining rasmiy saytini toping. Hozir qaysi dasturlar e'lon qilingan? Sanani yozing.\n8. Bitta grant shartlarini o'qing va undagi majburiyatlarni ajratib yozing.\n9. Darsdagi firibgarlik belgilaridan foydalanib, do'stlaringiz uchun 5 banddan iborat eslatma tuzing.\n10. Grant qoplamaydigan xarajatlar uchun qanday yechimlar bo'lishi mumkin? Kamida 3 ta fikr yozing."
  },
  {
   "id": "gl-official-sources",
@@ -6179,11 +8650,92 @@ export const LESSONS: RawLesson[] = [
       "Admissions requirements"
      ],
      "explanation": "\"Entry requirements\" yoki \"Admission requirements\" — kirish talablari sahifasi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "AQSh universitetlarining saytlari ko'pincha qaysi domen bilan tugaydi?",
+     "options": [
+      ".net",
+      ".com",
+      ".edu",
+      ".ac.uk"
+     ],
+     "correctIndex": 2,
+     "explanation": ".ac.uk Buyuk Britaniyaga xos. Bu qoida hamma davlatda bir xil emas."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Universitet saytida grantlar haqida ma'lumot odatda qaysi bo'limda bo'ladi?",
+     "options": [
+      "Key dates",
+      "Campus map",
+      "Scholarships / Financial aid",
+      "Entry requirements"
+     ],
+     "correctIndex": 2,
+     "explanation": "Entry requirements kirish talablari, Key dates esa muddatlar uchun."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Norasmiy manbadan olingan muddat bilan nima qilish kerak?",
+     "options": [
+      "Umuman e'tibor bermaslik",
+      "Do'stlarga tarqatish",
+      "Rasmiy saytda tekshirish",
+      "Darhol ishonish"
+     ],
+     "correctIndex": 2,
+     "explanation": "Norasmiy manba foydali bo'lishi mumkin, lekin har bir fakt rasmiy manbada tekshiriladi."
+    },
+    {
+     "id": "q9",
+     "type": "true_false",
+     "prompt": "Firibgarlar haqiqiy universitetnikiga o'xshash soxta sayt yaratishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "Shuning uchun domen nomidagi kichik farqlarga ham e'tibor bering."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Vositachi (agent) bilan ishlaganda qaysi ish XATO?",
+     "options": [
+      "Universitetga o'zi ham yozish",
+      "Shaxsiy kabinet parolini unga berish",
+      "Arizani o'zi ham nazorat qilish",
+      "Shartnomani diqqat bilan o'qish"
+     ],
+     "correctIndex": 1,
+     "explanation": "Parolni hech kimga bermang, arizangizni o'zingiz nazorat qiling."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Nega arizani oxirgi kunga qoldirmaslik kerak?",
+     "options": [
+      "Sayt sekinlashishi yoki hujjat yuklanmay qolishi mumkin",
+      "Oxirgi kunda viza berilmaydi",
+      "Oxirgi kunda faqat grant beriladi",
+      "Oxirgi kunda to'lov ikki baravar oshadi"
+     ],
+     "correctIndex": 0,
+     "explanation": "Texnik muammo chiqsa, tuzatishga vaqt qolmaydi."
+    },
+    {
+     "id": "q12",
+     "type": "short_answer",
+     "prompt": "Universitet saytida ko'p beriladigan savollar bo'limi qanday qisqartma bilan yoziladi? (3 harf)",
+     "acceptedAnswers": [
+      "FAQ"
+     ],
+     "explanation": "FAQ: Frequently Asked Questions."
     }
    ]
   },
   "content": "## Nega bu juda muhim?\n\nAdmission'da bitta xato ma'lumot butun yilingizga ta'sir qilishi mumkin:\n\n- muddatni noto'g'ri bilib, arizani kech topshirish;\n- kerakli hujjatni yoki testni o'tkazib yuborish;\n- mavjud bo'lmagan grantga umid bog'lash;\n- firibgarlarga pul berib qo'yish.\n\nShuning uchun eng muhim ko'nikma — **ma'lumotni to'g'ri manbadan olish va tekshirish**.\n\n## Rasmiy va norasmiy manbalar\n\n| Rasmiy manbalar ✅ | Norasmiy manbalar ⚠️ |\n| --- | --- |\n| Universitetning rasmiy sayti | Telegram kanallar, ijtimoiy tarmoqlar |\n| Test tashkilotlarining saytlari (IELTS, ETS, Duolingo) | Forumlar va izohlar |\n| Davlat va elchixona saytlari | Tanishlarning tajribasi |\n| Grant beruvchi tashkilotning sayti | Eski maqolalar va videolar |\n| Rasmiy maslahat markazlari (masalan, EducationUSA) | \"Kafolat\" beradigan vositachilar |\n\nNorasmiy manbalar **foydali bo'lishi mumkin**: ular tajriba, maslahat va motivatsiya beradi. Lekin ulardagi har qanday **fakt** — muddat, ball, to'lov, talab — rasmiy manbada **tekshirilishi** kerak.\n\n## Rasmiy saytni qanday topish mumkin?\n\n1. Universitet nomini to'liq va to'g'ri yozib qidiring.\n2. Domenga e'tibor bering. Ko'p davlatlarda universitet saytlari maxsus domenlarda bo'ladi: AQShda **.edu**, Buyuk Britaniyada **.ac.uk** va hokazo. Lekin bu qoida hamma davlatda bir xil emas.\n3. Reklama ko'rinishidagi birinchi natijalarni emas, universitetning haqiqiy saytini oching.\n4. Shubha bo'lsa, universitet nomini Vikipediya kabi umumiy manbalarda ham tekshirib, rasmiy sayt havolasini solishtiring.\n\n⚠️ Firibgarlar haqiqiy universitetga o'xshash nom va dizayndagi **soxta saytlar** yaratishi mumkin. Domen nomidagi kichik farqlarga ham e'tibor bering.\n\n## Universitet saytida nimani qidirish kerak?\n\nOdatda kerakli ma'lumot quyidagi bo'limlarda bo'ladi:\n\n| Bo'lim nomi | Unda nima bor |\n| --- | --- |\n| **Admissions / Apply** | Ariza topshirish jarayoni |\n| **Entry requirements** | Akademik va til talablari |\n| **International students** | Xorijlik abituriyentlar uchun maxsus ma'lumot |\n| **Deadlines / Key dates** | Muddatlar |\n| **Tuition fees / Costs** | To'lovlar va xarajatlar |\n| **Scholarships / Financial aid** | Grantlar va moliyaviy yordam |\n| **FAQ** | Ko'p beriladigan savollar |\n\nBa'zan ma'lumot **umumiy universitet sahifasida** emas, aniq **dastur (program) sahifasida** bo'ladi. Ikkalasini ham ko'ring.\n\n## Muddatlarni to'g'ri hisoblash\n\nMuddatlar ko'pincha shunday yoziladi: **\"Deadline: 15 January, 11:59 PM (EST)\"**.\n\n- **Sana va soatga** e'tibor bering.\n- **Vaqt mintaqasiga** e'tibor bering: EST, GMT, CET va boshqalar. Toshkent vaqti bilan bu boshqa kun va soat bo'lishi mumkin.\n- **Oxirgi kunga qoldirmang.** Saytlar oxirgi soatlarda sekinlashishi, hujjat yuklashda muammo chiqishi mumkin.\n\n## Ma'lumotni yozib borish odati\n\nHar bir universitet uchun oddiy jadval yuriting:\n\n| Universitet / dastur | Talab | Muddat | Havola | Tekshirilgan sana |\n| --- | --- | --- | --- | --- |\n| ... | ... | ... | ... | ... |\n\n**\"Tekshirilgan sana\"** ustuni juda muhim. Ma'lumot bir necha oy oldin yozilgan bo'lsa, ariza topshirishdan oldin uni **qaytadan tekshiring**.\n\nBu platformadagi darslarda ham faktlar yonida tekshirilgan sana ko'rsatiladi. Lekin har doim rasmiy manbaga qaytib tekshirish odatini saqlang.\n\n## Vositachilar (agentlar) haqida\n\nBa'zi abituriyentlar konsalting kompaniyalari xizmatidan foydalanadi. Bu o'z-o'zidan yomon emas, lekin:\n\n- hech kim **qabulni yoki grantni kafolatlay olmaydi**;\n- shartnoma va to'lovlarni diqqat bilan o'qing;\n- parol va shaxsiy kabinetingizni boshqalarga bermang, arizani o'zingiz nazorat qiling;\n- universitet bilan to'g'ridan-to'g'ri, rasmiy elektron pochta orqali ham bog'lanish mumkin.\n\n## Xulosa\n\n- Faktlarni faqat rasmiy manbalardan oling: universitet, test tashkiloti, davlat saytlari.\n- Universitet saytida Admissions, Entry requirements, Deadlines va Fees bo'limlarini qidiring.\n- Muddatda sana, soat va vaqt mintaqasiga e'tibor bering.\n- Ma'lumotni havolasi va tekshirilgan sanasi bilan yozib boring.\n",
-  "exercises": "1. Bitta xorijiy universitetning rasmiy saytini toping. Domeni qanday? Uni qanday qilib rasmiy sayt deb aniqladingiz?\n2. O'sha saytda \"Entry requirements\" va \"Deadlines\" bo'limlarini toping va yuqoridagi jadvalga o'xshash jadval to'ldiring.\n3. \"15 January, 11:59 PM EST\" Toshkent vaqti bilan qaysi kun va soatga to'g'ri keladi? Vaqt mintaqalari farqini internetdan tekshirib hisoblang.\n4. Telegramda ko'rgan bitta admission haqidagi xabarni tanlang va undagi faktni rasmiy saytda tekshiring. Mos keldimi?"
+  "exercises": "1. Bitta xorijiy universitetning rasmiy saytini toping. Domeni qanday? Uni qanday qilib rasmiy sayt deb aniqladingiz?\n2. O'sha saytda \"Entry requirements\" va \"Deadlines\" bo'limlarini toping va yuqoridagi jadvalga o'xshash jadval to'ldiring.\n3. \"15 January, 11:59 PM EST\" Toshkent vaqti bilan qaysi kun va soatga to'g'ri keladi? Vaqt mintaqalari farqini internetdan tekshirib hisoblang.\n4. Telegramda ko'rgan bitta admission haqidagi xabarni tanlang va undagi faktni rasmiy saytda tekshiring. Mos keldimi?\n5. Quyidagilarni rasmiy va norasmiy manbaga ajrating: elchixona sayti, Telegram kanal, ETS sayti, forum, universitet sayti, tanishning maslahati.\n6. Ikki universitet saytida \"International students\" bo'limini toping. Xorijlik abituriyentlar uchun qanday alohida ma'lumot bor?\n7. Bitta universitetning umumiy sahifasidagi va aniq dastur sahifasidagi talablarni solishtiring. Farq bormi?\n8. GMT, EST va CET vaqt mintaqalarining Toshkent vaqtidan farqini toping va jadval tuzing.\n9. Universitetga savol yuborish uchun qisqa va xushmuomala elektron xat yozing. Savol bitta va aniq bo'lsin.\n10. Bir oy oldin yozib olgan ma'lumotingizni qayta tekshiring: nimadir o'zgarganmi? Yozuvingiz bo'lmasa, bugundan boshlang."
  },
  {
   "id": "gl-school-preparation-plan",
@@ -6283,10 +8835,67 @@ export const LESSONS: RawLesson[] = [
       "xalqaro pasport"
      ],
      "explanation": "Xalqaro pasport ariza, test va viza uchun kerak bo'ladi. Uni oldindan tayyorlab qo'yish yaxshi."
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Computer Science yo'nalishi uchun ayniqsa qaysi maktab fanlari muhim?",
+     "options": [
+      "Biologiya va kimyo",
+      "Musiqa va mehnat",
+      "Tarix va geografiya",
+      "Matematika va informatika"
+     ],
+     "correctIndex": 3,
+     "explanation": "Kelajakdagi yo'nalishga yaqin fanlarga alohida e'tibor bering."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "Ariza uchun qaysi elektron pochta manzili mosroq?",
+     "options": [
+      "superstar777@...",
+      "ism.familiya@...",
+      "kotyonok2010@...",
+      "gamerpro@..."
+     ],
+     "correctIndex": 1,
+     "explanation": "Rasmiy yozishmalarda jiddiy ko'rinishdagi manzil yaxshi taassurot qoldiradi."
+    },
+    {
+     "id": "q8",
+     "type": "true_false",
+     "prompt": "Oilaviy mas'uliyat yoki ish ham faoliyat sifatida inobatga olinishi mumkin.",
+     "correctIndex": 0,
+     "explanation": "Faoliyat faqat to'garak emas: ish va oilaviy mas'uliyat ham sizning tajribangizni ko'rsatadi."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "\"Universitetlarni o'rganish\" maqsadi uchun eng mos haftalik qadam qaysi?",
+     "options": [
+      "Eng mashhurini tanlab, boshqasiga qaramaslik",
+      "Shu hafta viza olish",
+      "Dunyodagi barcha universitetlarni yodlash",
+      "2 ta universitet saytini ko'rib, jadvalga yozish"
+     ],
+     "correctIndex": 3,
+     "explanation": "Haftalik qadam kichik, aniq va bajarsa bo'ladigan bo'lishi kerak."
+    },
+    {
+     "id": "q10",
+     "type": "short_answer",
+     "prompt": "O'quvchilar fan bo'yicha bilimini sinaydigan musobaqa qanday ataladi? (bitta so'z)",
+     "acceptedAnswers": [
+      "olimpiada",
+      "olimpiyada",
+      "olympiad"
+     ],
+     "explanation": "Olimpiadada natija muhim, lekin orttirilgan tajriba undan ham muhimroq."
     }
    ]
   },
   "content": "## Qachon boshlash kerak?\n\nQisqa javob: **qanchalik erta, shunchalik yaxshi**. Lekin kech qoldim deb o'ylamang: hozir qaysi sinfda bo'lsangiz ham, bugundan boshlash mumkin.\n\nQuyida tayyorgarlikning 6 ta asosiy yo'nalishi berilgan. Ular hamma universitetlar uchun bir xil \"talab\" emas, ko'p hollarda foydali bo'ladigan **umumiy poydevor**.\n\n## 1. Baholar\n\nKo'p universitetlar bir necha yillik baholaringizni ko'radi. Shuning uchun:\n\n- baholarni **barqaror** yuqori saqlashga harakat qiling;\n- ayniqsa kelajakdagi yo'nalishingizga yaqin fanlarga e'tibor bering. Masalan, Computer Science uchun matematika va informatika muhim;\n- qiyin fanni tashlab qo'ymang, o'qituvchidan yordam so'rang.\n\n## 2. Ingliz tili\n\nIngliz tilida o'qitiladigan dasturlar uchun ingliz tili — **asosiy kalit**.\n\n- Har kuni oz bo'lsa ham shug'ullaning: 20–30 daqiqa ham yaxshi natija beradi.\n- To'rt ko'nikmani rivojlantiring: tinglash, o'qish, yozish, gapirish.\n- Agar boshlang'ich darajada bo'lsangiz, bu platformadagi **English** akademiyasidan boshlang.\n\n## 3. Sevimli fanga chuqur kirish\n\nUniversitetlar sizning **qiziqishingiz haqiqiy** ekanini ko'rishni xohlaydi:\n\n- maktab dasturidan tashqari o'qing: kitoblar, onlayn kurslar;\n- olimpiadalarda qatnashing, natija muhim, lekin tajriba undan ham muhimroq;\n- o'z loyihangizni boshlang: kichik dastur, tadqiqot, blog, video kanal.\n\nMasalan, dasturlash qiziqtirsa, bu platformadagi **Competitive Programming** va **Computer Science** akademiyalari yaxshi boshlanish bo'ladi.\n\n## 4. Ekstrakurikulyar faoliyat\n\n**Ekstrakurikulyar faoliyat** (extracurricular activities) — darsdan tashqari faoliyat:\n\n- fan to'garaklari va klublar;\n- sport, musiqa, san'at;\n- ko'ngillilik: mahallada yordam, ekologik tadbirlar, kichiklarga dars berish;\n- yetakchilik: maktab tadbirlarini tashkil qilish, klub ochish;\n- ish yoki oilaviy mas'uliyatlar ham inobatga olinishi mumkin.\n\n**Muhim:** ko'p narsada yuzaki qatnashishdan ko'ra, bir nechta sohada **uzoq va chuqur** ishlash qimmatliroq. Sertifikat yig'ish uchun emas, haqiqiy qiziqish uchun tanlang.\n\nFaoliyatlaringizni hozirdan **yozib boring**: nima qildingiz, qachon, qancha vaqt va natijasi nima bo'ldi. Keyin CV va esse yozishda bu juda asqotadi.\n\n## 5. Hujjatlar\n\nBa'zi hujjatlarni tayyorlash vaqt oladi:\n\n- **xalqaro pasport** — testlar, ariza va viza uchun kerak;\n- **baholar va sertifikatlar** nusxalarini tartib bilan saqlang: olimpiada diplomlari, kurs sertifikatlari;\n- elektron pochta: o'zingiz uchun **jiddiy ko'rinishdagi** manzil oching, masalan ism.familiya@...\n\n## 6. Oila bilan reja\n\nXorijda o'qish — butun oila uchun muhim qaror:\n\n- maqsadingiz haqida oilangiz bilan ochiq gaplashing;\n- moliyaviy imkoniyatlarni birga muhokama qiling: grant kerakmi, qancha xarajat qila olasiz;\n- turli variantlarni ko'rib chiqing: turli davlatlar, O'zbekistondagi xalqaro universitetlar, grantli dasturlar.\n\n## Katta maqsadni kichik qadamlarga bo'lish\n\n\"Xorijda o'qiyman\" — katta va qo'rqinchli maqsad. Uni kichik qismlarga bo'ling:\n\n| Katta maqsad | Bu hafta qiladigan kichik qadam |\n| --- | --- |\n| Ingliz tilini yaxshilash | Har kuni 20 daqiqa: 10 ta yangi so'z va 1 ta qisqa audio |\n| Universitetlarni o'rganish | 2 ta universitet saytini ko'rib, jadvalga yozish |\n| Faoliyat | Maktabdagi bitta to'garakka yozilish |\n| Hujjatlar | Barcha sertifikatlarni bitta papkaga yig'ish |\n\nKichik qadamlar muntazam bajarilsa, bir yilda katta natija beradi.\n\n## Xulosa\n\n- Tayyorgarlikning 6 yo'nalishi: baholar, ingliz tili, fan bo'yicha chuqur bilim, faoliyatlar, hujjatlar va oila bilan reja.\n- Chuqurlik va samimiy qiziqish ko'p sonli yuzaki faoliyatdan muhimroq.\n- Faoliyat va yutuqlaringizni hozirdan yozib boring.\n- Katta maqsadni kichik haftalik qadamlarga bo'ling.\n",
-  "exercises": "1. 6 ta yo'nalishning har biri bo'yicha o'zingizga 1 dan 5 gacha baho bering. Qaysi biri eng zaif?\n2. Hozirgacha qatnashgan barcha faoliyatlaringizni yozing: nima, qachon, qancha vaqt, natijasi.\n3. Eng zaif yo'nalishingiz uchun keyingi 4 hafta davomida bajariladigan 4 ta kichik vazifa yozing.\n4. Oilangiz bilan xorijda yoki O'zbekistondagi xalqaro universitetda o'qish rejangiz haqida gaplashing va asosiy fikrlarni yozib qo'ying."
+  "exercises": "1. 6 ta yo'nalishning har biri bo'yicha o'zingizga 1 dan 5 gacha baho bering. Qaysi biri eng zaif?\n2. Hozirgacha qatnashgan barcha faoliyatlaringizni yozing: nima, qachon, qancha vaqt, natijasi.\n3. Eng zaif yo'nalishingiz uchun keyingi 4 hafta davomida bajariladigan 4 ta kichik vazifa yozing.\n4. Oilangiz bilan xorijda yoki O'zbekistondagi xalqaro universitetda o'qish rejangiz haqida gaplashing va asosiy fikrlarni yozib qo'ying.\n5. Sevimli faningiz bo'yicha maktab dasturidan tashqari o'rganadigan 3 ta manba (kitob, kurs yoki sayt) yozing.\n6. Faoliyatlar daftarini boshlang: nom, sana, qancha vaqt, natija ustunlari bo'lgan jadval tuzing va kamida bitta qator to'ldiring.\n7. Kichik loyiha o'ylab toping: nima qilasiz, kimga foydasi bor, birinchi qadam qaysi?\n8. Hujjatlaringizni bitta papkaga yig'ing va nima yetishmayotganini ro'yxat qiling.\n9. \"Xorijda o'qiyman\" maqsadini 5 ta kichik haftalik qadamga bo'ling.\n10. Ko'p to'garakda yuzaki qatnashish bilan ikki sohada chuqur ishlashni solishtiring. Qaysi biri sizga mos va nega?"
  }
 ];

@@ -29,7 +29,17 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: He ___ like coffee.", "options": ["don't", "doesn't", "isn't", "not"], "correctIndex": 1, "explanation": "he / she / it bilan inkor doesn't orqali yasaladi: He doesn't like coffee." },
       { "id": "q3", "type": "multiple_choice", "prompt": "To'g'ri so'roq gapni tanlang:", "options": ["Does she lives here?", "Do she live here?", "Does she live here?", "She does live here?"], "correctIndex": 2, "explanation": "Does ishlatilganda fe'lga -s qo'shilmaydi: Does she live here?" },
       { "id": "q4", "type": "true_false", "prompt": "Present Simple har kuni yoki odatda bajariladigan ishlar haqida gapirganda ishlatiladi.", "correctIndex": 0, "explanation": "To'g'ri. Masalan: I get up at 7 every day. Shuningdek, doimiy faktlar uchun ham: Water boils at 100°C." },
-      { "id": "q5", "type": "short_answer", "prompt": "`watch` fe'lining he/she/it shaklini yozing (She ___ TV).", "acceptedAnswers": ["watches"], "explanation": "-ch bilan tugagan fe'llarga -es qo'shiladi: watch → watches." }
+      { "id": "q5", "type": "short_answer", "prompt": "`watch` fe'lining he/she/it shaklini yozing (She ___ TV).", "acceptedAnswers": ["watches"], "explanation": "-ch bilan tugagan fe'llarga -es qo'shiladi: watch → watches." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: My brother ___ at school every day.", "options": ["studys", "study", "studying", "studies"], "correctIndex": 3, "explanation": "Undosh + y: study → studies (he / she / it)." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We ___ in Tashkent.", "options": ["lives", "are live", "live", "living"], "correctIndex": 2, "explanation": "we bilan fe'lning o'zi ishlatiladi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: She ___ two sisters.", "options": ["is have", "haves", "have", "has"], "correctIndex": 3, "explanation": "have fe'li he / she / it bilan has bo'ladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`They play football.` gapining inkor shakli qaysi?", "options": ["They aren't play football.", "They don't play football.", "They not play football.", "They doesn't play football."], "correctIndex": 1, "explanation": "they bilan don't ishlatiladi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "`Does he work here?` savoliga to'g'ri qisqa javob qaysi?", "options": ["Yes, he do.", "Yes, he is.", "Yes, he does.", "Yes, he works."], "correctIndex": 2, "explanation": "Does bilan berilgan savolga does bilan javob beriladi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "`always` so'zi qaysi gapda to'g'ri joyda turibdi?", "options": ["I drink tea I always.", "I drink always tea.", "Always drink I tea.", "I always drink tea."], "correctIndex": 3, "explanation": "Bunday so'zlar odatda fe'ldan oldin turadi." },
+      { "id": "q12", "type": "true_false", "prompt": "`She doesn't likes fish.` gapi to'g'ri.", "correctIndex": 1, "explanation": "doesn't dan keyin fe'lga -s qo'shilmaydi: She doesn't like fish." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "Qaysi gap umumiy haqiqatni bildiradi?", "options": ["I get up at 7.", "She likes music.", "We live in Bukhara.", "The sun rises in the east."], "correctIndex": 3, "explanation": "Quyoshning sharqdan chiqishi har doim to'g'ri fakt. Qolganlari odat, yoqtirish va doimiy holat." },
+      { "id": "q14", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Where ___ you live?", "options": ["do", "is", "does", "are"], "correctIndex": 0, "explanation": "you bilan do ishlatiladi." },
+      { "id": "q15", "type": "short_answer", "prompt": "`go` fe'lining he/she/it shaklini yozing (He ___ to school).", "acceptedAnswers": ["goes"], "explanation": "-o bilan tugagan fe'lga -es qo'shiladi: go → goes." }
     ]
   }
 }
@@ -158,3 +168,10 @@ Bu so'zlar odatda **fe'ldan oldin** turadi:
 2. Inkor va so'roq shaklga o'tkazing: *He plays the piano. We like football. She speaks French.*
 3. Kun tartibingiz haqida 8 gapdan iborat matn yozing: qachon turasiz, nima yeysiz, qanday borasiz, nima qilasiz. Kamida 3 ta vaqt so'zidan foydalaning.
 4. Oila a'zolaringizdan biri haqida 5 ta gap yozing. he/she bilan **-s** qo'shishni unutmang!
+5. Fe'llarning he/she/it shaklini yozing: *play, watch, fly, have, do, read, go, wash, carry, buy*.
+6. don't yoki doesn't qo'ying: I ___ eat meat. He ___ speak French. We ___ live here. My cat ___ like milk. They ___ work on Sundays.
+7. Savol tuzing: *(you / like / music)*, *(your father / drive / a car)*, *(they / live / in Bukhara)*, *(where / she / work)*.
+8. Xatolarni tuzating: `He like football.` `I am play chess.` `Does she goes to school?` `I not like tea.` `She have a dog.`
+9. always, usually, often, sometimes, never so'zlarining har biri bilan o'zingiz haqingizda bittadan gap yozing.
+10. Ingliz tiliga tarjima qiling: *U (qiz bola) har kuni kitob o'qiydi. Biz go'sht yemaymiz. Siz ingliz tilida gapirasizmi? Otam bankda ishlaydi.*
+11. Darsdagi namuna matnni do'stingiz haqida, **he** yoki **she** bilan qayta yozing.

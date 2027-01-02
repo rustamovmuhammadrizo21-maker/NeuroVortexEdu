@@ -30,7 +30,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Python'da ekranga matn chiqarish uchun qaysi buyruq ishlatiladi?", "options": ["echo", "print", "write", "show"], "correctIndex": 1, "explanation": "Python'da `print(\"...\")` ekranga matn chiqaradi." },
       { "id": "q3", "type": "true_false", "prompt": "Python'da `Print(\"Salom\")` (katta P harfi bilan) ham to'g'ri ishlaydi.", "correctIndex": 1, "explanation": "Noto'g'ri. Python katta va kichik harflarni farqlaydi: to'g'ri yozuv — `print`." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`print(\"2 + 3\")` dasturi ekranga nima chiqaradi?", "options": ["5", "2 + 3", "\"2 + 3\"", "Xato beradi"], "correctIndex": 1, "explanation": "Qo'shtirnoq ichidagi narsa — oddiy matn. Kompyuter uni hisoblamaydi, xuddi o'zini chiqaradi: `2 + 3`." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python'da izoh (komentariy) qaysi belgi bilan boshlanadi?", "acceptedAnswers": ["#"], "explanation": "`#` belgisidan keyingi yozuvni kompyuter o'qimaydi — u odamlar uchun yoziladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python'da izoh (komentariy) qaysi belgi bilan boshlanadi?", "acceptedAnswers": ["#"], "explanation": "`#` belgisidan keyingi yozuvni kompyuter o'qimaydi — u odamlar uchun yoziladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(\"Salom!\")\nprint(\"Dunyo!\")", "options": ["Salom!Dunyo! bitta qatorda", "Faqat Dunyo!", "Salom! va Dunyo! ikki alohida qatorda", "Faqat Salom!"], "correctIndex": 2, "explanation": "Har bir `print` natijani yangi qatordan boshlaydi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(10 * 5)", "options": ["\"50\"", "50", "105", "10 * 5"], "correctIndex": 1, "explanation": "Qo'shtirnoq yo'q, shuning uchun kompyuter ifodani hisoblaydi: 10 * 5 = 50." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Qaysi qatorda xato bor?", "options": ["`print(2 + 3)`", "`print(\"Salom)`", "`print(\"2 + 3\")`", "`print(\"Salom\")`"], "correctIndex": 1, "explanation": "Ochilgan qo'shtirnoq yopilmagan. To'g'risi: `print(\"Salom\")`." },
+      { "id": "q9", "type": "true_false", "prompt": "Kompyuter dasturdagi buyruqlarni aynan yozilgan tartibda bajaradi.", "correctIndex": 0, "explanation": "Kompyuter o'zi o'ylamaydi: u buyruqlarni birin-ketin, yozilgan tartibda bajaradi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(\"Bir\")  # print(\"Ikki\")", "options": ["Bir", "Xato beradi", "Ikki", "Bir va Ikki"], "correctIndex": 0, "explanation": "`#` dan keyingi hamma narsa izoh, kompyuter uni o'qimaydi. Shuning uchun faqat `Bir` chiqadi." }
     ]
   }
 }
@@ -131,3 +136,9 @@ Qo'shtirnoq ichida bo'lsa — **matn**, kompyuter uni hisoblamaydi. Qo'shtirnoqs
 2. Ekranga ismingizni, yoshingizni va sevimli faningizni **uchta alohida qatorda** chiqaring.
 3. `print(10 * 5)` va `print("10 * 5")` dasturlarini ishga tushiring. Natijalar nega har xil?
 4. Ataylab xato qiling: qo'shtirnoqni yopmang yoki qavsni olib tashlang. Xato xabarini o'qing va tuzating.
+5. Ekranga quyidagi uch qatorni aynan shu ko'rinishda chiqaring: `Bir`, `Ikki`, `Uch`.
+6. Kompyuter yordamida hisoblang: `25 + 17`, `100 - 64`, `12 * 12`. Har birini alohida `print` bilan chiqaring (javoblar: 42, 36, 144).
+7. Bitta dasturda avval `7 + 8` yozuvining o'zini, keyingi qatorda esa uning natijasini chiqaring.
+8. Yozgan dasturingizning har bir qatoriga `#` bilan qisqa izoh qo'shing. Izohlar natijaga ta'sir qilmasligini tekshiring.
+9. Xatoni toping va tuzating: `Print("Salom")`, `print "Salom"`, `print("Salom)`.
+10. Yulduzchalar yordamida kichik uchburchak chizing: birinchi qatorda `*`, ikkinchisida `**`, uchinchisida `***`.

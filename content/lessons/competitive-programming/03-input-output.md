@@ -29,7 +29,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Python'da bir qatorda berilgan ikki sonni (`3 4`) o'qishning to'g'ri usuli qaysi?", "options": ["a, b = input()", "a, b = int(input())", "a, b = map(int, input().split())", "a = b = input()"], "correctIndex": 2, "explanation": "`input().split()` qatorni bo'sh joy bo'yicha bo'laklarga ajratadi, `map(int, ...)` esa har bir bo'lakni songa aylantiradi." },
       { "id": "q3", "type": "multiple_choice", "prompt": "`a, b = 3, 4` bo'lsa, `print(a, b)` nima chiqaradi?", "options": ["34", "3 4", "3, 4", "7"], "correctIndex": 1, "explanation": "`print` vergul bilan ajratilgan qiymatlar orasiga avtomatik bo'sh joy qo'yadi: `3 4`." },
       { "id": "q4", "type": "true_false", "prompt": "Ikki son ikki alohida qatorda berilgan bo'lsa, ularni `a = int(input())` va `b = int(input())` bilan o'qish mumkin.", "correctIndex": 0, "explanation": "To'g'ri. Har bir `input()` bitta qatorni o'qiydi. Sonlar bitta qatorda bo'lsa esa `split()` kerak bo'ladi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python'da `print(\"2\" + \"3\")` nima chiqaradi?", "acceptedAnswers": ["23"], "explanation": "Ikkala qiymat ham matn. Matnlarni `+` bilan qo'shish ularni yonma-yon yopishtiradi: \"23\"." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python'da `print(\"2\" + \"3\")` nima chiqaradi?", "acceptedAnswers": ["23"], "explanation": "Ikkala qiymat ham matn. Matnlarni `+` bilan qo'shish ularni yonma-yon yopishtiradi: \"23\"." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Foydalanuvchi avval 2, keyingi qatorda 3 kiritdi. Kod nima chiqaradi?\n\na = input()\nb = input()\nprint(a + b)", "options": ["5", "23", "2 3", "Xato beradi"], "correctIndex": 1, "explanation": "`input()` matn qaytaradi. `\"2\" + \"3\"` matnlarni yopishtiradi: 23." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bitta qatorda `6 7` kiritildi. Kod nima chiqaradi?\n\na, b = map(int, input().split())\nprint(a * b)", "options": ["67", "42", "6 7", "13"], "correctIndex": 1, "explanation": "`map(int, ...)` ikkala bo'lakni songa aylantiradi, keyin 6 · 7 = 42." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Kasr son o'qish uchun qaysi yozuv to'g'ri?", "options": ["`float(input())`", "`str(input())`", "`int(input())`", "`input()`"], "correctIndex": 0, "explanation": "Kasr son uchun matn `float()` bilan aylantiriladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(3, 4, sep=\"\")", "options": ["3, 4", "3 4", "34", "7"], "correctIndex": 2, "explanation": "`sep=\"\"` qiymatlar orasidagi bo'sh joyni olib tashlaydi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bitta qatorda uchta son berilgan. Qaysi yozuv ularni to'g'ri o'qiydi?", "options": ["`a, b, c = map(int, input().split())`", "`a, b = map(int, input().split())`", "`a = int(input())`", "`a, b, c = int(input())`"], "correctIndex": 0, "explanation": "Uchta son uchun chap tomonda uchta o'zgaruvchi kerak, qator esa `split()` bilan bo'linadi." },
+      { "id": "q11", "type": "true_false", "prompt": "Bitta `input()` bir nechta qatorni birdaniga o'qiydi.", "correctIndex": 1, "explanation": "Har bir `input()` faqat bitta qatorni o'qiydi." },
+      { "id": "q12", "type": "short_answer", "prompt": "`n = 5` bo'lsa, `print(n, n * n)` nima chiqaradi? (bo'sh joy bilan yozing)", "acceptedAnswers": ["5 25"], "explanation": "Vergul qiymatlar orasiga bo'sh joy qo'yadi: 5 25." }
     ]
   }
 }
@@ -161,3 +168,9 @@ Kod ishga tushgach, pastdagi oynada kursor paydo bo'ladi. O'sha yerga kirish ma'
 2. Bitta qatorda ikki son berilgan. Bitta qatorda avval ularning yig'indisini, keyin ayirmasini chiqaring. Kirish: `9 4` → Chiqish: `13 5`.
 3. Bitta qatorda uchta son berilgan. Ularning yig'indisini chiqaring. Kirish: `1 2 3` → Chiqish: `6`.
 4. Bitta son `n` berilgan. Bitta qatorda bo'sh joy bilan `n`, `n + 1` va `n` ning kubini chiqaring. Kirish: `3` → Chiqish: `3 4 27`.
+5. Ikki son ikki alohida qatorda berilgan. Ularning yig'indisini chiqaring. Kirish: `12` va `30` → Chiqish: `42`.
+6. Kvadratning tomoni berilgan. Bitta qatorda perimetri va yuzasini chiqaring. Kirish: `5` → Chiqish: `20 25`.
+7. Kasr son berilgan. Uning ikki baravarini chiqaring. Kirish: `2.5` → Chiqish: `5.0`.
+8. Foydalanuvchining ismi va yoshini ikki alohida qatorda o'qib, `<ism> <yosh>` ko'rinishida bitta qatorda chiqaring. Kirish: `Laylo` va `15` → Chiqish: `Laylo 15`.
+9. Daqiqalar soni berilgan. Bitta qatorda soat va daqiqani chiqaring. Kirish: `130` → Chiqish: `2 10`.
+10. Bitta qatorda ikki son berilgan. Birinchi qatorda ularning bo'linmasining butun qismini, ikkinchisida qoldiqni chiqaring. Kirish: `17 5` → Chiqish: `3` va `2`.

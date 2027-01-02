@@ -29,7 +29,16 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: She is ___ university student.", "options": ["a", "an", "—", "the an"], "correctIndex": 0, "explanation": "university so'zi [yu] tovushi bilan boshlanadi — bu undosh tovush. Shuning uchun a university. Qoida harfga emas, tovushga qarab ishlaydi." },
       { "id": "q3", "type": "multiple_choice", "prompt": "`box` so'zining ko'plik shakli qaysi?", "options": ["boxs", "boxes", "boxies", "box"], "correctIndex": 1, "explanation": "-x bilan tugagan so'zlarga -es qo'shiladi: box → boxes." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`child` (bola) so'zining ko'pligi qaysi?", "options": ["childs", "childes", "children", "childrens"], "correctIndex": 2, "explanation": "child — noto'g'ri ko'plikli so'z: child → children." },
-      { "id": "q5", "type": "short_answer", "prompt": "`city` (shahar) so'zining ko'plik shaklini yozing.", "acceptedAnswers": ["cities"], "explanation": "Undosh + y bilan tugasa, y → i bo'ladi va -es qo'shiladi: city → cities." }
+      { "id": "q5", "type": "short_answer", "prompt": "`city` (shahar) so'zining ko'plik shaklini yozing.", "acceptedAnswers": ["cities"], "explanation": "Undosh + y bilan tugasa, y → i bo'ladi va -es qo'shiladi: city → cities." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We waited for ___ hour.", "options": ["two", "an", "a", "—"], "correctIndex": 1, "explanation": "hour so'zida h o'qilmaydi, birinchi tovush unli: an hour." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Qaysi birikma to'g'ri?", "options": ["three book", "three a books", "three books", "a three book"], "correctIndex": 2, "explanation": "Birdan katta sondan keyin ko'plik shakli ishlatiladi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`boy` so'zining ko'pligi qaysi?", "options": ["boy", "boys", "boies", "boyes"], "correctIndex": 1, "explanation": "Unli + y bo'lsa, oddiy -s qo'shiladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`tooth` so'zining ko'pligi qaysi?", "options": ["teeth", "tooths", "teeths", "toothes"], "correctIndex": 0, "explanation": "Noto'g'ri ko'plik: tooth → teeth, foot → feet." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Qaysi gapda xato bor?", "options": ["They are pens.", "It is an orange.", "She is teacher.", "I have a dog."], "correctIndex": 2, "explanation": "Kasbdan oldin a kerak: She is a teacher." },
+      { "id": "q11", "type": "true_false", "prompt": "`a` yoki `an` ni tanlash so'zning birinchi HARFIGA bog'liq.", "correctIndex": 1, "explanation": "Birinchi TOVUSHGA bog'liq: a university, lekin an hour." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: This is an apple. These ___ apples.", "options": ["a", "are", "is", "am"], "correctIndex": 1, "explanation": "Ko'plikda are ishlatiladi." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "Qaysi so'zning ko'pligi -es bilan yasaladi?", "options": ["cat", "pen", "watch", "day"], "correctIndex": 2, "explanation": "-ch bilan tugagan so'zga -es qo'shiladi: watches." },
+      { "id": "q14", "type": "short_answer", "prompt": "`woman` so'zining ko'plik shaklini yozing.", "acceptedAnswers": ["women"], "explanation": "woman → women, man → men." }
     ]
   }
 }
@@ -153,3 +162,9 @@ O'zbek tilida "uchta kitob" deymiz, ko'plik qo'shimchasi kerak emas. Ingliz tili
 2. Ko'plik shaklini yozing: pen, bus, baby, boy, watch, woman, tooth, country.
 3. Xatolarni tuzating: `I am student.` `I have two brother.` `There are five childs.` `It is a apple.`
 4. Sinfxonangiz yoki xonangizdagi 8 ta narsani sanab, ko'plikda yozing. Masalan: *two windows, ten chairs, one door*.
+5. Ko'plikdan birlikka o'tkazing va a yoki an qo'ying: *eggs, boxes, cities, children, umbrellas, men*.
+6. To'g'ri variantni tanlang: two (child / children), a (key / keys), five (bus / buses), one (person / people), three (foot / feet).
+7. Gaplarni ko'plikka o'tkazing: *It is a pen. This is an apple. It is a baby.*
+8. -s, -es va -ies guruhlariga ajrating: *class, country, day, dish, cat, baby, box, key, student*.
+9. Ingliz tiliga tarjima qiling: *ikkita ayol, bitta tuxum, beshta shahar, uchta sichqon, bitta universitet*.
+10. Sumkangizda nimalar borligini 6 ta gapda yozing. Masalan: *I have two pens. I have an apple.*

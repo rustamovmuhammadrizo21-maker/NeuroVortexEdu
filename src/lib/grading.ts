@@ -13,6 +13,13 @@ export function normalizeAnswer(s: string): string {
     .trim();
 }
 
+/** Faqat belgidan iborat javoblar (`!=`, `#`) normallashtirishda yo'qoladi, ular aynan solishtiriladi */
+export function sameAnswer(a: string, b: string): boolean {
+  if (/[\p{L}\p{N}]/u.test(a + b)) return normalizeAnswer(a) === normalizeAnswer(b);
+  const raw = (s: string) => s.replace(/[\s"'`]/g, "");
+  return raw(a) !== "" && raw(a) === raw(b);
+}
+
 export interface QuestionResult {
   questionId: string;
   correct: boolean;
@@ -33,7 +40,7 @@ export function gradeQuiz(
     if (q.type === "short_answer") {
       const g = typeof given === "string" ? given : "";
       const accepted = key.acceptedAnswers ?? [];
-      const ok = g.trim() !== "" && accepted.some((a) => normalizeAnswer(a) === normalizeAnswer(g));
+      const ok = g.trim() !== "" && accepted.some((a) => sameAnswer(a, g));
       return {
         questionId: q.id,
         correct: ok,

@@ -28,7 +28,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`dars.mp3` faylida, katta ehtimol bilan, nima bor?", "options": ["Rasm", "Ovoz (musiqa)", "Matn hujjati", "Python dasturi"], "correctIndex": 1, "explanation": "`.mp3` kengaytmasi audio (ovozli) faylni bildiradi." },
       { "id": "q3", "type": "true_false", "prompt": "Papka ichida boshqa papkalar ham bo'lishi mumkin.", "correctIndex": 0, "explanation": "To'g'ri. Papkalar ichma-ich joylashib, daraxtsimon tuzilma hosil qiladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Operatsion tizimning vazifasi qaysi?", "options": ["Faqat internetga ulanish", "Kompyuter qurilmalari va dasturlarini boshqarish", "Faqat o'yin o'ynash", "Faqat matn yozish"], "correctIndex": 1, "explanation": "Operatsion tizim protsessor, xotira, fayllar va qurilmalarni boshqaradi hamda boshqa dasturlarga ishlash imkonini beradi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python dasturi fayllari qaysi kengaytma bilan saqlanadi? (nuqtasiz yozing)", "acceptedAnswers": ["py", ".py"], "explanation": "Python fayllari `.py` bilan tugaydi, masalan `salom.py`." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python dasturi fayllari qaysi kengaytma bilan saqlanadi? (nuqtasiz yozing)", "acceptedAnswers": ["py", ".py"], "explanation": "Python fayllari `.py` bilan tugaydi, masalan `salom.py`." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "`surat.jpg` faylining kengaytmasi qaysi?", "options": ["surat.", ".jpg", "jpg.surat", "surat"], "correctIndex": 1, "explanation": "Kengaytma nuqtadan keyingi qism, u fayl turini bildiradi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Notanish odamdan `sovga.exe` fayli keldi. Nima qilish to'g'ri?", "options": ["Do'stlarga yuborish", "Nomini o'zgartirib ochish", "Ochib, nima ekanini ko'rish", "Ochmaslik va o'chirib tashlash"], "correctIndex": 3, "explanation": "`.exe` ishga tushiriladigan dastur. Notanish manbadan kelgani qurilmangizga zarar yetkazishi mumkin." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Fayl yo'li (path) nima?", "options": ["Faylni ochadigan dastur", "Fayl yaratilgan sana", "Faylning hajmi", "Faylning to'liq manzili"], "correctIndex": 3, "explanation": "Yo'l papkadan papkaga o'tib, faylgacha olib boradi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Smartfonlarda ishlatiladigan operatsion tizimlar qatori qaysi?", "options": ["Android va iOS", "Windows va Word", "Chrome va Firefox", "macOS va Telegram"], "correctIndex": 0, "explanation": "Android va iOS telefonlar uchun operatsion tizimlar." },
+      { "id": "q10", "type": "true_false", "prompt": "Android uchun tayyorlangan ilovani iPhone'ga to'g'ridan-to'g'ri o'rnatish mumkin.", "correctIndex": 1, "explanation": "Dastur har bir operatsion tizim uchun alohida tayyorlanadi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Quyidagi fayl nomlaridan qaysi biri eng ma'noli?", "options": ["yangi.docx", "hujjat1.docx", "aaa.docx", "fizika_referat_2026.docx"], "correctIndex": 3, "explanation": "Ma'noli nom faylni keyin tez topishga yordam beradi." },
+      { "id": "q12", "type": "short_answer", "prompt": "Papkalarning ichma-ich joylashgan tuzilmasi nima deb ataladi? (bitta so'z)", "acceptedAnswers": ["daraxt", "tree", "daraxtsimon"], "explanation": "Eng yuqori papka ildiz, ichidagilar esa shoxlarga o'xshaydi, shuning uchun u daraxt deyiladi." }
     ]
   }
 }
@@ -130,3 +137,9 @@ Fayllar ko'payib ketganda kerakli faylni topish qiyinlashadi. Yaxshi odatlar:
 2. Kompyuteringizda `Informatika` nomli papka yarating, ichida `Darslar` papkasini oching va unga `birinchi_dars.txt` faylini saqlang. Shu faylning to'liq yo'lini yozing.
 3. Kompyuteringiz yoki telefoningizdan turli kengaytmali 5 ta fayl toping va ular qanday fayl ekanini yozing.
 4. **O'ylab ko'ring:** nima uchun operatsion tizim bir vaqtda ochilgan ko'p dasturlarga protsessor vaqtini bo'lib berishi kerak?
+5. Quyidagi kengaytmalar qaysi turga tegishli: `.pdf`, `.mp4`, `.png`, `.txt`, `.py`, `.mp3`?
+6. Maktab fanlaringiz uchun papkalar daraxtini qog'ozda chizing: kamida 3 ta fan va har birida 2 ta papka bo'lsin.
+7. `C:\Users\Ali\Hujjatlar\Maktab\Informatika\salom.py` yo'lidagi fayl nomini, kengaytmasini va u turgan papkani yozing.
+8. Kompyuteringizdagi nomi tushunarsiz 3 ta faylga ma'noli nom bering.
+9. Operatsion tizimning 5 ta vazifasini yozing va har biriga bitta misol keltiring.
+10. Muhim 3 ta faylingizning zaxira nusxasini boshqa joyga saqlang. Qayerga va nega o'sha yerga saqlaganingizni yozing.

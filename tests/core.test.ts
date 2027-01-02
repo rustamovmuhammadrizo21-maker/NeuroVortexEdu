@@ -74,7 +74,34 @@ test("Test baholash: bo'sh qisqa javob to'g'ri hisoblanmaydi", () => {
   assert.equal(normalizeAnswer("O‘zbekiston"), normalizeAnswer("o'zbekiston"));
 });
 
+test("Test baholash: belgidan iborat javoblar aynan solishtiriladi", () => {
+  const grade = (answer: string, given: string) =>
+    gradeQuiz([{ id: "c", type: "short_answer", prompt: "", options: [] }], { c: { acceptedAnswers: [answer], explanation: "" } }, { c: given }).score;
+  assert.equal(grade("!=", "!="), 1);
+  assert.equal(grade("!=", " `!=` "), 1);
+  assert.equal(grade("!=", "=="), 0);
+  assert.equal(grade("#", "#"), 1);
+  assert.equal(grade("#", "@"), 0);
+  assert.equal(grade("#", "izoh"), 0);
+});
+
 // ---------------- Boshlang'ich kontent ----------------
+test("Kontent: har bir nashr qilingan darsda kamida 10 ta savol va 10 ta mashq bor", () => {
+  const seed = buildSeed();
+  for (const l of seed.lessons.filter((x) => x.status === "published")) {
+    const quiz = seed.quizzes.find((q) => q.data.lessonId === l.id);
+    const questions = (quiz?.data.questions ?? []) as { id: string; prompt: string; explanation: string; options: string[] }[];
+    const tasks = (l.data.exercises as string).match(/^\d+\. /gm) ?? [];
+    assert.ok(questions.length >= 10, `${l.id}: ${questions.length} ta savol`);
+    assert.ok(tasks.length >= 10, `${l.id}: ${tasks.length} ta mashq`);
+    assert.equal(new Set(questions.map((q) => q.id)).size, questions.length, `${l.id}: takroriy savol id`);
+    for (const q of questions) {
+      assert.ok(q.explanation, `${l.id}/${q.id}: izoh yo'q`);
+      assert.equal(new Set(q.options ?? []).size, (q.options ?? []).length, `${l.id}/${q.id}: takroriy variant`);
+    }
+  }
+});
+
 test("Seed: barcha hujjatlar Zod sxemalaridan o'tadi", () => {
   const seed = buildSeed();
   const map = {

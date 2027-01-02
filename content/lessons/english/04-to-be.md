@@ -29,7 +29,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We ___ friends.", "options": ["am", "is", "are", "be"], "correctIndex": 2, "explanation": "you, we, they bilan are ishlatiladi: We are friends." },
       { "id": "q3", "type": "multiple_choice", "prompt": "\"Men charchamaganman\" degan gapning to'g'ri tarjimasi qaysi?", "options": ["I not am tired.", "I am not tired.", "I no tired.", "I don't tired."], "correctIndex": 1, "explanation": "Inkor gapda not fe'ldan keyin keladi: I am not tired." },
       { "id": "q4", "type": "multiple_choice", "prompt": "To'g'ri so'roq gapni tanlang:", "options": ["You are a student?", "Are you a student?", "Do you are a student?", "Is you a student?"], "correctIndex": 1, "explanation": "So'roq gapda am/is/are olmoshdan oldinga chiqadi: Are you a student?" },
-      { "id": "q5", "type": "short_answer", "prompt": "\"They are\" ning qisqa shaklini yozing.", "acceptedAnswers": ["They're", "they're", "theyre"], "explanation": "They are → They're. Xuddi shunday: I am → I'm, he is → he's, we are → we're." }
+      { "id": "q5", "type": "short_answer", "prompt": "\"They are\" ning qisqa shaklini yozing.", "acceptedAnswers": ["They're", "they're", "theyre"], "explanation": "They are → They're. Xuddi shunday: I am → I'm, he is → he's, we are → we're." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: I ___ from Uzbekistan.", "options": ["are", "am", "is", "be"], "correctIndex": 1, "explanation": "I bilan faqat am ishlatiladi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Aziz and Laylo ___ at school.", "options": ["be", "are", "am", "is"], "correctIndex": 1, "explanation": "Ikki kishi: they, shuning uchun are." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`He is at home.` gapining inkor shakli qaysi?", "options": ["He isn't at home.", "He not is at home.", "He don't at home.", "He amn't at home."], "correctIndex": 0, "explanation": "is + not = isn't." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`Are they happy?` savoliga to'g'ri qisqa javob qaysi?", "options": ["Yes, they are.", "Yes, they're.", "Yes, are they.", "Yes, they is."], "correctIndex": 0, "explanation": "Ijobiy qisqa javobda qisqa shakl ishlatilmaydi." },
+      { "id": "q10", "type": "true_false", "prompt": "`I student.` gapi ingliz tilida to'g'ri.", "correctIndex": 1, "explanation": "Fe'l tushib qolgan. To'g'risi: I am a student." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: ___ is your sister? — She's 9.", "options": ["How old", "Who", "What", "Where"], "correctIndex": 0, "explanation": "Javob yosh haqida, demak savol How old (necha yoshda)." },
+      { "id": "q12", "type": "short_answer", "prompt": "Bo'sh joyni to'ldiring: The weather ___ nice today. (am, is yoki are)", "acceptedAnswers": ["is"], "explanation": "weather birlikda (it), shuning uchun is." }
     ]
   }
 }
@@ -148,3 +155,9 @@ Ijobiy qisqa javobda qisqa shakl ishlatilmaydi: `Yes, I'm.` — **xato**, to'g'r
 2. Inkor shaklga o'tkazing: *She is a teacher. We are at home. I am from Russia.*
 3. So'roq gapga aylantiring va qisqa javob bering: *He is your brother. They are students. You are tired.*
 4. O'zingiz va oilangiz haqida to be bilan 6 ta gap yozing: 3 tasi tasdiq, 3 tasi inkor.
+5. Qisqa shaklda yozing: *I am tired. She is a doctor. They are not at home. We are friends. He is not ready.*
+6. Savollarga qisqa javob bering: Are you a student? Is your city big? Are your friends at school? Is it cold today?
+7. So'zlarni tartiblab gap tuzing: *teacher / is / my mother / a*; *you / are / from / where / ?*; *not / we / tired / are*.
+8. Xatolarni tuzating: `He are tall.` `I is happy.` `You are ready?` `I have 14 years.` `She doctor.`
+9. Ingliz tiliga tarjima qiling: *Men charchaganman. Kitob stolda. Ular talaba emas. Siz tayyormisiz? Bugun havo sovuq.*
+10. Do'stingiz bilan o'yin: u mashhur kasbni o'ylaydi, siz `Are you a ...?` savollari bilan topasiz. Kamida 5 ta savol yozing.

@@ -30,7 +30,13 @@
       { "id": "q3", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: ___ I was walking home, I met Jasur.", "options": ["While", "Until", "Because", "Before"], "correctIndex": 0, "explanation": "while odatda davom etayotgan ish oldidan keladi: While I was walking home, I met Jasur." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`When the teacher came in, we were standing.` gapining ma'nosi qaysi?", "options": ["O'qituvchi kirdi va keyin biz turdik.", "O'qituvchi kirganda, biz allaqachon tik turgan edik.", "Biz turganimizda, o'qituvchi chiqib ketdi.", "O'qituvchi kirganda, biz o'tirdik."], "correctIndex": 1, "explanation": "were standing o'sha paytda davom etayotgan holatni bildiradi: biz u kirishidan oldin ham tik turgan edik." },
       { "id": "q5", "type": "true_false", "prompt": "`I was knowing him.` gapi to'g'ri.", "correctIndex": 1, "explanation": "Noto'g'ri. know holat fe'li, odatda davomli zamonda ishlatilmaydi: I knew him." },
-      { "id": "q6", "type": "short_answer", "prompt": "Bo'sh joyni bitta so'z bilan to'ldiring: They ___ sleeping at ten o'clock last night.", "acceptedAnswers": ["were"], "explanation": "they bilan were ishlatiladi: They were sleeping." }
+      { "id": "q6", "type": "short_answer", "prompt": "Bo'sh joyni bitta so'z bilan to'ldiring: They ___ sleeping at ten o'clock last night.", "acceptedAnswers": ["were"], "explanation": "they bilan were ishlatiladi: They were sleeping." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: She ___ dinner at seven o'clock last night.", "options": ["cooked at", "is cooking", "was cooking", "were cooking"], "correctIndex": 2, "explanation": "O'tmishning aniq paytida davom etayotgan ish: she was cooking." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`They were sleeping.` gapining inkor shakli qaysi?", "options": ["They wasn't sleeping.", "They didn't sleeping.", "They weren't sleeping.", "They not sleeping."], "correctIndex": 2, "explanation": "were + not = weren't." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We were playing football when it ___ to rain.", "options": ["was starting", "started", "starting", "starts"], "correctIndex": 1, "explanation": "Yomg'ir boshlanishi qisqa ish, shuning uchun Past Simple." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Qaysi gapda ikki ish bir vaqtda davom etgan?", "options": ["While my mother was cooking, I was doing my homework.", "When the teacher came in, we stood up.", "I was sleeping when the phone rang.", "I got up and washed my face."], "correctIndex": 0, "explanation": "Ikkala qismda ham Past Continuous ishlatilgan." },
+      { "id": "q11", "type": "true_false", "prompt": "`when` bog'lovchisidan keyin odatda qisqa ish keladi.", "correctIndex": 0, "explanation": "I was walking home when I met Jasur: uchrashish qisqa ish." },
+      { "id": "q12", "type": "short_answer", "prompt": "Bo'sh joyni to'ldiring: What ___ you doing at eight o'clock? (bitta so'z)", "acceptedAnswers": ["were"], "explanation": "you bilan were ishlatiladi." }
     ]
   }
 }
@@ -140,3 +146,8 @@ Fe'l shakli o'zgarsa, gapning ma'nosi ham o'zgaradi.
 3. Inkor va so'roq shaklga o'tkazing: *He was sleeping. They were listening to music.*
 4. Ingliz tiliga tarjima qiling: *Soat beshda u (qiz bola) kitob o'qiyotgan edi. Ular uxlamayotgan edilar. Men uyga ketayotganimda yomg'ir boshlandi.*
 5. Kecha soat yettida oila a'zolaringiz nima qilayotgani haqida to'rtta gap yozing.
+6. while yoki when qo'ying: I was reading ___ the light went out. ___ we were walking, we saw Aziz. She was sleeping ___ I called.
+7. Xatolarni tuzating: `We was playing chess.` `She was read a book.` `I was knowing him.` `They were sleep.`
+8. Qisqa javob bering: Were you sleeping at ten o'clock last night? Was it raining yesterday evening? Were your friends playing at five?
+9. Ikki gapni bitta gapga birlashtiring: *I was cooking. The phone rang.* / *They were playing. It started to rain.* / *I was walking home. I met my teacher.*
+10. Hikoyaning birinchi 4 gapini yozing. Avval vaziyatni Past Continuous bilan tasvirlang, keyin nima bo'lganini Past Simple bilan ayting.

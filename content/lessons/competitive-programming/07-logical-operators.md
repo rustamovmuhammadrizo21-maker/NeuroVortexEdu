@@ -29,7 +29,16 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`a = 5` bo'lsa, `a > 0 or a < 3` ning qiymati qanday?", "options": ["Rost (True)", "Yolg'on (False)", "5", "Xato"], "correctIndex": 0, "explanation": "or uchun kamida bittasi rost bo'lsa yetarli. 5 > 0 rost, shuning uchun natija rost." },
       { "id": "q3", "type": "multiple_choice", "prompt": "`kun = 6` (shanba) yoki `kun = 7` (yakshanba) ekanini tekshirishning to'g'ri yozuvi qaysi?", "options": ["kun == 6 or 7", "kun == 6 or kun == 7", "kun == 6 and kun == 7", "kun == (6, 7)"], "correctIndex": 1, "explanation": "Har bir taqqoslash to'liq yoziladi: `kun == 6 or kun == 7`. `kun == 6 or 7` har doim rost bo'lib qoladi." },
       { "id": "q4", "type": "true_false", "prompt": "Python'da `1 <= x <= 10` ko'rinishidagi yozuv `x >= 1 and x <= 10` bilan bir xil ishlaydi.", "correctIndex": 0, "explanation": "To'g'ri. Python bunday zanjirli taqqoslashga ruxsat beradi, bu juda qulay." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python'da `not (3 > 1)` ning qiymatini yozing (True yoki False).", "acceptedAnswers": ["False", "false", "Yolg'on"], "explanation": "3 > 1 rost, not uni teskarisiga aylantiradi — False." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python'da `not (3 > 1)` ning qiymatini yozing (True yoki False).", "acceptedAnswers": ["False", "false", "Yolg'on"], "explanation": "3 > 1 rost, not uni teskarisiga aylantiradi — False." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Qaysi holatda `A and B` rost bo'ladi?", "options": ["Faqat ikkalasi ham rost bo'lganda", "Har doim", "Kamida bittasi rost bo'lganda", "Ikkalasi ham yolg'on bo'lganda"], "correctIndex": 0, "explanation": "`and` ikkala shartni ham talab qiladi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nx = 15\nif x >= 1 and x <= 10:\n    print(\"Oraliqda\")\nelse:\n    print(\"Tashqarida\")", "options": ["Tashqarida", "Oraliqda va Tashqarida", "Hech narsa", "Oraliqda"], "correctIndex": 0, "explanation": "15 <= 10 yolg'on, shuning uchun `and` natijasi ham yolg'on." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`x` ning 1–10 oralig'idan TASHQARIDA ekanini qaysi shart tekshiradi?", "options": ["`x >= 1 and x <= 10`", "`x < 1 or x > 10`", "`x < 1 and x > 10`", "`x > 1 or x < 10`"], "correctIndex": 1, "explanation": "Son bir vaqtda 1 dan kichik va 10 dan katta bo'la olmaydi, shuning uchun `or` kerak." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nw = 2\nif w % 2 == 0 and w > 2:\n    print(\"YES\")\nelse:\n    print(\"NO\")", "options": ["YES", "2", "Hech narsa", "NO"], "correctIndex": 3, "explanation": "2 juft, lekin 2 > 2 yolg'on. `and` uchun ikkalasi ham rost bo'lishi kerak." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Qaysi yil kabisa yili EMAS?", "options": ["2000", "2024", "1900", "2004"], "correctIndex": 2, "explanation": "1900 yil 100 ga bo'linadi, 400 ga esa bo'linmaydi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "`not (n % 3 == 0)` sharti qaysi shart bilan bir xil?", "options": ["`n % 3 == 1`", "`n % 3 != 0`", "`n % 3 == 0`", "`n / 3 == 0`"], "correctIndex": 1, "explanation": "`not` tenglikni \"teng emas\" ga aylantiradi. `n % 3 == 1` qoldiq 2 holatini o'tkazib yuboradi." },
+      { "id": "q12", "type": "true_false", "prompt": "`kun == 6 or 7` sharti `kun` 3 ga teng bo'lganda ham rost bo'lib qoladi.", "correctIndex": 0, "explanation": "`or 7` qismida taqqoslash yo'q, 7 esa rost deb qabul qilinadi. To'g'risi: `kun == 6 or kun == 7`." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = 4\nb = 9\nprint(a > 5 or b > 5)", "options": ["True", "9", "4", "False"], "correctIndex": 0, "explanation": "4 > 5 yolg'on, lekin 9 > 5 rost. `or` uchun bittasi yetarli." },
+      { "id": "q14", "type": "short_answer", "prompt": "`5 > 3 and 2 > 4` ning qiymatini yozing (True yoki False).", "acceptedAnswers": ["False", "Yolg'on"], "explanation": "Birinchisi rost, ikkinchisi yolg'on, demak `and` natijasi yolg'on." }
     ]
   }
 }
@@ -163,3 +172,9 @@ Tekshiramiz:
 3. Yil berilgan. Kabisa yili ekanini aniqlang va 2024, 1900, 2000, 2023 yillarida sinab ko'ring.
 4. Uchta son berilgan. Ular uchburchak tomonlari bo'la oladimi? Har qanday ikki tomon yig'indisi uchinchisidan katta bo'lishi kerak. `YES` yoki `NO` deb chiqaring.
 5. Codeforces 4A "Watermelon" masalasiga yechim yuboring.
+6. Son berilgan. U juft **va** 100 dan kichik bo'lsa `Ha`, aks holda `Yo'q` deb chiqaring. 98, 99, 100 da sinang.
+7. Soat (0–23) berilgan. Do'kon 9 dan 18 gacha ochiq. `Ochiq` yoki `Yopiq` deb chiqaring. 8, 9, 18, 19 da sinang.
+8. Ikki son berilgan. Kamida bittasi nolga teng bo'lsa `Nol bor`, aks holda `Nol yo'q` deb chiqaring.
+9. Uchta son berilgan. Uchalasi ham musbat bo'lsa `YES`, aks holda `NO` deb chiqaring.
+10. Uchta son berilgan. Ulardan kamida ikkitasi teng bo'lsa `YES`, aks holda `NO` deb chiqaring. Kirish: `5 8 5` → Chiqish: `YES`.
+11. Shaxmat taxtasidagi katakning qatori va ustuni (1–8) berilgan. Ikkalasi ham juft yoki ikkalasi ham toq bo'lsa `Qora`, aks holda `Oq` deb chiqaring.

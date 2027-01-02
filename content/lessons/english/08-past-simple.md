@@ -30,7 +30,16 @@
       { "id": "q3", "type": "multiple_choice", "prompt": "Qaysi so'zda -ed qo'shimchasi /id/ deb o'qiladi?", "options": ["worked", "played", "wanted", "watched"], "correctIndex": 2, "explanation": "/id/ talaffuzi faqat t yoki d tovushi bilan tugagan fe'llarda bo'ladi: wanted, needed. worked va watched so'zlarida /t/, played so'zida /d/ eshitiladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: They ___ at home yesterday.", "options": ["was", "were", "did", "are"], "correctIndex": 1, "explanation": "you, we va they bilan were ishlatiladi: They were at home yesterday." },
       { "id": "q5", "type": "true_false", "prompt": "`Did you saw the film?` gapi to'g'ri.", "correctIndex": 1, "explanation": "Noto'g'ri. Did dan keyin fe'l asosiy shaklda turadi: Did you see the film?" },
-      { "id": "q6", "type": "short_answer", "prompt": "`buy` fe'lining Past Simple shaklini yozing.", "acceptedAnswers": ["bought"], "explanation": "buy noto'g'ri fe'l, uning o'tgan zamon shakli yod olinadi: buy → bought." }
+      { "id": "q6", "type": "short_answer", "prompt": "`buy` fe'lining Past Simple shaklini yozing.", "acceptedAnswers": ["bought"], "explanation": "buy noto'g'ri fe'l, uning o'tgan zamon shakli yod olinadi: buy → bought." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "`go` fe'lining Past Simple shakli qaysi?", "options": ["goed", "gone", "goes", "went"], "correctIndex": 3, "explanation": "go noto'g'ri fe'l: go → went." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We ___ to Tashkent in 2020.", "options": ["move", "moving", "were move", "moved"], "correctIndex": 3, "explanation": "in 2020 tugagan vaqt, demak Past Simple: moved." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`stop` fe'lining Past Simple shakli qaysi?", "options": ["stopped", "stoped", "stopt", "stopping"], "correctIndex": 0, "explanation": "Qisqa fe'lda oxirgi undosh ikkilanadi: stopped." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Where ___ you go yesterday?", "options": ["did", "were", "do", "was"], "correctIndex": 0, "explanation": "Past Simple da savol did bilan yasaladi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: I ___ tired last night.", "options": ["am", "did", "were", "was"], "correctIndex": 3, "explanation": "I bilan was ishlatiladi." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "`I saw him.` gapining inkor shakli qaysi?", "options": ["I didn't see him.", "I not saw him.", "I wasn't see him.", "I didn't saw him."], "correctIndex": 0, "explanation": "didn't dan keyin fe'l asosiy shaklda: see." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "`ago` so'zi qaysi birikmada to'g'ri ishlatilgan?", "options": ["in two days ago", "two ago days", "ago two days", "two days ago"], "correctIndex": 3, "explanation": "ago vaqt ifodasidan keyin turadi." },
+      { "id": "q14", "type": "true_false", "prompt": "`worked` so'zi oxirida /t/ tovushi eshitiladi.", "correctIndex": 0, "explanation": "k jarangsiz tovush, undan keyin -ed /t/ deb o'qiladi." },
+      { "id": "q15", "type": "short_answer", "prompt": "`eat` fe'lining Past Simple shaklini yozing.", "acceptedAnswers": ["ate"], "explanation": "eat → ate noto'g'ri fe'l, yod olinadi." }
     ]
   }
 }
@@ -186,3 +195,9 @@ Uchta shaklni solishtiring:
 3. Inkor va so'roq shaklga o'tkazing: *She went to school. They were at home. He bought a phone.*
 4. Ingliz tiliga tarjima qiling: *Kecha men kitob o'qidim. U (o'g'il bola) kelmadi. Siz nima sotib oldingiz? Biz uyda edik.*
 5. Kechagi kuningiz haqida oltita gap yozing. Ulardan kamida bittasi inkor gap bo'lsin.
+6. was yoki were qo'ying: I ___ at home. They ___ tired. It ___ cold. You ___ late. Aziz and Laylo ___ at school.
+7. Savol tuzing: *(you / watch / a film / yesterday)*, *(where / she / go)*, *(what / they / eat)*, *(he / be / at home)*.
+8. Xatolarni tuzating: `I goed home.` `She didn't went.` `Did you saw it?` `Did you were at home?` `They was tired.`
+9. Matnni Past Simple'ga o'tkazing: *I get up at 7. I wash my face and have breakfast. I go to school. I see my friends.*
+10. Darsdagi jadvaldan 10 ta noto'g'ri fe'lni yod oling va har biri bilan bittadan gap tuzing.
+11. Vaqt so'zlaridan foydalanib 4 ta gap yozing: *yesterday, last week, in 2024, three days ago*.

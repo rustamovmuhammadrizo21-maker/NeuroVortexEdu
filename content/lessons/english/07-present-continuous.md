@@ -30,7 +30,15 @@
       { "id": "q3", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: I ___ this word.", "options": ["am understanding", "understand", "understanding", "is understand"], "correctIndex": 1, "explanation": "understand holat fe'li, shuning uchun odatda davomli zamonda ishlatilmaydi: I understand this word." },
       { "id": "q4", "type": "true_false", "prompt": "Present Continuous kelajakdagi kelishilgan reja uchun ham ishlatiladi.", "correctIndex": 0, "explanation": "To'g'ri. Masalan: I'm meeting Aziz tomorrow. Uchrashuv oldindan kelishilgan." },
       { "id": "q5", "type": "multiple_choice", "prompt": "Qaysi gapda ish ayni paytda bo'layotgani aytilgan?", "options": ["I drink tea every morning.", "I'm drinking tea now.", "I often drink tea.", "I never drink tea."], "correctIndex": 1, "explanation": "now so'zi va am drinking shakli ish hozir bo'layotganini bildiradi. Qolgan gaplar odat haqida." },
-      { "id": "q6", "type": "short_answer", "prompt": "`lie` fe'lining -ing shaklini yozing.", "acceptedAnswers": ["lying"], "explanation": "-ie bilan tugagan fe'llarda bu harflar o'rniga y yoziladi: lie → lying, die → dying." }
+      { "id": "q6", "type": "short_answer", "prompt": "`lie` fe'lining -ing shaklini yozing.", "acceptedAnswers": ["lying"], "explanation": "-ie bilan tugagan fe'llarda bu harflar o'rniga y yoziladi: lie → lying, die → dying." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Look! It ___.", "options": ["snows", "are snowing", "snowing", "is snowing"], "correctIndex": 3, "explanation": "Look! so'zi ish ayni paytda bo'layotganini ko'rsatadi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`run` fe'lining -ing shakli qaysi?", "options": ["runing", "running", "runeing", "runs"], "correctIndex": 1, "explanation": "Bitta unli va bitta undosh bilan tugagan qisqa fe'lda undosh ikkilanadi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`They are sleeping.` gapining inkor shakli qaysi?", "options": ["They aren't sleeping.", "They don't sleeping.", "They isn't sleeping.", "They not are sleeping."], "correctIndex": 0, "explanation": "are dan keyin not qo'shiladi: aren't." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: What ___ you doing?", "options": ["does", "are", "is", "do"], "correctIndex": 1, "explanation": "you bilan are ishlatiladi: What are you doing?" },
+      { "id": "q11", "type": "true_false", "prompt": "`I'm knowing the answer.` gapi to'g'ri.", "correctIndex": 1, "explanation": "know holat fe'li: I know the answer." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "Qaysi gap vaqtinchalik vaziyatni bildiradi?", "options": ["My cousin is living with us at the moment.", "My cousin lives in Bukhara.", "Water boils at 100°C.", "I get up at 7 every day."], "correctIndex": 0, "explanation": "at the moment: hozircha, vaqtincha." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "\"Men hozir choy ichyapman\" gapining tarjimasi qaysi?", "options": ["I drinking tea now.", "I drink tea now every day.", "I'm drinking tea now.", "I'm drink tea now."], "correctIndex": 2, "explanation": "Hozir bo'layotgan ish: am + drinking." },
+      { "id": "q14", "type": "short_answer", "prompt": "`write` fe'lining -ing shaklini yozing.", "acceptedAnswers": ["writing"], "explanation": "Oxiridagi o'qilmaydigan e tushib qoladi: writing." }
     ]
   }
 }
@@ -158,3 +166,8 @@ Ayrim fe'llar harakatni emas, holatni bildiradi va odatda davomli zamonda ishlat
 3. Ingliz tiliga tarjima qiling: *Ular futbol o'ynashyapti. U (qiz bola) hozir uxlamayapti. Siz nima yeyapsiz? Men bu so'zni tushunaman.*
 4. Present Simple yoki Present Continuous'ni tanlang: I (drink) tea every morning. Be quiet, the baby (sleep). She (know) the answer. We (meet) Aziz tomorrow.
 5. Atrofingizda hozir nimalar bo'layotgani haqida beshta gap yozing. Masalan: *A man is walking.*
+6. Gaplarni so'roq shaklga o'tkazing: *She is working. They are playing football. You are reading.*
+7. Qisqa javob bering: Are you sitting now? Is it raining? Is your teacher speaking? Are your friends playing?
+8. Xatolarni tuzating: `He running.` `They are swiming.` `She is work now.` `I'm wanting some water.`
+9. Ertangi kun uchun 3 ta kelishilgan rejangizni yozing. Masalan: *I'm meeting Aziz tomorrow.*
+10. Har bir fe'l bilan ikkita gap yozing, biri odat, biri hozir haqida: *read, eat, play*.

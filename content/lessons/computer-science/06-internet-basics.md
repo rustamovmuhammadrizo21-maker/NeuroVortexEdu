@@ -28,7 +28,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Saytlarni saqlaydigan va so'rovga javob beradigan kompyuter nima deb ataladi?", "options": ["Mijoz (client)", "Server", "Router", "Monitor"], "correctIndex": 1, "explanation": "Server — so'rovlarga xizmat ko'rsatadigan kompyuter. Siz foydalanayotgan telefon yoki kompyuter esa mijoz (client)." },
       { "id": "q3", "type": "true_false", "prompt": "Internetga ulangan har bir qurilmaning o'z IP manzili bo'ladi.", "correctIndex": 0, "explanation": "To'g'ri. IP manzil — tarmoqdagi qurilmaning \"uy manzili\", ma'lumot shu manzil bo'yicha yetkaziladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Sayt nomini (masalan, google.com) IP manzilga aylantiradigan tizim qaysi?", "options": ["DNS", "USB", "RAM", "PDF"], "correctIndex": 0, "explanation": "DNS — internetning \"telefon kitobi\": u sayt nomiga mos IP manzilni topib beradi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Saytlarni ochish uchun ishlatiladigan dastur qanday ataladi? (o'zbekcha yoki inglizcha, bitta so'z)", "acceptedAnswers": ["brauzer", "browser"], "explanation": "Brauzer (Chrome, Firefox, Safari, Edge) — saytlarni ochib ko'rsatadigan dastur." }
+      { "id": "q5", "type": "short_answer", "prompt": "Saytlarni ochish uchun ishlatiladigan dastur qanday ataladi? (o'zbekcha yoki inglizcha, bitta so'z)", "acceptedAnswers": ["brauzer", "browser"], "explanation": "Brauzer (Chrome, Firefox, Safari, Edge) — saytlarni ochib ko'rsatadigan dastur." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Restoran o'xshatishida server nimaga to'g'ri keladi?", "options": ["Menyu", "Mijoz", "Ofitsiant", "Oshxona"], "correctIndex": 3, "explanation": "Mijoz buyurtma beradi, oshxona (server) tayyorlaydi, ofitsiant (tarmoq) yetkazadi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "`https://www.example.com/darslar/internet` manzilida domen qaysi?", "options": ["https", "darslar", "www.example.com", "/darslar/internet"], "correctIndex": 2, "explanation": "https protokol, www.example.com domen, /darslar/internet sahifa yo'li." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "`https` dagi `s` harfi nimani bildiradi?", "options": ["Server O'zbekistonda ekanini", "Sayt tez ishlashini", "Ma'lumot shifrlangan holda uzatilishini", "Sayt yangi ekanini"], "correctIndex": 2, "explanation": "`s` secure, ya'ni xavfsiz degani." },
+      { "id": "q9", "type": "true_false", "prompt": "Internet va Web bir xil narsa.", "correctIndex": 1, "explanation": "Internet kompyuterlarni bog'laydigan tarmoq. Web esa internet orqali ochiladigan saytlar va sahifalar." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Ma'lumot internetda qanday ko'rinishda yuboriladi?", "options": ["Kichik bo'laklarga, paketlarga bo'linib", "Faqat rasm ko'rinishida", "Bitta katta fayl bo'lib", "Qog'ozda"], "correctIndex": 0, "explanation": "Har bir paketda qayerdan va qayerga ketayotgani yozilgan bo'ladi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Sayt ochilganda brauzer birinchi bo'lib nima qiladi?", "options": ["Kompyuterni o'chiradi", "DNS dan saytning IP manzilini so'raydi", "Sahifani chizadi", "Serverga rasm yuboradi"], "correctIndex": 1, "explanation": "Avval nomga mos IP manzil topiladi, keyin serverga so'rov yuboriladi." },
+      { "id": "q12", "type": "short_answer", "prompt": "Sayt nomi, masalan `wikipedia.org`, nima deb ataladi? (bitta so'z)", "acceptedAnswers": ["domen", "domain"], "explanation": "Domen: IP manzil o'rniga ishlatiladigan qulay nom." }
     ]
   }
 }
@@ -126,3 +133,9 @@ Internet orqali saytlardan tashqari elektron pochta, messenjerlar, onlayn o'yinl
 2. Restoran o'xshatishidagi mijoz, oshxona va ofitsiant internetda nimalarga mos kelishini o'z so'zlaringiz bilan tushuntiring.
 3. Ushbu sahifaning URL manzilini ko'ring va undagi protokol, domen va yo'lni ajrating.
 4. Sayt ochilish jarayonini 5 qadamda do'stingizga yoki oila a'zongizga tushuntirib bering.
+5. `https://uz.wikipedia.org/wiki/Internet` manzilidan protokol, domen va yo'lni ajratib yozing.
+6. Sayt ochilishining 5 bosqichini chizma ko'rinishida tasvirlang: brauzer, DNS va server orasida strelkalar bo'lsin.
+7. Internet orqali ishlaydigan, lekin sayt bo'lmagan 3 ta xizmatni yozing.
+8. Sizga "Sovrin yutdingiz, havolani bosing" degan xabar keldi. Xavfsizlik qoidalariga ko'ra nima qilasiz? 3 qadam yozing.
+9. Hozir ishlatayotgan brauzeringiz nomini va yana 3 ta brauzerni yozing.
+10. Domen nomi bo'lmaganida saytlardan foydalanish qanday bo'lar edi? 2–3 gapda yozing.

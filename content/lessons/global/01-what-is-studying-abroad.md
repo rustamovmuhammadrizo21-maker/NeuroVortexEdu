@@ -31,7 +31,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "\"Abituriyent\" kim?", "options": ["Universitetni tugatgan odam", "Universitetga kirishga hujjat topshirayotgan odam", "Universitet o'qituvchisi", "Faqat magistrant"], "correctIndex": 1, "explanation": "Abituriyent — o'quv yurtiga kirish uchun ariza topshirayotgan yoki tayyorlanayotgan shaxs." },
       { "id": "q3", "type": "true_false", "prompt": "Bakalavriat barcha davlatlarda aynan 4 yil davom etadi.", "correctIndex": 1, "explanation": "Noto'g'ri. Davomiyligi davlat, universitet va yo'nalishga qarab farq qiladi. Aniq muddatni har doim universitetning rasmiy saytidan tekshiring." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Ko'pchilik universitetlarda \"Major\" so'zi nimani bildiradi?", "options": ["Universitet rektori", "Asosiy mutaxassislik (yo'nalish)", "Yotoqxona", "Kirish imtihoni"], "correctIndex": 1, "explanation": "Major — talabaning asosiy o'qish yo'nalishi, masalan Computer Science yoki Economics." },
-      { "id": "q5", "type": "short_answer", "prompt": "Bakalavr darajasi ingliz tilida qanday ataladi? (... degree)", "acceptedAnswers": ["Bachelor", "Bachelor's", "Bachelor's degree", "Bachelor degree"], "explanation": "Bachelor's degree — bakalavr darajasi. Master's degree — magistr darajasi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Bakalavr darajasi ingliz tilida qanday ataladi? (... degree)", "acceptedAnswers": ["Bachelor", "Bachelor's", "Bachelor's degree", "Bachelor degree"], "explanation": "Bachelor's degree — bakalavr darajasi. Master's degree — magistr darajasi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Ariza topshirishning oxirgi muddati qaysi atama bilan ataladi?", "options": ["Deadline", "Tuition fee", "Foundation year", "Major"], "correctIndex": 0, "explanation": "Deadline: oxirgi muddat. Tuition fee esa o'qish to'lovi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "\"Tuition fee\" nima?", "options": ["Kirish imtihoni", "Viza turi", "O'qish uchun to'lov (kontrakt)", "Yotoqxona ijarasi"], "correctIndex": 2, "explanation": "Tuition fee faqat o'qish to'lovi, yashash xarajatlari alohida." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Xorijda o'qishning qiyinchiliklariga qaysi biri kiradi?", "options": ["Mustaqil hayotga o'rganish", "Yangi til va madaniyatga moslashish", "Xalqaro do'stlar orttirish", "Chet tilini chuqur o'rganish"], "correctIndex": 1, "explanation": "Moslashish vaqt va sabr talab qiladi. Qolganlari afzalliklar." },
+      { "id": "q9", "type": "true_false", "prompt": "\"Foundation year\" har bir universitetda majburiy.", "correctIndex": 1, "explanation": "Bu ba'zi davlatlardagi tayyorlov yili. U har bir universitetda bo'lmaydi va talablari turlicha." },
+      { "id": "q10", "type": "short_answer", "prompt": "\"O'quv yurtiga qabul jarayoni\" ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["admission", "admissions"], "explanation": "Admission: qabul jarayoni. Application esa arizaning o'zi." }
     ]
   }
 }
@@ -106,3 +111,9 @@ Biz sizga **qanday o'ylash va qayerdan tekshirishni** o'rgatamiz. Aniq ma'lumotn
 2. Sizni qaysi yo'nalish (major) qiziqtiradi? 2–3 ta variantni yozing va nima uchun qiziqtirishini tushuntiring.
 3. Xorijda o'qishning siz uchun eng muhim 3 ta afzalligi va eng katta 3 ta qiyinchiligini yozing.
 4. Oila a'zolaringiz bilan suhbatlashing: ular sizning rejangiz haqida nima deb o'ylashadi?
+5. Oliy ta'limning uch bosqichini tartib bilan, o'zbekcha va inglizcha nomi bilan yozing.
+6. Quyidagi juftliklarning farqini bir gapdan tushuntiring: admission va application, major va program, tuition fee va scholarship.
+7. Bitta davlatni tanlang va o'sha yerdagi biror universitetda bakalavriat necha yil davom etishini rasmiy saytdan toping. Havola va sanani yozing.
+8. O'zbekistondagi va xorijdagi o'qishni o'zingiz uchun 4 ta belgi bo'yicha solishtiring, masalan til, xarajat, masofa, yo'nalish.
+9. Xorijda o'qiyotgan yoki o'qib kelgan tanishingizga beradigan 5 ta savol tayyorlang.
+10. Nega bu kursda aniq ball va muddatlar yozilmaydi? O'z so'zlaringiz bilan 2–3 gapda tushuntiring.

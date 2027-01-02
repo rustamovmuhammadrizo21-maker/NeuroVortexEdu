@@ -28,7 +28,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "1 baytda nechta bit bor?", "options": ["2", "4", "8", "10"], "correctIndex": 2, "explanation": "1 bayt = 8 bit. Masalan, `01000001` — bitta bayt." },
       { "id": "q3", "type": "multiple_choice", "prompt": "Qaysi birlik eng katta?", "options": ["Megabayt (MB)", "Kilobayt (KB)", "Terabayt (TB)", "Gigabayt (GB)"], "correctIndex": 2, "explanation": "Tartib: bayt < KB < MB < GB < TB. Terabayt eng katta." },
       { "id": "q4", "type": "true_false", "prompt": "Rasm va musiqa ham kompyuterda oxir-oqibat 0 va 1 lar ko'rinishida saqlanadi.", "correctIndex": 0, "explanation": "To'g'ri. Kompyuterdagi barcha ma'lumot — matn, rasm, ovoz, video — 0 va 1 lar ketma-ketligi sifatida saqlanadi." },
-      { "id": "q5", "type": "short_answer", "prompt": "2 ta bit yordamida nechta turli kombinatsiya hosil qilish mumkin? (son bilan yozing)", "acceptedAnswers": ["4", "to'rt"], "explanation": "00, 01, 10, 11 — jami 4 ta. Har bir yangi bit kombinatsiyalar sonini 2 baravar oshiradi." }
+      { "id": "q5", "type": "short_answer", "prompt": "2 ta bit yordamida nechta turli kombinatsiya hosil qilish mumkin? (son bilan yozing)", "acceptedAnswers": ["4", "to'rt"], "explanation": "00, 01, 10, 11 — jami 4 ta. Har bir yangi bit kombinatsiyalar sonini 2 baravar oshiradi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "3 ta bit bilan nechta turli kombinatsiya hosil bo'ladi?", "options": ["3", "9", "6", "8"], "correctIndex": 3, "explanation": "Har bir yangi bit sonini 2 baravar oshiradi: 2 · 2 · 2 = 8." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bitta bayt nechta turli qiymatni ifodalay oladi?", "options": ["1024", "100", "256", "8"], "correctIndex": 2, "explanation": "8 ta bit: 2 ning 8-darajasi, ya'ni 256." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Rasmni tashkil qiladigan eng mayda nuqta nima deb ataladi?", "options": ["Piksel", "Kadr", "Yadro", "Bayt"], "correctIndex": 0, "explanation": "Rasm piksellardan iborat, har bir piksel rangi sonlar bilan yoziladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Internet tezligi 80 Mbit/s. Bu soniyasiga taxminan necha megabayt?", "options": ["640 MB", "8 MB", "80 MB", "10 MB"], "correctIndex": 3, "explanation": "1 bayt = 8 bit, shuning uchun 80 / 8 = 10 MB." },
+      { "id": "q10", "type": "true_false", "prompt": "Internet tezligi odatda bitlarda, fayl hajmi esa baytlarda o'lchanadi.", "correctIndex": 0, "explanation": "Tezlik Mbit/s da, fayl hajmi MB da yoziladi. Farqi 8 baravar." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Butun dunyo alifbolari va emojilarni kodlash standarti qaysi?", "options": ["Gigabayt", "Wi-Fi", "Unicode", "Piksel"], "correctIndex": 2, "explanation": "ASCII asosan lotin harflari uchun, Unicode esa barcha tillar uchun." },
+      { "id": "q12", "type": "short_answer", "prompt": "2 baytda nechta bit bor? (son bilan yozing)", "acceptedAnswers": ["16", "o'n olti"], "explanation": "1 bayt = 8 bit, 2 bayt = 16 bit." }
     ]
   }
 }
@@ -121,3 +128,9 @@ Internet tezligi odatda **bit**larda o'lchanadi: **Mbit/s** (megabit/soniya). Fa
 2. Telefoningizdagi bitta surat va bitta video hajmini toping. Ular necha MB?
 3. Telefon xotirangiz 64 GB. Har bir surat taxminan 4 MB bo'lsa, taxminan nechta surat sig'adi? (1 GB ≈ 1000 MB deb hisoblang.)
 4. Internet tezligi 80 Mbit/s. 100 MB lik faylni yuklab olish taxminan necha soniya davom etadi?
+5. Quyidagilarni kichigidan kattasiga tartiblang: 1 GB, 500 KB, 1 TB, 20 MB, 8 bit.
+6. `Salom` so'zi ASCII bo'yicha necha bayt va necha bit joy egallaydi?
+7. 4 ta bit bilan nechta kombinatsiya hosil bo'ladi? Avval hisoblang, keyin yozib tekshiring (javob: 16).
+8. Fleshka hajmi 32 GB. Har biri 2 GB lik filmlardan taxminan nechta sig'adi (javob: 16)?
+9. `A` harfi 65, `B` harfi 66 soni bilan kodlanadi. `D` va `F` harflarining sonini toping (javob: 68 va 70).
+10. 512 GB lik disk kompyuterda nega biroz kamroq ko'rinishini o'z so'zlaringiz bilan tushuntiring.

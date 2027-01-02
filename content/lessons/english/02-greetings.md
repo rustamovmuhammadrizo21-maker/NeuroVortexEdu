@@ -29,7 +29,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "\"How are you?\" savoliga eng mos javob qaysi?", "options": ["I'm 15.", "I'm fine, thank you.", "I'm from Tashkent.", "My name is Ali."], "correctIndex": 1, "explanation": "\"How are you?\" — \"Qalaysiz?\" degani. Javob: \"I'm fine, thank you. And you?\"" },
       { "id": "q3", "type": "true_false", "prompt": "\"Good night\" uchrashganda salomlashish uchun ishlatiladi.", "correctIndex": 1, "explanation": "Noto'g'ri. \"Good night\" — \"Xayrli tun\": xayrlashganda yoki uxlashdan oldin aytiladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "\"Men 14 yoshdaman\" inglizcha qanday aytiladi?", "options": ["I have 14 years.", "I am 14 years old.", "I 14 years.", "My years is 14."], "correctIndex": 1, "explanation": "Ingliz tilida yosh \"to be\" fe'li bilan aytiladi: I am 14 (years old). \"I have 14 years\" — keng tarqalgan xato." },
-      { "id": "q5", "type": "short_answer", "prompt": "\"Tanishganimdan xursandman\" iborasini inglizcha yozing (Nice to ... you).", "acceptedAnswers": ["Nice to meet you", "Nice to meet you!", "nice to meet you"], "explanation": "Nice to meet you — birinchi marta tanishganda aytiladi. Javob: Nice to meet you too." }
+      { "id": "q5", "type": "short_answer", "prompt": "\"Tanishganimdan xursandman\" iborasini inglizcha yozing (Nice to ... you).", "acceptedAnswers": ["Nice to meet you", "Nice to meet you!", "nice to meet you"], "explanation": "Nice to meet you — birinchi marta tanishganda aytiladi. Javob: Nice to meet you too." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Soat 15:00 da o'qituvchingizni ko'rdingiz. Nima deysiz?", "options": ["See you!", "Good night!", "Good morning!", "Good afternoon!"], "correctIndex": 3, "explanation": "Tushdan keyin Good afternoon deyiladi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "`Where are you from?` savoliga mos javob qaysi?", "options": ["I'm 15.", "I'm a student.", "I'm fine, thanks.", "I'm from Uzbekistan."], "correctIndex": 3, "explanation": "Savol \"Qayerdansiz?\" degani." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Kimdir sizga `Nice to meet you!` dedi. Qanday javob berasiz?", "options": ["Not bad.", "Good night!", "Nice to meet you too!", "I'm 14 years old."], "correctIndex": 2, "explanation": "too: \"men ham\" ma'nosini beradi." },
+      { "id": "q9", "type": "true_false", "prompt": "`See you tomorrow!` xayrlashganda aytiladi.", "correctIndex": 0, "explanation": "Ma'nosi: \"Ertagacha!\"" },
+      { "id": "q10", "type": "short_answer", "prompt": "Bo'sh joyni to'ldiring: I ___ in Samarkand. (\"yashayman\")", "acceptedAnswers": ["live"], "explanation": "I live in Samarkand: Men Samarqandda yashayman." }
     ]
   }
 }
@@ -130,3 +135,9 @@ Xayrlashish:
 2. Soat 8:00, 14:00 va 19:00 da qanday salomlashasiz? Har biri uchun bitta ibora yozing.
 3. Do'stingiz yoki oila a'zongiz bilan juftlikda mashq qiling: bir-biringizdan ism, yosh va shaharni inglizcha so'rang.
 4. Xatolarni toping va tuzating: `I have 13 years.`, `Good night! How are you?` (ertalab uchrashganda), `My name Aziz.`
+5. Ikki o'quvchi birinchi marta tanishadigan 6 qatorli suhbat yozing.
+6. Savollarga o'zingiz haqingizda javob yozing: What's your name? How old are you? Where are you from? Where do you live?
+7. `How are you?` savoliga 4 xil javob yozing va har birining ma'nosini ayting.
+8. Qisqa shaklda yozing: *I am from Uzbekistan. What is your name? I am a student.*
+9. Ingliz tiliga tarjima qiling: *Salom! Mening ismim Laylo. Men 14 yoshdaman. Men Buxorodanman. Ko'rishguncha!*
+10. Quyidagilarni salomlashish va xayrlashishga ajrating: *Hello, Bye, Good evening, See you later, Hi, Good night, Good morning, Have a nice day.*

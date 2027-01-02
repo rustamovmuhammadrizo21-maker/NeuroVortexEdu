@@ -33,7 +33,16 @@
       { "id": "q3", "type": "true_false", "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `a[5]` IndexError xatosini beradi.", "correctIndex": 0, "explanation": "To'g'ri. Ro'yxatda 5 ta element bor, oxirgi indeks len(a) - 1 = 4. a[5] mavjud emas." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Bitta qatorda bo'sh joy bilan berilgan sonlarni ro'yxatga o'qishning to'g'ri usuli qaysi?", "options": ["a = input()", "a = int(input())", "a = list(map(int, input().split()))", "a = input().split()"], "correctIndex": 2, "explanation": "split() satrni bo'laklarga ajratadi, map(int, ...) har bir bo'lakni songa aylantiradi, list(...) esa ro'yxatga yig'adi. input().split() faqat matnlar ro'yxatini beradi." },
       { "id": "q5", "type": "multiple_choice", "prompt": "`a = [3, 1, 2]` uchun `print(*a)` ekranga nima chiqaradi?", "options": ["[3, 1, 2]", "3 1 2", "312", "3, 1, 2"], "correctIndex": 1, "explanation": "Yulduzcha ro'yxatni alohida qiymatlarga yoyadi, print ularni bo'sh joy bilan chiqaradi." },
-      { "id": "q6", "type": "short_answer", "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `sum(a)` nechaga teng?", "acceptedAnswers": ["27"], "explanation": "3 + 8 + 2 + 9 + 5 = 27." }
+      { "id": "q6", "type": "short_answer", "prompt": "`a = [3, 8, 2, 9, 5]` bo'lsa, `sum(a)` nechaga teng?", "acceptedAnswers": ["27"], "explanation": "3 + 8 + 2 + 9 + 5 = 27." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2]\na.append(4)\nprint(len(a))", "options": ["5", "3", "17", "4"], "correctIndex": 3, "explanation": "`append` oxiriga bitta element qo'shadi: 3 + 1 = 4 ta element." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\na[2] = 7\nprint(*a)", "options": ["7 8 2 9 5", "3 8 7 9 5", "3 8 2 7 9 5", "3 7 2 9 5"], "correctIndex": 1, "explanation": "`a[2]` uchinchi element, chunki indekslar noldan boshlanadi. 2 o'rniga 7 yoziladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\nprint(max(a) - min(a))", "options": ["9", "2", "11", "7"], "correctIndex": 3, "explanation": "Eng kattasi 9, eng kichigi 2, ayirmasi 7." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 1, 2]\nb = sorted(a)\nprint(*a)", "options": ["1 2 3", "[3, 1, 2]", "3 1 2", "3 2 1"], "correctIndex": 2, "explanation": "`sorted(a)` yangi ro'yxat qaytaradi, `a` ning o'zi o'zgarmaydi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\ncnt = 0\nfor x in a:\n    if x % 2 == 0:\n        cnt += 1\nprint(cnt)", "options": ["3", "10", "5", "2"], "correctIndex": 3, "explanation": "Juft sonlar 8 va 2, demak 2 ta." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "`n` ta elementli ro'yxatda oxirgi elementning indeksi nechaga teng?", "options": ["n - 1", "n + 1", "1", "n"], "correctIndex": 0, "explanation": "Indekslar 0 dan boshlanadi, shuning uchun oxirgisi `n - 1`." },
+      { "id": "q13", "type": "true_false", "prompt": "`a = a.sort()` yozilgandan keyin `a` tartiblangan ro'yxat bo'lib qoladi.", "correctIndex": 1, "explanation": "`sort()` hech narsa qaytarmaydi, shuning uchun `a` ga `None` yoziladi. Shunchaki `a.sort()` yozing." },
+      { "id": "q14", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [4, 1, 3]\na.sort(reverse=True)\nprint(*a)", "options": ["4 3 1", "3 1 4", "4 1 3", "1 3 4"], "correctIndex": 0, "explanation": "`reverse=True` kattadan kichikka tartiblaydi." },
+      { "id": "q15", "type": "short_answer", "prompt": "`a = [10, 20, 30, 40]` bo'lsa, `a[-2]` nechaga teng?", "acceptedAnswers": ["30"], "explanation": "`a[-1]` oxirgisi (40), `a[-2]` oxiridan ikkinchisi (30)." }
     ]
   }
 }
@@ -185,3 +194,10 @@ Yulduzcha ro'yxatni alohida sonlarga yoyadi.
 3. `n` ta son berilgan. Ularni teskari tartibda (oxiridan boshiga) chiqaring.
 4. `n` ta son berilgan. Nechta son manfiy ekanini sanang.
 5. `n` ta son berilgan. Ularni kichikdan kattaga tartiblab, bo'sh joy bilan chiqaring.
+6. `n` ta son berilgan. Eng katta sonning **indeksini** chiqaring (birinchi uchragani). Kirish: `5` va `3 8 2 9 5` → Chiqish: `3`.
+7. `n` ta son berilgan. Faqat juft sonlarni bitta qatorda chiqaring. Kirish: `5` va `3 8 2 9 4` → Chiqish: `8 2 4`.
+8. `n` ta son va alohida qatorda `x` berilgan. `x` ro'yxatda necha marta uchrashini sanang.
+9. `n` ta son berilgan. Har birini 2 ga ko'paytirib, yangi ro'yxat tuzing va chiqaring. Kirish: `3` va `1 5 7` → Chiqish: `2 10 14`.
+10. `n` ta son berilgan. O'rta arifmetikdan katta bo'lgan sonlar nechta? Kirish: `4` va `1 2 3 10` → Chiqish: `1`.
+11. Ro'yxatning birinchi va oxirgi elementini almashtirib chiqaring. Kirish: `4` va `1 2 3 4` → Chiqish: `4 2 3 1`.
+12. `n` ta son berilgan. Kattadan kichikka tartiblab, eng katta uchtasini chiqaring. Kirish: `5` va `3 8 2 9 5` → Chiqish: `9 8 5`.

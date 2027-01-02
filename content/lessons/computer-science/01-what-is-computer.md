@@ -29,7 +29,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Quyidagilardan qaysi biri ham kompyuter hisoblanadi?", "options": ["Smartfon", "Oddiy qog'oz daftar", "Qalam", "Stol"], "correctIndex": 0, "explanation": "Smartfon ma'lumot qabul qiladi, qayta ishlaydi, saqlaydi va natija chiqaradi — demak u ham kompyuter." },
       { "id": "q3", "type": "true_false", "prompt": "Kompyuter o'zi mustaqil o'ylaydi va dasturda yozilmagan ishlarni ham bajaradi.", "correctIndex": 1, "explanation": "Noto'g'ri. Kompyuter juda tez, lekin faqat dasturda yozilgan buyruqlarni bajaradi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Kalkulyatorda 2 + 3 ni hisoblaganda \"qayta ishlash\" bosqichi qaysi?", "options": ["Tugmalarni bosish", "2 va 3 ni qo'shish", "Ekranda 5 ko'rinishi", "Kalkulyatorni yoqish"], "correctIndex": 1, "explanation": "Tugmalar — kirish, qo'shish amali — qayta ishlash, ekrandagi 5 — chiqish." },
-      { "id": "q5", "type": "short_answer", "prompt": "Ingliz tilida \"kirish\" (ma'lumot kiritish) so'zi qanday yoziladi?", "acceptedAnswers": ["input"], "explanation": "Input — kirish, output — chiqish. Bu so'zlar dasturlashda juda ko'p ishlatiladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Ingliz tilida \"kirish\" (ma'lumot kiritish) so'zi qanday yoziladi?", "acceptedAnswers": ["input"], "explanation": "Input — kirish, output — chiqish. Bu so'zlar dasturlashda juda ko'p ishlatiladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Suratning galereyaga yozilishi kompyuter ishining qaysi bosqichi?", "options": ["Kirish", "Saqlash", "Chiqish", "Qayta ishlash"], "correctIndex": 1, "explanation": "Ma'lumot keyin ham kerak bo'lishi uchun xotiraga yoziladi, bu saqlash bosqichi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagilardan qaysi biri kirish (input) bosqichiga misol bo'ladi?", "options": ["Karnaydan ovoz chiqishi", "Printerdan qog'oz chiqishi", "Mikrofonga gapirish", "Ekranda rasm ko'rinishi"], "correctIndex": 2, "explanation": "Mikrofon orqali kompyuterga ma'lumot beriladi. Qolganlari chiqish." },
+      { "id": "q8", "type": "true_false", "prompt": "Computer Science va dasturlash bir xil narsa.", "correctIndex": 1, "explanation": "Dasturlash Computer Science ning faqat bir qismi. Bu fan ma'lumotlarni saqlash, uzatish va himoya qilishni ham o'rganadi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Dasturda xato bo'lsa, kompyuter nima qiladi?", "options": ["Xato buyruqni ham aynan bajaradi", "Foydalanuvchidan maslahat so'raydi", "Ishlashdan bosh tortadi", "Xatoni o'zi tuzatadi"], "correctIndex": 0, "explanation": "Kompyuter o'zi o'ylamaydi. U dasturda nima yozilgan bo'lsa, shuni bajaradi." },
+      { "id": "q10", "type": "short_answer", "prompt": "Ingliz tilida \"chiqish\" (natija chiqarish) so'zi qanday yoziladi?", "acceptedAnswers": ["output"], "explanation": "Output: chiqish, input: kirish." }
     ]
   }
 }
@@ -118,3 +123,9 @@ Computer Science faqat dasturlash emas. Dasturlash uning bir qismi, xuddi matema
 2. Bankomatdan pul yechish jarayonini kirish, qayta ishlash, saqlash va chiqish bosqichlariga ajrating.
 3. Telefoningizda xabar yuborishda qaysi qismlar kirish, qaysilari chiqish vazifasini bajaradi?
 4. **O'ylab ko'ring:** nima uchun "kompyuter xato qildi" deyish har doim ham to'g'ri emas?
+5. Musiqa tinglash jarayonini kirish, qayta ishlash, saqlash va chiqish bosqichlariga ajratib jadval tuzing.
+6. Quyidagilarni kirish yoki chiqishga ajrating: klaviaturada yozish, printerdan qog'oz chiqishi, ekranga tegish, karnay ovozi, kamera.
+7. O'yin o'ynayotganda to'rt bosqichning har biriga bittadan misol yozing.
+8. Kalkulyator 7 × 8 ni hisoblaganda har bir bosqichda nima bo'lishini yozing.
+9. Ko'chada yoki do'konda ko'rgan 3 ta qurilmani yozing, ularning ichida kompyuter bor. Ular qanday ma'lumot qabul qiladi?
+10. Computer Science javob izlaydigan savollardan qaysi biri sizga eng qiziq? Sababini 2–3 gapda yozing.

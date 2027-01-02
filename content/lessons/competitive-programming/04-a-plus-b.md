@@ -30,7 +30,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Masala ikki sonning yig'indisini so'raydi. Qaysi Python yechimi \"Wrong Answer\" olishi mumkin?", "options": ["print(a + b)", "print(\"Javob:\", a + b)", "print(b + a)", "print(sum([a, b]))"], "correctIndex": 1, "explanation": "Tizim chiqishni misoldagi javob bilan solishtiradi. \"Javob:\" degan ortiqcha so'z tufayli chiqish mos kelmaydi va Wrong Answer bo'ladi." },
       { "id": "q3", "type": "multiple_choice", "prompt": "\"Compilation Error\" odatda nima sababdan chiqadi?", "options": ["Javob noto'g'ri", "Kodda sintaksis xatosi bor (masalan, qavs yopilmagan)", "Dastur juda sekin", "Internet uzildi"], "correctIndex": 1, "explanation": "Tizim kodni tushuna olmasa — masalan, qavs yoki qo'shtirnoq yopilmagan bo'lsa — dastur umuman ishga tushmaydi." },
       { "id": "q4", "type": "true_false", "prompt": "Misoldagi testdan o'tgan yechim har doim Accepted oladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Tizimda yashirin testlar ko'p. Misoldan o'tish yaxshi belgi, lekin kafolat emas." },
-      { "id": "q5", "type": "short_answer", "prompt": "Vaqt chegarasidan oshib ketgan yechimga beriladigan natijaning qisqartmasini yozing (3 harf).", "acceptedAnswers": ["TLE", "Time Limit Exceeded"], "explanation": "TLE — Time Limit Exceeded: dastur belgilangan vaqtdan (masalan, 1 soniyadan) uzoq ishladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Vaqt chegarasidan oshib ketgan yechimga beriladigan natijaning qisqartmasini yozing (3 harf).", "acceptedAnswers": ["TLE", "Time Limit Exceeded"], "explanation": "TLE — Time Limit Exceeded: dastur belgilangan vaqtdan (masalan, 1 soniyadan) uzoq ishladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Masalaning qaysi qismi dasturga nima va qanday shaklda berilishini aytadi?", "options": ["Vaqt chegarasi", "Chiqish ma'lumotlari", "Masala nomi", "Kirish ma'lumotlari"], "correctIndex": 3, "explanation": "\"Kirish ma'lumotlari\" qismida nima berilishi va uning joylashuvi yoziladi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Dastur ishlash paytida 0 ga bo'lib, to'xtab qoldi. Qaysi natija chiqadi?", "options": ["Compilation Error (CE)", "Time Limit Exceeded (TLE)", "Accepted (AC)", "Runtime Error (RE)"], "correctIndex": 3, "explanation": "Ishlash paytidagi xato Runtime Error deyiladi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Cheklov `1 ≤ A, B ≤ 1000` nimani bildiradi?", "options": ["Masalada 1000 ta test bor", "A va B ning har biri 1 dan 1000 gacha bo'ladi", "Javob 1000 dan oshmaydi", "Dastur 1000 soniya ishlaydi"], "correctIndex": 1, "explanation": "Cheklovlar kirishdagi sonlar qaysi oraliqda bo'lishini aytadi. Javob esa 2000 gacha bo'lishi mumkin." },
+      { "id": "q9", "type": "true_false", "prompt": "`input(\"Sonni kiriting: \")` deb yozilgan so'rov matni tekshiruvchi tizimda Wrong Answer'ga sabab bo'lishi mumkin.", "correctIndex": 0, "explanation": "So'rov matni ham ekranga chiqadi va javobga qo'shilib ketadi. `input()` ichiga matn yozmang." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bitta qatorda `100 250` kiritildi. Kod nima chiqaradi?\n\na, b = map(int, input().split())\nprint(a + b)", "options": ["100 250", "Xato beradi", "350", "100250"], "correctIndex": 2, "explanation": "Ikkala bo'lak songa aylanadi va qo'shiladi: 100 + 250 = 350." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "`a = int(input())` qatoriga `3 4` kiritilsa nima bo'ladi?", "options": ["a = 3 bo'ladi", "Xato chiqadi", "a = 34 bo'ladi", "a = 7 bo'ladi"], "correctIndex": 1, "explanation": "`input()` butun qatorni o'qiydi, `int(\"3 4\")` esa ValueError beradi. `split()` kerak." },
+      { "id": "q12", "type": "short_answer", "prompt": "Javobi noto'g'ri yechimga beriladigan natijaning qisqartmasini yozing (2 harf).", "acceptedAnswers": ["WA", "Wrong Answer"], "explanation": "WA: Wrong Answer, ya'ni qaysidir testda javob noto'g'ri." }
     ]
   }
 }
@@ -158,3 +165,8 @@ Agar WA olsangiz, xafa bo'lmang: eng tajribali dasturchilar ham har kuni WA olad
 3. **A · B va A + B:** ikki son berilgan. Bitta qatorda bo'sh joy bilan avval yig'indini, keyin ko'paytmani chiqaring. Kirish: `2 5` → Chiqish: `7 10`.
 4. Timus 1000 masalasiga yechim yuboring va natijani (verdiktni) yozib qo'ying.
 5. **O'ylab ko'ring:** `print("Natija =", a + b)` deb yozgan do'stingizga nega WA olganini qanday tushuntirasiz?
+6. Ikki son ikki alohida qatorda berilgan. Yig'indisini chiqaring. Kirish: `8` va `15` → Chiqish: `23`.
+7. Uch son bitta qatorda berilgan. Yig'indisini chiqaring. Kirish: `1 10 100` → Chiqish: `111`.
+8. To'g'ri to'rtburchak tomonlari bitta qatorda berilgan. Perimetrini chiqaring. Kirish: `4 6` → Chiqish: `20`.
+9. Yuqoridagi uch yechimning har biri uchun o'zingiz yana 2 tadan test o'ylab toping va tekshiring.
+10. AC, WA, CE, RE va TLE ning har biri nimani bildirishini o'z so'zlaringiz bilan bir gapdan yozing.

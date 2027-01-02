@@ -30,7 +30,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Need-based grant nimaga asoslanadi?", "options": ["Oilaning to'lov imkoniyatiga", "Sport natijalariga", "Faqat baholarga", "Universitet reytingiga"], "correctIndex": 0, "explanation": "Need-based — moliyaviy ehtiyojga ko'ra: oila qancha to'lay olishi hisobga olinadi." },
       { "id": "q3", "type": "true_false", "prompt": "\"Full tuition\" grant har doim yashash, ovqat va chipta xarajatlarini ham qoplaydi.", "correctIndex": 1, "explanation": "Noto'g'ri. Full tuition odatda faqat o'qish to'lovini qoplaydi. Yashash va boshqa xarajatlar alohida bo'lishi mumkin. Grant shartlarini diqqat bilan o'qing." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Quyidagilardan qaysi biri firibgarlik belgisi?", "options": ["Grant shartlari universitetning rasmiy saytida e'lon qilingan", "\"Grantni kafolatlaymiz, faqat oldindan pul to'lang\" degan taklif", "Grant tanlov asosida beriladi", "Arizada esse so'ralgan"], "correctIndex": 1, "explanation": "Grantni hech kim kafolatlay olmaydi. \"Grant uchun oldindan to'lov\" talab qilish — firibgarlikning klassik belgisi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Grant (stipendiya) ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["scholarship", "grant"], "explanation": "Scholarship — grant yoki stipendiya. Ba'zan grant so'zi ham ishlatiladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Grant (stipendiya) ingliz tilida qanday ataladi? (bitta so'z)", "acceptedAnswers": ["scholarship", "grant"], "explanation": "Scholarship — grant yoki stipendiya. Ba'zan grant so'zi ham ishlatiladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Grant va ta'lim kreditining asosiy farqi nima?", "options": ["Ular orasida farq yo'q", "Grant doim foizi bilan qaytariladi", "Kredit faqat xorijliklarga beriladi", "Grant odatda qaytarilmaydi, kredit qaytariladi"], "correctIndex": 3, "explanation": "Kredit ko'pincha foizi bilan qaytariladi. Grantning ham shartlari bo'lishi mumkin, ularni o'qish kerak." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "O'qish to'lovi va yashash xarajatlarining katta qismini yoki hammasini qoplaydigan grant qanday ataladi?", "options": ["Full ride / fully funded", "Full tuition", "Partial", "Need-based"], "correctIndex": 0, "explanation": "Full tuition faqat o'qish to'lovini, full ride esa yashash xarajatlarini ham qamrab oladi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Abituriyentlar ko'pincha qaysi xarajatni hisobga olishni unutadi?", "options": ["Yashash xarajatlari", "Ariza topshirish muddati", "Kontrakt summasi", "O'qish to'lovi"], "correctIndex": 0, "explanation": "Yashash joyi, ovqat va sug'urta ham katta summa bo'lishi mumkin." },
+      { "id": "q9", "type": "true_false", "prompt": "Ba'zi grantlarda baholarni saqlab turish yoki vatanga qaytib ishlash kabi majburiyatlar bo'ladi.", "correctIndex": 0, "explanation": "Shuning uchun grant shartlarini oxirigacha o'qish kerak." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Grant haqidagi e'lonni qayerdan tekshirish kerak?", "options": ["E'lon ostidagi izohlardan", "E'londagi rasm sifatidan", "Kanal obunachilari sonidan", "Grant beruvchining rasmiy saytidan"], "correctIndex": 3, "explanation": "Faqat rasmiy sayt ishonchli. Izoh va obunachilar sonini soxtalashtirish mumkin." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "O'quvchi olimpiada g'olibi va bahosi yuqori bo'lgani uchun grant oldi. Bu qaysi tur?", "options": ["Loan", "Merit-based", "Full ride", "Need-based"], "correctIndex": 1, "explanation": "Merit-based yutuqlar asosida beriladi." },
+      { "id": "q12", "type": "short_answer", "prompt": "Moliyaviy ehtiyojga ko'ra beriladigan grant turini yozing (... -based).", "acceptedAnswers": ["need-based", "need", "need based"], "explanation": "Need-based: oilaning moliyaviy imkoniyati hisobga olinadi." }
     ]
   }
 }
@@ -126,3 +133,9 @@ Grant mavzusida firibgarlar ko'p. Quyidagi belgilarni ko'rsangiz, to'xtang:
 2. Merit-based va need-based grantlar farqini do'stingizga 2–3 gapda tushuntiring.
 3. Bitta universitetning grantlar sahifasini toping: unda qanday grantlar bor va ular nimalarni qoplaydi? Sahifani ko'rgan sanangizni yozing.
 4. Ijtimoiy tarmoqda "100% grant kafolati" degan e'lonni ko'rdingiz. Uning ishonchli yoki ishonchsiz ekanini qanday tekshirasiz? Qadamlarni yozing.
+5. Partial, full tuition va full ride grantlarini jadvalda solishtiring: har biri nimani qoplaydi?
+6. O'zingizning merit-based grant uchun kuchli tomonlaringizni yozing. Qaysi birini kuchaytirish kerak?
+7. El-yurt umidi jamg'armasining rasmiy saytini toping. Hozir qaysi dasturlar e'lon qilingan? Sanani yozing.
+8. Bitta grant shartlarini o'qing va undagi majburiyatlarni ajratib yozing.
+9. Darsdagi firibgarlik belgilaridan foydalanib, do'stlaringiz uchun 5 banddan iborat eslatma tuzing.
+10. Grant qoplamaydigan xarajatlar uchun qanday yechimlar bo'lishi mumkin? Kamida 3 ta fikr yozing.

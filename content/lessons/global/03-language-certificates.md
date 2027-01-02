@@ -33,7 +33,12 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Til testlaridagi to'rt asosiy ko'nikma qaysilar?", "options": ["Matematika, fizika, kimyo, biologiya", "Listening, Reading, Writing, Speaking", "Grammatika, lug'at, imlo, tarjima", "Faqat Speaking"], "correctIndex": 1, "explanation": "Tinglab tushunish, o'qib tushunish, yozish va gapirish — to'rt asosiy ko'nikma." },
       { "id": "q3", "type": "true_false", "prompt": "Barcha universitetlar aynan bir xil test va bir xil ballni talab qiladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Qaysi testlar qabul qilinishi va qancha ball kerakligi har bir universitet va dasturda farq qiladi." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Kerakli ballni bilish uchun eng ishonchli manba qaysi?", "options": ["Do'stingizning aytgani", "Ijtimoiy tarmoqdagi post", "Universitet dasturining rasmiy sahifasi", "Bir necha yil oldingi maqola"], "correctIndex": 2, "explanation": "Talablar o'zgarib turadi. Faqat universitetning rasmiy, joriy sahifasiga tayaning." },
-      { "id": "q5", "type": "short_answer", "prompt": "IELTS natijasi qanday shkalada beriladi? (0 dan nechagacha — sonni yozing)", "acceptedAnswers": ["9"], "explanation": "IELTS natijasi 0 dan 9 gacha bo'lgan \"band\" shkalasida beriladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "IELTS natijasi qanday shkalada beriladi? (0 dan nechagacha — sonni yozing)", "acceptedAnswers": ["9"], "explanation": "IELTS natijasi 0 dan 9 gacha bo'lgan \"band\" shkalasida beriladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "Universitetga kirish uchun odatda IELTS ning qaysi turi kerak bo'ladi?", "options": ["IELTS Academic", "IELTS General Training", "IELTS Writing", "IELTS Listening"], "correctIndex": 0, "explanation": "Odatda Academic turi so'raladi. Aniq talabni universitet saytidan tekshiring." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Duolingo English Test \"adaptiv\" degani nima?", "options": ["Testni faqat markazda topshirish mumkin", "Testda faqat gapirish tekshiriladi", "Savollar hamma uchun bir xil bo'ladi", "Savollar javobingizga qarab qiyinlashadi yoki osonlashadi"], "correctIndex": 3, "explanation": "Adaptiv testda keyingi savol oldingi javoblaringizga bog'liq." },
+      { "id": "q8", "type": "true_false", "prompt": "Til sertifikatini juda erta olib qo'ysangiz, ariza vaqtida muddati o'tib qolishi mumkin.", "correctIndex": 0, "explanation": "Ko'p muassasalar natijani faqat cheklangan muddat, ko'pincha bir-ikki yil qabul qiladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "\"Testsiz sertifikat beramiz\" degan taklif nimaning belgisi?", "options": ["Firibgarlik", "Grant dasturi", "Yangi test turi", "Rasmiy chegirma"], "correctIndex": 0, "explanation": "Rasmiy test faqat rasmiy markazlarda yoki rasmiy platformada topshiriladi." },
+      { "id": "q10", "type": "short_answer", "prompt": "\"Tinglab tushunish\" ko'nikmasi inglizcha qanday ataladi?", "acceptedAnswers": ["Listening"], "explanation": "To'rt ko'nikma: Listening, Reading, Writing, Speaking." }
     ]
   }
 }
@@ -115,3 +120,9 @@ Ko'p muassasalar natijani faqat **cheklangan muddat** davomida, ko'pincha bir-ik
 2. Bitta xorijiy universitetning "English language requirements" sahifasini toping. Qaysi testlar qabul qilinadi? Sahifani ko'rgan sanangizni yozing.
 3. IELTS va Duolingo English Test rasmiy saytlarida namuna topshiriqlarni toping va bittasini sinab ko'ring.
 4. Ingliz tilini o'rganish uchun haftalik reja tuzing: har kuni 20–30 daqiqa, to'rt ko'nikmani navbatma-navbat mashq qiling.
+5. To'rt ko'nikmaning har biri uchun uyda bajarsa bo'ladigan bittadan mashq yozing.
+6. IELTS, TOEFL va DET ni jadvalda solishtiring: kim o'tkazadi, qayerda topshiriladi, natija shkalasi. Ma'lumotni rasmiy saytlardan oling.
+7. 3 ta universitet DET ni qabul qiladimi? Har biri uchun javob, havola va sanani yozing.
+8. CEFR bo'yicha hozirgi darajangizni taxmin qiling va nega shunday deb o'ylaganingizni yozing.
+9. Internetda "kafolatlangan ball" va'da qilgan e'lonni ko'rdingiz. Uning shubhali ekanini ko'rsatadigan 3 ta belgini yozing.
+10. Arizani kelasi yil topshirmoqchisiz. Testni qaysi oyda topshirish qulay? Natijaning amal qilish muddatini ham hisobga olib tushuntiring.

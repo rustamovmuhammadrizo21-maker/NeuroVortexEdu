@@ -33,7 +33,13 @@
       { "id": "q3", "type": "true_false", "prompt": "Algoritm qadamlarining tartibini o'zgartirsak ham natija doim bir xil bo'ladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Choyni piyolaga quyishni suvni qaynatishdan oldin bajarsak, natija chiqmaydi. Qadamlar tartibi muhim." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Algoritm albatta tugashi kerak. Bu qaysi xossa?", "options": ["Aniqlik", "Ketma-ketlik", "Cheklilik", "Natijaviylik"], "correctIndex": 2, "explanation": "Cheklilik — algoritm cheksiz davom etmasligi, chekli qadamdan keyin to'xtashi kerak." },
       { "id": "q5", "type": "multiple_choice", "prompt": "3, 8, 2, 9, 5 sonlari uchun eng katta sonni topish algoritmida \"eng katta\" qiymat necha marta yangilanadi (birinchi sonni eslab qolishni hisoblamaganda)?", "options": ["1", "2", "3", "4"], "correctIndex": 1, "explanation": "3 ni eslab qolamiz. 8 > 3 — yangilaymiz (1). 2 kichik. 9 > 8 — yangilaymiz (2). 5 kichik. Jami 2 marta." },
-      { "id": "q6", "type": "short_answer", "prompt": "1 dan 100 gacha sonlar yig'indisi n·(n+1)/2 formulasi bo'yicha nechaga teng?", "acceptedAnswers": ["5050"], "explanation": "100 · 101 / 2 = 5050." }
+      { "id": "q6", "type": "short_answer", "prompt": "1 dan 100 gacha sonlar yig'indisi n·(n+1)/2 formulasi bo'yicha nechaga teng?", "acceptedAnswers": ["5050"], "explanation": "100 · 101 / 2 = 5050." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Algoritmda \"kirish\" nima?", "options": ["Dasturdagi xato", "Birinchi yozilgan izoh", "Boshlang'ich ma'lumot", "Oxirgi natija"], "correctIndex": 2, "explanation": "Kirish algoritmga beriladigan boshlang'ich ma'lumot, chiqish esa natija." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Qaysi ko'rsatma algoritm qadami sifatida yetarlicha aniq?", "options": ["Ozroq kuting", "Yetarlicha aralashtiring", "Suvga biroz tuz soling", "Suvga 1 choy qoshiq tuz soling"], "correctIndex": 3, "explanation": "Aniqlik xossasi: qadam ikki xil tushunilmasligi kerak. \"Biroz\", \"ozroq\" aniq emas." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na = [3, 8, 2, 9, 5]\nmx = a[0]\nfor x in a:\n    if x > mx:\n        mx = x\nprint(mx)", "options": ["3", "5", "27", "9"], "correctIndex": 3, "explanation": "Kod eng katta sonni topadi: 3, keyin 8, keyin 9." },
+      { "id": "q10", "type": "true_false", "prompt": "Bitta masalani turli algoritmlar bilan yechish mumkin va ularning tezligi har xil bo'lishi mumkin.", "correctIndex": 0, "explanation": "Masalan, 1 dan n gacha yig'indini sikl bilan ham, formula bilan ham topish mumkin, formula ancha tez." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Nega `n * (n + 1) // 2` formulasi katta n uchun sikldan yaxshiroq?", "options": ["Kamroq harf yoziladi", "Faqat juft n uchun ishlaydi", "Natijasi aniqroq chiqadi", "Amallar soni n ga bog'liq emas"], "correctIndex": 3, "explanation": "Sikl n ta qo'shish bajaradi, formula esa doim bir nechta amal." },
+      { "id": "q12", "type": "short_answer", "prompt": "1 dan 10 gacha sonlar yig'indisi n·(n+1)/2 formulasi bo'yicha nechaga teng?", "acceptedAnswers": ["55"], "explanation": "10 · 11 / 2 = 55." }
     ]
   }
 }
@@ -157,3 +163,8 @@ Competitive programmingda har bir masalaning **vaqt chegarasi** bor (ko'pincha 1
 3. n ta son berilgan. Ularning nechtasi musbat ekanini topadigan algoritmni avval so'z bilan, keyin kodda yozing.
 4. 1 dan n gacha sonlar yig'indisini ikkala usulda hisoblang va n = 10, 100, 1000 uchun natijalar bir xil chiqishini tekshiring.
 5. O'ylab ko'ring: 1 dan n gacha **juft** sonlar yig'indisini sikl ishlatmasdan, formula bilan qanday topish mumkin?
+6. Quyidagi qadamlarni to'g'ri tartibga soling: *natijani chiqarish, sonlarni qo'shish, ikki sonni o'qish*.
+7. 3, 8, 2, 9, 5 sonlari uchun eng **kichik** sonni topish jadvalini darsdagidek qo'lda to'ldiring.
+8. Ro'yxatda berilgan `x` son bor yoki yo'qligini topadigan algoritmni so'z bilan, keyin kodda yozing.
+9. Ikki sonni kichikdan kattaga tartiblab chiqaradigan algoritmni psevdokodda yozing. Nechta taqqoslash kerak bo'ladi?
+10. Quyidagi ko'rsatmalarni aniqroq qilib qayta yozing: "Biroz kuting", "Ko'proq mashq qiling", "Uzoqroqqa boring".

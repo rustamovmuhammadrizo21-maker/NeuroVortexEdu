@@ -35,7 +35,16 @@
       { "id": "q3", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)", "options": ["10", "15", "4", "6"], "correctIndex": 0, "explanation": "i = 1, 2, 3, 4 (5 kirmaydi). 1 + 2 + 3 + 4 = 10." },
       { "id": "q4", "type": "true_false", "prompt": "while sikli ichida shartni o'zgartiradigan amal bo'lmasa, sikl cheksiz davom etishi mumkin.", "correctIndex": 0, "explanation": "To'g'ri. Shart doim rost qolsa, sikl hech qachon tugamaydi va dastur vaqt chegarasidan oshib ketadi." },
       { "id": "q5", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nfor i in range(1, 8):\n    if i == 5:\n        break\n    if i % 2 == 0:\n        continue\n    print(i)", "options": ["1 3", "1 3 5 7", "1 2 3 4", "1 3 5"], "correctIndex": 0, "explanation": "Juft sonlar continue bilan o'tkazib yuboriladi, 5 da break siklni to'xtatadi. Chiqadi: 1 va 3." },
-      { "id": "q6", "type": "short_answer", "prompt": "Siklni darhol to'xtatadigan kalit so'z qaysi?", "acceptedAnswers": ["break"], "explanation": "`break` siklni shu zahoti tugatadi; `continue` esa faqat joriy qadamni o'tkazib yuboradi." }
+      { "id": "q6", "type": "short_answer", "prompt": "Siklni darhol to'xtatadigan kalit so'z qaysi?", "acceptedAnswers": ["break"], "explanation": "`break` siklni shu zahoti tugatadi; `continue` esa faqat joriy qadamni o'tkazib yuboradi." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nfor i in range(5, 0, -1):\n    print(i, end=\" \")", "options": ["1 2 3 4 5", "5 4 3 2 1 0", "5 4 3 2 1", "4 3 2 1 0"], "correctIndex": 2, "explanation": "Qadam -1, 0 ning o'zi kirmaydi." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nx = 1\nwhile x < 20:\n    x *= 3\nprint(x)", "options": ["9", "27", "20", "18"], "correctIndex": 1, "explanation": "x: 1, 3, 9, 27. 27 < 20 yolg'on, sikl to'xtaydi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "1 dan n gacha (n ham kiradi) yurish uchun qaysi yozuv to'g'ri?", "options": ["`range(1, n + 1)`", "`range(n)`", "`range(1, n)`", "`range(0, n)`"], "correctIndex": 0, "explanation": "`range` ning oxirgi chegarasi kirmaydi, shuning uchun `n + 1` yoziladi." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nk = 0\nfor i in range(3):\n    for j in range(4):\n        k += 1\nprint(k)", "options": ["7", "4", "12", "3"], "correctIndex": 2, "explanation": "Tashqi siklning har bir qadamida ichki sikl 4 marta ishlaydi: 3 · 4 = 12." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nn = 472\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)", "options": ["3", "13", "472", "274"], "correctIndex": 1, "explanation": "Raqamlar yig'indisi: 2 + 7 + 4 = 13." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "Foydalanuvchi 0 kiritguncha sonlarni o'qish kerak. Qaysi sikl qulay?", "options": ["Sikl kerak emas", "`for`, chunki takrorlanishlar soni ma'lum", "`while`, chunki necha marta takrorlanishi oldindan noma'lum", "Ichma-ich ikkita `for`"], "correctIndex": 2, "explanation": "Takrorlanishlar soni noma'lum bo'lsa `while` qulay." },
+      { "id": "q13", "type": "true_false", "prompt": "`continue` siklni butunlay tugatadi.", "correctIndex": 1, "explanation": "`continue` faqat joriy qadamni o'tkazib yuboradi. Siklni `break` tugatadi." },
+      { "id": "q14", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nfor harf in \"olma\":\n    print(harf, end=\"-\")", "options": ["o-l-m-a-", "o l m a", "olma-", "o-l-m-a"], "correctIndex": 0, "explanation": "Har bir qadamda bitta harf va undan keyin `-` chiqadi, oxirgisidan keyin ham." },
+      { "id": "q15", "type": "short_answer", "prompt": "`for i in range(2, 11, 3)` sikli necha marta takrorlanadi?", "acceptedAnswers": ["3", "uch"], "explanation": "i = 2, 5, 8. Keyingisi 11 bo'lardi, u kirmaydi." }
     ]
   }
 }
@@ -255,3 +264,8 @@ Aslida ikkalasi bilan ham bir xil ishni qilish mumkin, lekin to'g'ri tanlov kodn
 5. Butun son berilgan. Uning nechta raqamdan iborat ekanini `while` yordamida toping. Sinov: 472 → 3. (0 uchun javob 1 bo'lishi kerak — buni alohida tekshiring.)
 6. n berilgan. n×n o'lchamdagi karra jadvalini chiqaring.
 7. Sonlar ketma-ket kiritiladi. 0 kiritilganda to'xtang va shu paytgacha kiritilgan sonlar yig'indisini chiqaring (`while` va `break`).
+8. n berilgan. n! (faktorial) ni sikl bilan hisoblang: 1 · 2 · ... · n. Sinov: n = 5 → 120.
+9. n berilgan. Ekranga n qatorli uchburchak chizing: birinchi qatorda 1 ta `*`, oxirgisida n ta `*`.
+10. a va b berilgan (a ≤ b). a dan b gacha 7 ga bo'linadigan sonlar nechta? Sinov: 1 va 30 → 4.
+11. Butun son berilgan. Raqamlarini teskari tartibda yozing (`while`, `% 10`, `// 10`). Sinov: 472 → 274.
+12. Bankka 1000 so'm qo'yildi, har yili u 2 baravar ko'payadi. Necha yilda 50000 so'mdan oshadi? `while` bilan toping (javob: 6).

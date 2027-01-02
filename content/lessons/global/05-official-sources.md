@@ -31,7 +31,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "Deadline \"15 January, 11:59 PM EST\" deb yozilgan. Nimaga e'tibor berish kerak?", "options": ["Faqat sanaga", "Sana bilan birga vaqt mintaqasiga (EST)", "Hech narsaga, bu muhim emas", "Faqat soatga"], "correctIndex": 1, "explanation": "EST — AQSh sharqiy vaqti. Toshkent vaqti bilan bu boshqa kun va soatga to'g'ri kelishi mumkin. Oxirgi kunga qoldirmang." },
       { "id": "q3", "type": "true_false", "prompt": "Bir yil oldin o'qigan talablar bu yil ham albatta o'zgarmagan bo'ladi.", "correctIndex": 1, "explanation": "Noto'g'ri. Talablar, muddatlar va to'lovlar har yili o'zgarishi mumkin. Har safar joriy yil sahifasini tekshiring." },
       { "id": "q4", "type": "multiple_choice", "prompt": "Ma'lumotni yozib olganda nimani ham qo'shib yozish foydali?", "options": ["Sahifa havolasi va uni ko'rgan sana", "Faqat universitet nomi", "Hech narsa", "Faqat rasmlar"], "correctIndex": 0, "explanation": "Havola va sana keyinroq ma'lumot yangilanganmi yoki yo'qligini tekshirishga yordam beradi." },
-      { "id": "q5", "type": "short_answer", "prompt": "Talablar sahifasi ko'pincha qanday nomlanadi? (... requirements)", "acceptedAnswers": ["Entry requirements", "Entry", "Admission requirements", "Admission", "Admissions requirements"], "explanation": "\"Entry requirements\" yoki \"Admission requirements\" — kirish talablari sahifasi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Talablar sahifasi ko'pincha qanday nomlanadi? (... requirements)", "acceptedAnswers": ["Entry requirements", "Entry", "Admission requirements", "Admission", "Admissions requirements"], "explanation": "\"Entry requirements\" yoki \"Admission requirements\" — kirish talablari sahifasi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "AQSh universitetlarining saytlari ko'pincha qaysi domen bilan tugaydi?", "options": [".net", ".com", ".edu", ".ac.uk"], "correctIndex": 2, "explanation": ".ac.uk Buyuk Britaniyaga xos. Bu qoida hamma davlatda bir xil emas." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Universitet saytida grantlar haqida ma'lumot odatda qaysi bo'limda bo'ladi?", "options": ["Key dates", "Campus map", "Scholarships / Financial aid", "Entry requirements"], "correctIndex": 2, "explanation": "Entry requirements kirish talablari, Key dates esa muddatlar uchun." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Norasmiy manbadan olingan muddat bilan nima qilish kerak?", "options": ["Umuman e'tibor bermaslik", "Do'stlarga tarqatish", "Rasmiy saytda tekshirish", "Darhol ishonish"], "correctIndex": 2, "explanation": "Norasmiy manba foydali bo'lishi mumkin, lekin har bir fakt rasmiy manbada tekshiriladi." },
+      { "id": "q9", "type": "true_false", "prompt": "Firibgarlar haqiqiy universitetnikiga o'xshash soxta sayt yaratishi mumkin.", "correctIndex": 0, "explanation": "Shuning uchun domen nomidagi kichik farqlarga ham e'tibor bering." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Vositachi (agent) bilan ishlaganda qaysi ish XATO?", "options": ["Universitetga o'zi ham yozish", "Shaxsiy kabinet parolini unga berish", "Arizani o'zi ham nazorat qilish", "Shartnomani diqqat bilan o'qish"], "correctIndex": 1, "explanation": "Parolni hech kimga bermang, arizangizni o'zingiz nazorat qiling." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Nega arizani oxirgi kunga qoldirmaslik kerak?", "options": ["Sayt sekinlashishi yoki hujjat yuklanmay qolishi mumkin", "Oxirgi kunda viza berilmaydi", "Oxirgi kunda faqat grant beriladi", "Oxirgi kunda to'lov ikki baravar oshadi"], "correctIndex": 0, "explanation": "Texnik muammo chiqsa, tuzatishga vaqt qolmaydi." },
+      { "id": "q12", "type": "short_answer", "prompt": "Universitet saytida ko'p beriladigan savollar bo'limi qanday qisqartma bilan yoziladi? (3 harf)", "acceptedAnswers": ["FAQ"], "explanation": "FAQ: Frequently Asked Questions." }
     ]
   }
 }
@@ -125,3 +132,9 @@ Ba'zi abituriyentlar konsalting kompaniyalari xizmatidan foydalanadi. Bu o'z-o'z
 2. O'sha saytda "Entry requirements" va "Deadlines" bo'limlarini toping va yuqoridagi jadvalga o'xshash jadval to'ldiring.
 3. "15 January, 11:59 PM EST" Toshkent vaqti bilan qaysi kun va soatga to'g'ri keladi? Vaqt mintaqalari farqini internetdan tekshirib hisoblang.
 4. Telegramda ko'rgan bitta admission haqidagi xabarni tanlang va undagi faktni rasmiy saytda tekshiring. Mos keldimi?
+5. Quyidagilarni rasmiy va norasmiy manbaga ajrating: elchixona sayti, Telegram kanal, ETS sayti, forum, universitet sayti, tanishning maslahati.
+6. Ikki universitet saytida "International students" bo'limini toping. Xorijlik abituriyentlar uchun qanday alohida ma'lumot bor?
+7. Bitta universitetning umumiy sahifasidagi va aniq dastur sahifasidagi talablarni solishtiring. Farq bormi?
+8. GMT, EST va CET vaqt mintaqalarining Toshkent vaqtidan farqini toping va jadval tuzing.
+9. Universitetga savol yuborish uchun qisqa va xushmuomala elektron xat yozing. Savol bitta va aniq bo'lsin.
+10. Bir oy oldin yozib olgan ma'lumotingizni qayta tekshiring: nimadir o'zgarganmi? Yozuvingiz bo'lmasa, bugundan boshlang.

@@ -29,7 +29,14 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "\"Kitob stolda\" gapida \"kitob\" o'rniga qaysi olmosh ishlatiladi?", "options": ["he", "she", "it", "we"], "correctIndex": 2, "explanation": "Narsalar uchun it ishlatiladi: It is on the table." },
       { "id": "q3", "type": "true_false", "prompt": "Ingliz tilida \"I\" (men) olmoshi gapning o'rtasida ham har doim bosh harf bilan yoziladi.", "correctIndex": 0, "explanation": "To'g'ri. I har doim katta harf bilan yoziladi: Ali and I are friends." },
       { "id": "q4", "type": "multiple_choice", "prompt": "To'g'ri gapni tanlang: \"Bu — uning (qizning) sumkasi.\"", "options": ["This is she bag.", "This is her bag.", "This is his bag.", "This is hers bag."], "correctIndex": 1, "explanation": "she → her: her bag (uning sumkasi). his — erkak kishiga tegishli narsa uchun." },
-      { "id": "q5", "type": "short_answer", "prompt": "\"Biz\" olmoshi inglizcha qanday yoziladi?", "acceptedAnswers": ["we"], "explanation": "We — biz. Masalan: We are students." }
+      { "id": "q5", "type": "short_answer", "prompt": "\"Biz\" olmoshi inglizcha qanday yoziladi?", "acceptedAnswers": ["we"], "explanation": "We — biz. Masalan: We are students." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "`My friends and I` o'rniga qaysi olmosh ishlatiladi?", "options": ["they", "you", "he", "we"], "correctIndex": 3, "explanation": "Ichida men ham bor, shuning uchun we (biz)." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Aziz has a car. ___ car is new.", "options": ["He", "Her", "His", "Its"], "correctIndex": 2, "explanation": "Aziz erkak kishi: he → his." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: The books are on the table. ___ are new.", "options": ["It", "We", "They", "Its"], "correctIndex": 2, "explanation": "Ko'plikdagi narsalar uchun ham they ishlatiladi." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Qaysi gap to'g'ri?", "options": ["Aziz is 15.", "He Aziz is 15.", "Aziz he is 15.", "Aziz she is 15."], "correctIndex": 0, "explanation": "Ism va olmosh birga ishlatilmaydi: yo ism, yo olmosh." },
+      { "id": "q10", "type": "true_false", "prompt": "Ingliz tilida \"sen\" va \"siz\" uchun ikki xil olmosh bor.", "correctIndex": 1, "explanation": "Ikkalasi uchun ham you ishlatiladi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "`its` va `it's` haqida qaysi gap to'g'ri?", "options": ["`it's` bu `it is` ning qisqa shakli", "Ikkalasi bir xil so'z", "`its` bu `it is` ning qisqa shakli", "`it's` \"uning\" degan egalik olmoshi"], "correctIndex": 0, "explanation": "its: uning (narsaning), it's: it is." },
+      { "id": "q12", "type": "short_answer", "prompt": "Bo'sh joyni to'ldiring: They love ___ house. (\"ularning\")", "acceptedAnswers": ["their"], "explanation": "they → their: their house." }
     ]
   }
 }
@@ -125,3 +132,9 @@ Narsa kimga tegishli ekanini aytish uchun:
 2. Oilangiz a'zolari haqida 5 ta gap yozing va olmoshlardan foydalaning. Masalan: *This is my father. His name is… He is…*
 3. To'g'ri egalik olmoshini qo'ying: I have a dog. ___ name is Rex. / Laylo has a phone. ___ phone is new. / We love ___ school.
 4. Xatolarni toping: `My sister he is a student.` `this is i.` `The book, she is interesting.`
+5. Olmoshlar juftligini to'ldiring: I → my, you → ___, he → ___, she → ___, it → ___, we → ___, they → ___.
+6. he, she yoki it ni tanlang: *my brother, the phone, Malika, the city, my teacher Mr Karimov, a dog*.
+7. Ismlarni olmosh bilan almashtirib matnni qayta yozing: *Laylo is my friend. Laylo is 15. Laylo likes books. Laylo and Aziz are classmates.*
+8. Sinfdoshlaringizning 5 ta narsasi haqida yozing: *This is Ali. His bag is black.*
+9. Ingliz tiliga tarjima qiling: *bizning maktab, uning (qiz) telefoni, ularning uyi, mening kitobim, uning (o'g'il) ukasi.*
+10. Nuqtalar o'rniga its yoki it's qo'ying: ___ a cat. ___ name is Mosh. ___ cold today. The phone and ___ color.

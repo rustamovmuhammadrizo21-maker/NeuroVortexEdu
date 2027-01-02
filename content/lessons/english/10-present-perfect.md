@@ -30,7 +30,16 @@
       { "id": "q3", "type": "multiple_choice", "prompt": "Qaysi gap to'g'ri?", "options": ["I have seen Malika yesterday.", "I saw Malika yesterday.", "I have saw Malika yesterday.", "I seen Malika yesterday."], "correctIndex": 1, "explanation": "yesterday aniq o'tgan vaqt, shuning uchun Past Simple ishlatiladi: I saw Malika yesterday." },
       { "id": "q4", "type": "multiple_choice", "prompt": "`He has gone to London.` gapining ma'nosi qaysi?", "options": ["U Londonga borib, qaytib kelgan.", "U Londonga ketgan va hali qaytmagan.", "U Londonga bormoqchi.", "U hech qachon Londonda bo'lmagan."], "correctIndex": 1, "explanation": "gone: ketgan, hali qaytmagan. Borib qaytgan bo'lsa, been ishlatiladi: He has been to London." },
       { "id": "q5", "type": "true_false", "prompt": "never bilan bir gapda haven't ham ishlatiladi.", "correctIndex": 1, "explanation": "Noto'g'ri. never o'zi inkor ma'nosini beradi: I have never seen the sea." },
-      { "id": "q6", "type": "short_answer", "prompt": "`write` fe'lining uchinchi shaklini yozing.", "acceptedAnswers": ["written"], "explanation": "write, wrote, written." }
+      { "id": "q6", "type": "short_answer", "prompt": "`write` fe'lining uchinchi shaklini yozing.", "acceptedAnswers": ["written"], "explanation": "write, wrote, written." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: She ___ her homework.", "options": ["is finish", "have finished", "has finish", "has finished"], "correctIndex": 3, "explanation": "she bilan has va fe'lning uchinchi shakli: has finished." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: We have known Aziz ___ five years.", "options": ["ago", "yet", "since", "for"], "correctIndex": 3, "explanation": "five years davomiylik, shuning uchun for." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "`see` fe'lining uchinchi shakli qaysi?", "options": ["seen", "saw", "sawn", "seed"], "correctIndex": 0, "explanation": "see, saw, seen." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: Have you ___ eaten sushi?", "options": ["since", "ever", "yet", "ago"], "correctIndex": 1, "explanation": "ever: \"biror marta, umuman\" degani, tajriba haqidagi savolda ishlatiladi." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "`I have lost my keys.` gapidan nima tushuniladi?", "options": ["Kalitlar ertaga yo'qoladi", "Kalitlar hozir ham yo'q", "Kalitlar topilgan", "Kalitlar hech qachon bo'lmagan"], "correctIndex": 1, "explanation": "Present Perfect hozirgi natijani bildiradi." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "`yet` so'zi qaysi gapda to'g'ri ishlatilgan?", "options": ["Yet I finished have.", "I yet haven't finished.", "I have yet finished it.", "I haven't finished yet."], "correctIndex": 3, "explanation": "yet inkor va so'roqda, gap oxirida turadi." },
+      { "id": "q13", "type": "multiple_choice", "prompt": "Bo'sh joyni to'ldiring: When ___ you go to Bukhara?", "options": ["did", "has", "are", "have"], "correctIndex": 0, "explanation": "When aniq vaqtni so'raydi, demak Past Simple: did." },
+      { "id": "q14", "type": "true_false", "prompt": "`He has been to London.` gapi u Londonga borib qaytganini bildiradi.", "correctIndex": 0, "explanation": "Hali qaytmagan bo'lsa, has gone deyiladi." },
+      { "id": "q15", "type": "short_answer", "prompt": "`do` fe'lining uchinchi shaklini yozing.", "acceptedAnswers": ["done"], "explanation": "do, did, done." }
     ]
   }
 }
@@ -169,3 +178,9 @@ Birinchi savol tajriba haqida, shuning uchun Present Perfect ishlatildi. Keyingi
 3. Present Perfect yoki Past Simple'ni tanlang: I (see) this film yesterday. She (just / eat). We (know) Aziz for five years. They (go) to Bukhara last week.
 4. Ingliz tiliga tarjima qiling: *Men hozirgina non sotib oldim. U (o'g'il bola) hali kelmadi. Biz Azizni besh yildan beri taniymiz. Men kecha film ko'rdim.*
 5. Hayotingizda qilib ko'rgan uchta ish va hech qachon qilmagan uchta ish haqida gap yozing.
+6. just, already yoki yet qo'ying: I have ___ eaten (hozirgina). She hasn't called ___. We have ___ seen this film. Have you finished ___?
+7. been yoki gone qo'ying: Aziz isn't here, he has ___ to the shop. I have ___ to Khiva twice. They have ___ home, the room is empty.
+8. Inkor va so'roq shaklga o'tkazing: *She has written a letter. They have arrived. You have done your homework.*
+9. Xatolarni tuzating: `She has went home.` `I live here since 2015.` `I have seen him yesterday.` `since ten years`
+10. Do'stingizga beradigan `Have you ever ...?` bilan boshlanadigan 5 ta savol yozing.
+11. 3 ta gapni juft qilib yozing: avval Present Perfect, keyin Past Simple. Masalan: *I have been to Bukhara. I went there last summer.*

@@ -29,7 +29,16 @@
       { "id": "q2", "type": "multiple_choice", "prompt": "`17 % 5` ning natijasi nima?", "options": ["3", "2", "3.4", "12"], "correctIndex": 1, "explanation": "`%` — bo'lishdagi qoldiq. 17 = 5 · 3 + 2, demak qoldiq 2." },
       { "id": "q3", "type": "multiple_choice", "prompt": "Python'da `print(7 / 2)` nima chiqaradi?", "options": ["3", "3.5", "4", "1"], "correctIndex": 1, "explanation": "Oddiy bo'lish `/` kasr natija beradi: 3.5. Butun qismi kerak bo'lsa — `7 // 2`, ya'ni 3." },
       { "id": "q4", "type": "true_false", "prompt": "Dasturlashda `=` belgisi \"chap tomondagi o'zgaruvchiga qiymat yoz\" degan ma'noni bildiradi.", "correctIndex": 0, "explanation": "To'g'ri. `=` — tayinlash. Tenglikni tekshirish uchun esa `==` ishlatiladi, uni keyingi darslarda ko'ramiz." },
-      { "id": "q5", "type": "short_answer", "prompt": "Python'da `7 // 2` ning natijasini yozing.", "acceptedAnswers": ["3"], "explanation": "`//` — butun bo'lish: 7 ni 2 ga bo'lsak 3.5 chiqadi, kasr qismi tashlanadi va 3 qoladi." }
+      { "id": "q5", "type": "short_answer", "prompt": "Python'da `7 // 2` ning natijasini yozing.", "acceptedAnswers": ["3"], "explanation": "`//` — butun bo'lish: 7 ni 2 ga bo'lsak 3.5 chiqadi, kasr qismi tashlanadi va 3 qoladi." },
+      { "id": "q6", "type": "multiple_choice", "prompt": "`1234 % 10` ning natijasi nima?", "options": ["123", "1", "4", "234"], "correctIndex": 2, "explanation": "`% 10` sonning oxirgi raqamini beradi: 1234 % 10 = 4." },
+      { "id": "q7", "type": "multiple_choice", "prompt": "`1234 // 10` ning natijasi nima?", "options": ["1234", "123", "4", "123.4"], "correctIndex": 1, "explanation": "`// 10` oxirgi raqamni olib tashlaydi: 1234 // 10 = 123." },
+      { "id": "q8", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(2 + 3 * 4)", "options": ["24", "14", "20", "9"], "correctIndex": 1, "explanation": "Avval ko'paytirish bajariladi: 3 * 4 = 12, keyin 2 + 12 = 14." },
+      { "id": "q9", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nprint(6 / 2)", "options": ["3", "2.0", "6/2", "3.0"], "correctIndex": 3, "explanation": "`/` har doim kasr son beradi, hatto bo'linma butun chiqsa ham: 3.0." },
+      { "id": "q10", "type": "multiple_choice", "prompt": "O'zgaruvchi uchun qaysi nom to'g'ri?", "options": ["`mening-yoshim`", "`mening yoshim`", "`mening_yoshim`", "`1son`"], "correctIndex": 2, "explanation": "Nomda bo'sh joy va chiziqcha bo'lmaydi, nom raqam bilan boshlanmaydi. Pastki chiziq `_` mumkin." },
+      { "id": "q11", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\na, b = 3, 7\na, b = b, a\nprint(a, b)", "options": ["7 7", "7 3", "3 7", "3 3"], "correctIndex": 1, "explanation": "Ikkinchi qator qiymatlarni almashtiradi: a = 7, b = 3." },
+      { "id": "q12", "type": "multiple_choice", "prompt": "Quyidagi kod nima chiqaradi?\n\nball = 10\nball += 5\nball -= 3\nprint(ball)", "options": ["15", "12", "10", "18"], "correctIndex": 1, "explanation": "10 + 5 = 15, keyin 15 - 3 = 12." },
+      { "id": "q13", "type": "true_false", "prompt": "`type(\"5\")` natijasi bu qiymat butun son (`int`) ekanini ko'rsatadi.", "correctIndex": 1, "explanation": "Qo'shtirnoq ichidagi 5 son emas, matn: turi `str`." },
+      { "id": "q14", "type": "short_answer", "prompt": "`2 ** 5` ning natijasini yozing.", "acceptedAnswers": ["32"], "explanation": "`**` darajaga ko'taradi: 2 · 2 · 2 · 2 · 2 = 32." }
     ]
   }
 }
@@ -230,3 +239,11 @@ print(jami)           # 3600
 2. Kvadratning tomoni 7 ga teng. Uning yuzasi va perimetrini hisoblang.
 3. `n = 4729` sonining oxirgi raqamini va oxirgi raqamsiz qismini chiqaring (javob: 9 va 472).
 4. 125 daqiqa necha soat va necha daqiqa bo'ladi? `//` va `%` yordamida hisoblang (javob: 2 soat 5 daqiqa).
+5. `x = 8` va `y = 3` qiymatlarini uchinchi o'zgaruvchisiz, bitta qatorda almashtiring va natijani chiqaring (javob: `3 8`).
+6. `ball = 50` dan boshlang. `+=`, `-=`, `*=` yordamida unga 30 qo'shing, 20 ayiring va 2 ga ko'paytiring (javob: 120).
+7. To'g'ri to'rtburchakning tomonlari 12 va 9. Yuzasi va perimetrini chiqaring (javob: 108 va 42).
+8. `type()` yordamida `7`, `7.0`, `"7"` va `True` qiymatlarining turini aniqlang.
+9. 3672 soniya necha soat, necha daqiqa va necha soniya? `//` va `%` dan foydalaning (javob: 1 soat 1 daqiqa 12 soniya).
+10. Uch xonali `n = 582` sonining raqamlari yig'indisini toping (javob: 15).
+11. 50 ta konfet 8 ta bolaga teng bo'lindi. Har biriga nechtadan tegadi va nechta ortadi (javob: 6 tadan, 2 ta ortadi)?
+12. Avval javobni o'zingiz ayting, keyin tekshiring: `10 - 2 * 3`, `(10 - 2) * 3`, `2 ** 3 + 1`, `17 // 5 * 5`.
