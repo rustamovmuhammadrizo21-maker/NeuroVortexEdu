@@ -4,7 +4,7 @@ Barcha vaqtlar — `Date.now()` (millisekund). Ta'limiy kontentda `status`: `dra
 
 | Kolleksiya | ID | Asosiy maydonlar | Kim yozadi | Kim o'qiydi |
 | --- | --- | --- | --- | --- |
-| `users` | uid | email, displayName, role, isFounder, bio, createdAt, lastLoginAt, disabled | server (yaratish, rol); egasi (displayName, bio) | egasi, admin |
+| `users` | uid | email, displayName, role, isFounder, bio, createdAt, lastLoginAt, disabled, consentVersion, consentAt | server (yaratish, rol); egasi (displayName, bio) | egasi, admin |
 | `academies` | slug | title, shortTitle, description, purpose, icon, color, order, status | server (admin) | published — hamma |
 | `courses` | slug | academyId, title, description, thumbnailUrl, difficulty, objectives[], order, status | server | published — hamma |
 | `modules` | slug | courseId, academyId, title, description, order, status | server | published — hamma |

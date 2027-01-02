@@ -13,7 +13,7 @@ interface AuthState {
   loading: boolean;
   configured: boolean;
   /** Serverda profil va rolni sinxronlaydi, keyin tokenni yangilaydi */
-  bootstrap: (displayName?: string) => Promise<void>;
+  bootstrap: (displayName?: string, consent?: boolean) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -64,8 +64,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     );
   }, [user]);
 
-  const bootstrap = useCallback(async (displayName?: string) => {
-    const data = await authedFetch("/api/auth/bootstrap", { method: "POST", body: JSON.stringify({ displayName }) });
+  const bootstrap = useCallback(async (displayName?: string, consent?: boolean) => {
+    const data = await authedFetch("/api/auth/bootstrap", { method: "POST", body: JSON.stringify({ displayName, consent }) });
     if (data.claimsUpdated) await auth().currentUser?.getIdToken(true);
   }, []);
 

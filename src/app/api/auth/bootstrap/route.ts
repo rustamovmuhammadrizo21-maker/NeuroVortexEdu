@@ -1,3 +1,4 @@
+import { LEGAL_VERSION } from "@/content/legal";
 import { adminAuth, adminDb, founderEmails } from "@/lib/firebase/admin";
 import { errorResponse, verifyRequest } from "@/lib/server/auth";
 import { audit } from "@/lib/server/audit";
@@ -15,7 +16,7 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   try {
     const token = await verifyRequest(req);
-    const body = (await req.json().catch(() => ({}))) as { displayName?: string };
+    const body = (await req.json().catch(() => ({}))) as { displayName?: string; consent?: boolean };
     const email = (token.email ?? "").toLowerCase();
     const isFounder = Boolean(email) && token.email_verified === true && founderEmails().includes(email);
 
@@ -23,6 +24,8 @@ export async function POST(req: Request) {
     const snap = await ref.get();
     const now = Date.now();
     let role: Role;
+    // Rozilik dalili: qaysi tahrirga va qachon rozi bo'lingani
+    const consent = body.consent === true ? { consentVersion: LEGAL_VERSION, consentAt: now } : {};
 
     if (!snap.exists) {
       role = isFounder ? "admin" : "student";
@@ -40,11 +43,12 @@ export async function POST(req: Request) {
         bio: "",
         createdAt: now,
         lastLoginAt: now,
+        ...consent,
       });
     } else {
       const data = snap.data()!;
       role = (data.role as Role) ?? "student";
-      const update: Record<string, unknown> = { lastLoginAt: now, email };
+      const update: Record<string, unknown> = { lastLoginAt: now, email, ...consent };
       if (isFounder && (role !== "admin" || !data.isFounder)) {
         role = "admin";
         update.role = "admin";

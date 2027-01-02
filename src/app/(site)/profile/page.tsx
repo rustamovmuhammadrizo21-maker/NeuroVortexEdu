@@ -6,6 +6,7 @@ import { updateProfile } from "firebase/auth";
 import { auth, db } from "@/lib/firebase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { RequireAuth } from "@/components/RequireAuth";
+import { DeleteAccount } from "@/components/DeleteAccount";
 import { FormMessage } from "@/components/AuthCard";
 import { ROLE_LABEL } from "@/lib/types";
 
@@ -84,6 +85,7 @@ function Profile() {
         </div>
         <button className="btn-primary" disabled={busy}>{busy ? "Saqlanmoqda..." : "Saqlash"}</button>
       </form>
+      <DeleteAccount />
     </div>
   );
 }

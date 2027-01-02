@@ -27,7 +27,8 @@ const COLS = [
     links: [
       ["/about", "Biz haqimizda"],
       ["/contact", "Aloqa va ma'lumot"],
-      ["/contact#privacy", "Maxfiylik"],
+      ["/privacy", "Maxfiylik siyosati"],
+      ["/terms", "Foydalanish shartlari"],
       ["/register", "Ro'yxatdan o'tish"],
     ],
   },

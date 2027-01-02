@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Camera, Mail, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
 import { CONTACT } from "@/content/contact";
 import { PageHeader } from "@/components/ui/States";
@@ -77,9 +78,13 @@ export default function ContactPage() {
               saytdan kelingani. U cookie ishlatmaydi va ismingiz yoki emailingiz bilan bog&apos;lanmaydi.
             </li>
             <li>Reklama yo&apos;q va ma&apos;lumotlaringiz uchinchi tomonlarga sotilmaydi.</li>
-            <li>13 yoshdan kichik o&apos;quvchilar ota-ona yoki vasiy ruxsati bilan ro&apos;yxatdan o&apos;tishi kerak.</li>
-            <li>Hisobingiz va ma&apos;lumotlaringizni o&apos;chirishni so&apos;rash uchun biz bilan bog&apos;laning.</li>
+            <li>18 yoshga to&apos;lmagan o&apos;quvchilar ota-ona yoki vasiy roziligi bilan ro&apos;yxatdan o&apos;tadi.</li>
+            <li>Hisobingiz va ma&apos;lumotlaringizni Profil sahifasida o&apos;zingiz o&apos;chira olasiz.</li>
           </ul>
+          <p className="mt-4 text-sm">
+            To&apos;liq matn: <Link href="/privacy" className="font-semibold text-emerald hover:underline">Maxfiylik siyosati</Link> va{" "}
+            <Link href="/terms" className="font-semibold text-emerald hover:underline">Foydalanish shartlari</Link>.
+          </p>
         </section>
       </div>
     </>

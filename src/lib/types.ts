@@ -16,6 +16,9 @@ export interface UserProfile {
   bio?: string;
   createdAt?: number;
   lastLoginAt?: number;
+  /** Rozilik berilgan hujjatlar tahriri va vaqti (faqat server yozadi) */
+  consentVersion?: string;
+  consentAt?: number;
 }
 
 export interface Academy {
