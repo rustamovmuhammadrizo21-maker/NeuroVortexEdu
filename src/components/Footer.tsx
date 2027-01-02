@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, Phone, Send } from "lucide-react";
+import { ArrowRight, Camera, Mail, Phone, Send } from "lucide-react";
 import { CONTACT } from "@/content/contact";
 import { LogoMark } from "./Logo";
 
@@ -51,6 +51,11 @@ export function Footer() {
             <li>
               <a href={CONTACT.telegram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#34d399]">
                 <Send className="h-4 w-4 text-[#34d399]" aria-hidden="true" /> {CONTACT.telegram.handle}
+              </a>
+            </li>
+            <li>
+              <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#34d399]">
+                <Camera className="h-4 w-4 text-[#34d399]" aria-hidden="true" /> Instagram: {CONTACT.instagram.handle}
               </a>
             </li>
             <li>

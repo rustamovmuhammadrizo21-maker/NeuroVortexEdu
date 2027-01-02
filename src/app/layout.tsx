@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
 
+import { CONTACT } from "@/content/contact";
 import { SITE_URL } from "@/lib/site";
 const DESCRIPTION =
   "Dasturlash (Python), ingliz tili, kompyuter fanlari va xorijda o'qish. O'zbek tilida, noldan. Sodda darslar, misollar va testlar.";
@@ -13,6 +14,7 @@ const JSON_LD = [
     name: "NeuroVortex Edu",
     url: SITE_URL,
     logo: `${SITE_URL}/icon-512.png`,
+    sameAs: [CONTACT.instagram.url],
   },
   {
     "@context": "https://schema.org",

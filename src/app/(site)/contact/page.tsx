@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
+import { Camera, Mail, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
 import { CONTACT } from "@/content/contact";
 import { PageHeader } from "@/components/ui/States";
 
@@ -22,6 +22,17 @@ export default function ContactPage() {
                 <span>
                   <span className="block text-xs text-muted">Telegram</span>
                   <span className="font-semibold group-hover:text-emerald">{CONTACT.telegram.handle}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
+                  <Camera className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-xs text-muted">Instagram</span>
+                  <span className="font-semibold group-hover:text-emerald">{CONTACT.instagram.handle}</span>
                 </span>
               </a>
             </li>
