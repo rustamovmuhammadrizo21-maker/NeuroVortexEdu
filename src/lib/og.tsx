@@ -1,18 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { LOGO_SVG } from "./logoSvg";
 
 /** Ulashish rasmi o'lchami (Telegram, Facebook, X uchun standart) */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-let logo: string | null = null;
-function logoDataUrl() {
-  if (!logo) {
-    const svg = readFileSync(join(process.cwd(), "public", "icon.svg"));
-    logo = `data:image/svg+xml;base64,${svg.toString("base64")}`;
-  }
-  return logo;
-}
+const LOGO_DATA_URL = `data:image/svg+xml;base64,${Buffer.from(LOGO_SVG).toString("base64")}`;
 
 /**
  * Sayt uslubidagi ulashish rasmi: qora fon, emerald nur, logo, sarlavha va qisqa izoh.
@@ -38,7 +30,7 @@ export function ogImage({ eyebrow, title, subtitle }: { eyebrow: string; title: 
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img src={logoDataUrl()} width={72} height={72} style={{ borderRadius: 18 }} />
+          <img src={LOGO_DATA_URL} width={72} height={72} style={{ borderRadius: 18 }} />
           <div style={{ display: "flex", fontSize: 36, fontWeight: 800 }}>
             Neuro<span style={{ color: "#34d399" }}>Vortex</span>
             <span style={{ marginLeft: 14, fontSize: 18, color: "#34d399", border: "2px solid #34d399", borderRadius: 8, padding: "2px 8px", alignSelf: "center" }}>
