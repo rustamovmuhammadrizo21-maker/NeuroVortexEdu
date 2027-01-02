@@ -8059,6 +8059,230 @@ export const LESSONS: RawLesson[] = [
   "exercises": "1. Fe'llarning uchinchi shaklini yozing: *go, see, eat, leave, forget, finish, start, lose*.\n2. Qavsdagi fe'lni Past Perfect ga qo'ying: The shop (close) when we got there. I (never / see) snow before. She was tired because she (not / sleep) well.\n3. Past Simple yoki Past Perfect'ni tanlang: When I (get) home, my family (already / eat) dinner. He (pass) the exam because he (study) a lot. I (get up), (have) breakfast and (go) to work.\n4. Ingliz tiliga tarjima qiling: *Men yetib kelganimda, u (qiz bola) ketib bo'lgan edi. Biz kelganimizda film boshlanib bo'lgan edi. U (o'g'il bola) kalitini yo'qotib qo'ygan edi.*\n5. *When I got home* so'zlari bilan boshlanadigan uchta gap yozing va ularda Past Perfect ishlating.\n6. Inkor va so'roq shaklga o'tkazing: *They had left. She had finished her homework. The film had started.*\n7. Har bir gapda qaysi ish oldin, qaysisi keyin bo'lganini ayting: *When I got to the station, the train had left. She couldn't pay because she had forgotten her purse. After he had eaten, he went to bed.*\n8. because yordamida bitta gapga birlashtiring va Past Perfect ishlating: *I was tired. I didn't sleep well. / He was happy. He passed the exam. / We were late. We missed the bus.*\n9. Xatolarni tuzating: `She had went home.` `When we got there, the shop has closed.` `Had they leave?` `I hadn't never seen snow before.`\n10. have yoki had qo'ying: I ___ lost my key, I can't open the door now. I couldn't open the door because I ___ lost my key. She ___ never flown before that day.\n11. Ikkita gapning ma'no farqini o'zbekcha tushuntiring: *When I came, she cooked dinner. When I came, she had cooked dinner.*"
  },
  {
+  "id": "en-future-simple",
+  "module": "ge-tenses",
+  "title": "Future Simple: will yordamida kelasi zamon",
+  "summary": "will yordamida kelasi zamonni ifodalashni o'rganamiz: I'll open the door. Yasalishi, won't, beshta asosiy holat (qaror, taxmin, fakt, va'da, taklif va iltimos), shall hamda will ishlatilmaydigan holatlarni bilib olasiz.",
+  "objectives": [
+   "will bilan darak, inkor va so'roq gap tuzish",
+   "will ishlatiladigan beshta holatni farqlash",
+   "Taklif uchun shall ishlatish",
+   "when, if, before, after, as soon as dan keyin present simple qo'llash"
+  ],
+  "tags": [
+   "future simple",
+   "will",
+   "shall",
+   "tenses",
+   "grammar",
+   "A2",
+   "B1"
+  ],
+  "difficulty": "beginner",
+  "minutes": 35,
+  "order": 7,
+  "lastReviewedAt": "2027-01-02",
+  "video": "https://www.youtube.com/watch?v=MQffN1Ep8cM",
+  "resources": [
+   {
+    "title": "British Council LearnEnglish — boshlovchilar uchun materiallar",
+    "url": "https://learnenglish.britishcouncil.org/"
+   }
+  ],
+  "references": [
+   {
+    "title": "British Council LearnEnglish — Talking about the future",
+    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future"
+   }
+  ],
+  "quiz": {
+   "passingScore": 60,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "multiple_choice",
+     "prompt": "To'g'ri gapni tanlang:",
+     "options": [
+      "She will to call you.",
+      "She will calls you.",
+      "She will call you.",
+      "She will calling you."
+     ],
+     "correctIndex": 2,
+     "explanation": "will dan keyin fe'lning asosiy shakli keladi, to, s yoki ing qo'shilmaydi: She will call you."
+    },
+    {
+     "id": "q2",
+     "type": "multiple_choice",
+     "prompt": "`will not` ning qisqa shakli qaysi?",
+     "options": [
+      "won't",
+      "willn't",
+      "want",
+      "wouldn't"
+     ],
+     "correctIndex": 0,
+     "explanation": "will not = won't. want esa \"xohlamoq\" degan boshqa so'z."
+    },
+    {
+     "id": "q3",
+     "type": "multiple_choice",
+     "prompt": "Eshik taqilladi. Siz nima deysiz?",
+     "options": [
+      "I open the door.",
+      "I'm opening the door every day.",
+      "I opened the door.",
+      "I'll open the door."
+     ],
+     "correctIndex": 3,
+     "explanation": "Bu gapirish paytida qabul qilingan qaror, shuning uchun will: I'll open the door."
+    },
+    {
+     "id": "q4",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: If it ___, we'll stay at home.",
+     "options": [
+      "will rain",
+      "rains",
+      "rain",
+      "raining"
+     ],
+     "correctIndex": 1,
+     "explanation": "if bilan boshlangan qismda present simple ishlatiladi: If it rains."
+    },
+    {
+     "id": "q5",
+     "type": "multiple_choice",
+     "prompt": "Taklif qilayotgan gapni tanlang:",
+     "options": [
+      "Will I help you?",
+      "Do I help you?",
+      "Shall I help you?",
+      "Am I help you?"
+     ],
+     "correctIndex": 2,
+     "explanation": "Taklif savol shaklida aytilsa, I va we bilan shall ishlatiladi: Shall I help you?"
+    },
+    {
+     "id": "q6",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: She ___ come. (U kelmasa kerak.)",
+     "options": [
+      "probably won't",
+      "won't probably to",
+      "will probably not to",
+      "probably don't"
+     ],
+     "correctIndex": 0,
+     "explanation": "Inkor gapda probably won't dan oldin keladi: She probably won't come."
+    },
+    {
+     "id": "q7",
+     "type": "multiple_choice",
+     "prompt": "`I'll call you tonight.` gapi nimani bildiradi?",
+     "options": [
+      "odatni",
+      "va'dani",
+      "o'tgan ishni",
+      "hozir bo'layotgan ishni"
+     ],
+     "correctIndex": 1,
+     "explanation": "Gapiruvchi bugun kechqurun qo'ng'iroq qilishga va'da bermoqda."
+    },
+    {
+     "id": "q8",
+     "type": "multiple_choice",
+     "prompt": "Aziz bilan soat beshda uchrashishga kelishib qo'ygansiz. Qaysi gap mos?",
+     "options": [
+      "I meet Aziz yesterday.",
+      "I met Aziz at five tomorrow.",
+      "I'll to meet Aziz at five.",
+      "I'm meeting Aziz at five."
+     ],
+     "correctIndex": 3,
+     "explanation": "Kelishilgan reja uchun present continuous ishlatiladi: I'm meeting Aziz at five."
+    },
+    {
+     "id": "q9",
+     "type": "multiple_choice",
+     "prompt": "Kompyuter olishni oldindan niyat qilgansiz. Qaysi gap mos?",
+     "options": [
+      "I'm going to buy a computer.",
+      "I will to buy a computer.",
+      "I going buy a computer.",
+      "I bought a computer tomorrow."
+     ],
+     "correctIndex": 0,
+     "explanation": "Oldindan qilingan niyat uchun be going to ishlatiladi."
+    },
+    {
+     "id": "q10",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: I'll text you when I ___ home.",
+     "options": [
+      "will get",
+      "getting",
+      "get",
+      "got to"
+     ],
+     "correctIndex": 2,
+     "explanation": "when dan keyin kelajak ma'nosida present simple ishlatiladi: when I get home."
+    },
+    {
+     "id": "q11",
+     "type": "multiple_choice",
+     "prompt": "Bo'sh joyni to'ldiring: I ___ it will rain tomorrow.",
+     "options": [
+      "do",
+      "think",
+      "am",
+      "will"
+     ],
+     "correctIndex": 1,
+     "explanation": "I think taxmin bildiradigan gaplarda ko'p ishlatiladi: I think it will rain tomorrow."
+    },
+    {
+     "id": "q12",
+     "type": "multiple_choice",
+     "prompt": "Iltimosni bildiradigan gapni tanlang:",
+     "options": [
+      "I'll carry your bag.",
+      "You'll pass the exam.",
+      "My brother will be eighteen in May.",
+      "Will you open the door, please?"
+     ],
+     "correctIndex": 3,
+     "explanation": "Will you ...? iltimos qilish uchun ishlatiladi."
+    },
+    {
+     "id": "q13",
+     "type": "true_false",
+     "prompt": "will barcha egalar bilan bir xil shaklda ishlatiladi.",
+     "correctIndex": 0,
+     "explanation": "To'g'ri: I will go, he will go, they will go."
+    },
+    {
+     "id": "q14",
+     "type": "true_false",
+     "prompt": "`When I will come home, I'll call you.` gapi to'g'ri.",
+     "correctIndex": 1,
+     "explanation": "Noto'g'ri. To'g'risi: When I come home, I'll call you."
+    },
+    {
+     "id": "q15",
+     "type": "short_answer",
+     "prompt": "`they will` ning qisqa shaklini yozing.",
+     "acceptedAnswers": [
+      "they'll"
+     ],
+     "explanation": "they will = they'll."
+    }
+   ]
+  },
+  "content": "## Future Simple nimani bildiradi?\n\n**Future Simple** kelajakdagi ishni **will** yordamida ifodalaydi. U ko'pincha gapirish paytida qabul qilingan qaror, taxmin va va'dalarda ishlatiladi.\n\n> I**'ll open** the door. *(Men eshikni ochaman.)*\n\n## Yasalishi\n\n**Ega + will + fe'lning asosiy shakli**\n\n**will** barcha egalar uchun bir xil: I **will go**, he **will go**, they **will go**.\n\nUndan keyin fe'lga **s** yoki **ing** qo'shilmaydi, **to** ham qo'yilmaydi:\n\n- ❌ He will goes. / He will to go.\n- ✅ He **will go**.\n\n| To'liq shakli | Qisqa shakli |\n| --- | --- |\n| I will | **I'll** |\n| you will | **you'll** |\n| he will / she will | **he'll / she'll** |\n| we will | **we'll** |\n| they will | **they'll** |\n\n### Inkor va so'roq gap\n\nInkor shakli **will not**, qisqa shakli **won't**.\n\n> I **won't tell** anyone. *(Men hech kimga aytmayman.)*\n>\n> **Will** you **help** me? *(Siz menga yordam berasizmi?)* — Yes, I **will**. / No, I **won't**.\n\n## Will qachon ishlatiladi?\n\n### 1. Gapirish paytida qabul qilingan qaror\n\n> *(Eshik taqilladi.)* I**'ll open** the door. *(Men eshikni ochaman.)*\n>\n> *(Kafeda.)* I**'ll have** the soup, please. *(Men sho'rva olaman.)*\n\nBu qaror oldindan rejalashtirilmagan.\n\n### 2. Fikrga asoslangan taxmin\n\n> I think it **will rain** tomorrow. *(Menimcha, ertaga yomg'ir yog'adi.)*\n>\n> You**'ll pass** the exam. *(Siz imtihondan o'tasiz.)*\n\nBu ma'noda **I think, I'm sure, probably, maybe** so'zlari ko'p ishlatiladi. **probably** ning o'rniga e'tibor bering:\n\n| Gap turi | probably ning o'rni | Misol |\n| --- | --- | --- |\n| Darak | will dan **keyin** | She'll **probably** be late. *(U kechiksa kerak.)* |\n| Inkor | won't dan **oldin** | She **probably** won't come. *(U kelmasa kerak.)* |\n\n### 3. Kelajakdagi fakt\n\n> My brother **will be** eighteen in May. *(Ukam may oyida o'n sakkiz yoshga to'ladi.)*\n\n### 4. Va'da\n\n> I**'ll call** you tonight. *(Sizga bugun kechqurun qo'ng'iroq qilaman.)*\n>\n> I **won't be** late. *(Men kechikmayman.)*\n\n### 5. Taklif va iltimos\n\n> I**'ll carry** your bag. *(Sumkangizni ko'tarib beraman.)* — taklif\n>\n> **Will** you **open** the door, please? *(Iltimos, eshikni ochib yuborasizmi?)* — iltimos\n\n## Shall\n\nTaklif savol shaklida aytilsa, **I** va **we** bilan **shall** ishlatiladi.\n\n> **Shall** I help you? *(Sizga yordam beraymi?)*\n>\n> **Shall** we go? *(Ketdikmi?)*\n\nBu ma'noda *Will I help you?* deyilmaydi.\n\n## Will ishlatilmaydigan holatlar\n\n| Holat | Nima ishlatiladi | Misol |\n| --- | --- | --- |\n| Kelishilgan reja | present continuous | I**'m meeting** Aziz at five. |\n| Oldindan qilingan niyat | be going to | I**'m going to buy** a computer. |\n| when, if, before, after, as soon as dan keyin | present simple | When I **come** home, I'll call you. |\n\nUchinchi holatga alohida e'tibor bering:\n\n- ❌ When I will come home, I'll call you.\n- ✅ When I **come** home, I'll call you. *(Uyga kelganimda sizga qo'ng'iroq qilaman.)*\n- ❌ If it will rain, we'll stay at home.\n- ✅ If it **rains**, we'll stay at home. *(Yomg'ir yog'sa, uyda qolamiz.)*\n\n## Namuna suhbat\n\n> — I'm hungry. *(Qornim och.)*\n>\n> — I**'ll make** some sandwiches. *(Men buterbrod tayyorlayman.)* **Shall** I make some tea? *(Choy damlaymi?)*\n>\n> — Do you think Jasur **will come**? *(Sizningcha, Jasur keladimi?)*\n>\n> — If he **finishes** his work, he**'ll come**. *(Ishini tugatsa, keladi.)*\n\n## Keng tarqalgan xatolar\n\n1. **will dan keyin to:** `She will to call you.` → She will **call** you.\n2. **if yoki when dan keyin will:** `If you will study, you will pass.` → If you **study**, you will pass.\n3. **Taklifda shall o'rniga will:** `Will I open the window?` → **Shall** I open the window?\n4. **won't va want ni adashtirish:** `I want tell anyone.` → I **won't** tell anyone.\n\n## Xulosa\n\n- Yasalishi: **will + fe'lning asosiy shakli**, barcha egalar uchun bir xil.\n- Tezkor qaror, taxmin, kelajakdagi fakt, va'da, taklif va iltimos uchun ishlatiladi.\n- **when** va **if** bilan boshlangan qismda **present simple** qo'llanadi.\n",
+  "exercises": "1. Qisqa shaklda yozing: *I will, you will, he will, she will, we will, they will, will not*.\n2. Inkor va so'roq shaklga o'tkazing: *She will come tomorrow. They will win. You will help me.*\n3. Har bir gap qaysi holatni bildirishini yozing (qaror, taxmin, fakt, va'da, taklif, iltimos): *I'll carry your bag. I think they'll win. My sister will be ten in June. I won't be late. Will you close the window, please?*\n4. Qavsdagi fe'lni to'g'ri shaklda yozing: If it (rain), we (stay) at home. When I (get) home, I (text) you. I (call) you as soon as I (finish) work.\n5. Ingliz tiliga tarjima qiling: *Menimcha, ular yutadi. Men hech kimga aytmayman. Derazani ochaymi? Uyga borganimda sizga yozaman.*\n6. probably so'zini to'g'ri joyga qo'ying: *She will be late. He won't come. They will win. It won't rain.*\n7. Shall yoki Will qo'ying: ___ I help you? ___ you open the door, please? ___ we go? ___ you call me tonight?\n8. will, present continuous yoki be going to'ni tanlang: *(Telefon jiringladi)* I (answer) it. I (meet) Aziz at five, we agreed yesterday. I have saved money, I (buy) a computer.\n9. Xatolarni tuzating: `He will goes.` `She will to call you.` `If you will study, you will pass.` `When I will come home, I'll call you.`\n10. Vaziyatga mos gap yozing: do'stingiz og'ir sumka ko'tarib kelyapti; xona juda issiq; sizdan sirni aytmaslikni so'rashdi.\n11. O'zingizga uchta va'da yozing. Ularda *will* va *won't* ishlating."
+ },
+ {
   "id": "gl-what-is-studying-abroad",
   "module": "sa-choosing",
   "title": "Xorijda o'qish nima? Ta'lim bosqichlari bilan tanishuv",
