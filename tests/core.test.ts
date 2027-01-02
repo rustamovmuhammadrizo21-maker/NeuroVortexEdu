@@ -1,3 +1,4 @@
+import { visitUrl } from "../src/lib/visitUrl";
 import { explainError, floatRepr } from "../src/lib/python";
 import { androidBrowserUrl, detectInApp } from "../src/lib/inAppBrowser";
 import { test } from "node:test";
@@ -107,6 +108,14 @@ test("Ilova ichidagi brauzer: Google kirish bloklanadigan joylar aniqlanadi", ()
   assert.equal(detectInApp("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"), null);
   assert.equal(detectInApp("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"), null);
   assert.match(androidBrowserUrl("https://www.neurovortexedu.com/register?next=%2Flessons%2Fa"), /^intent:\/\/www\.neurovortexedu\.com\/register\?next=%2Flessons%2Fa#Intent;scheme=https;/);
+});
+
+test("Tashrif statistikasi: shaxsiy sahifalar va so'rov kodlari yuborilmaydi", () => {
+  const o = "https://www.neurovortexedu.com";
+  assert.equal(visitUrl(`${o}/admin/users`), null);
+  assert.equal(visitUrl(`${o}/dashboard`), null);
+  assert.equal(visitUrl(`${o}/register?next=%2Flessons%2Fa&oobCode=x&utm_source=instagram#a`), `${o}/register?utm_source=instagram`);
+  assert.equal(visitUrl(`${o}/lessons/cp-loops`), `${o}/lessons/cp-loops`);
 });
 
 // ---------------- Boshlang'ich kontent ----------------

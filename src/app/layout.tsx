@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
+import { VisitStats } from "@/components/VisitStats";
 
 import { CONTACT } from "@/content/contact";
 import { SITE_URL } from "@/lib/site";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <Providers>{children}</Providers>
+        <VisitStats />
       </body>
     </html>
   );

@@ -72,6 +72,10 @@ export default function ContactPage() {
             <li>Biz faqat ism, email va o&apos;quv progressingizni saqlaymiz. Telefon, manzil yoki tug&apos;ilgan sana so&apos;ralmaydi.</li>
             <li>Profilingiz ommaga ko&apos;rinmaydi. Uni faqat siz va platforma administratorlari ko&apos;radi.</li>
             <li>Videolar youtube-nocookie.com orqali ko&apos;rsatiladi, bu kuzatuv cookie-larini kamaytiradi.</li>
+            <li>
+              Sayt sifatini yaxshilash uchun umumiy tashrif statistikasi yuritiladi: qaysi sahifa ochilgani, davlat, qurilma turi va qaysi
+              saytdan kelingani. U cookie ishlatmaydi va ismingiz yoki emailingiz bilan bog&apos;lanmaydi.
+            </li>
             <li>Reklama yo&apos;q va ma&apos;lumotlaringiz uchinchi tomonlarga sotilmaydi.</li>
             <li>13 yoshdan kichik o&apos;quvchilar ota-ona yoki vasiy ruxsati bilan ro&apos;yxatdan o&apos;tishi kerak.</li>
             <li>Hisobingiz va ma&apos;lumotlaringizni o&apos;chirishni so&apos;rash uchun biz bilan bog&apos;laning.</li>
